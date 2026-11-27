@@ -1,0 +1,18 @@
+{
+  "name": "Rumbo Náutico",
+  "short_name": "Rumbo",
+  "description": "Aprende náutica y prepara tu título de recreo, gratis.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b3557",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

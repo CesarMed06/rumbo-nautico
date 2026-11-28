@@ -1,0 +1,199 @@
+import type { UnidadContenido } from './tipos'
+
+export const unidadNomenclatura: UnidadContenido = {
+  id: 'nomenclatura',
+  titulo: 'Nomenclatura náutica',
+  introduccion:
+    'Antes de navegar hay que saber cómo se llama cada parte del barco. Aquí están las palabras que usarás en el examen y a bordo, explicadas en corto.',
+  secciones: [
+    {
+      id: 'casco',
+      titulo: 'El casco y sus partes',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto:
+            'El casco es el cuerpo del barco. La cubierta es la superficie que lo cierra por arriba.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'Proa: la parte delantera.',
+            'Popa: la parte trasera.',
+            'Estribor: la banda derecha, mirando hacia proa.',
+            'Babor: la banda izquierda, mirando hacia proa.',
+            'Línea de crujía: la línea que va de proa a popa por el centro y divide el barco en dos mitades.',
+            'Costados: las dos caras laterales del casco.',
+            'Amura: la zona del costado más cercana a proa.',
+            'Través: la zona central del costado, perpendicular a la crujía.',
+            'Aleta: la zona del costado más cercana a popa.',
+          ],
+        },
+        {
+          tipo: 'texto',
+          texto:
+            'El plano de flotación es el plano del agua. La obra viva o carena es la parte sumergida. La obra muerta es la que queda por encima del agua.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'Bañera: el espacio abierto de cubierta donde se maneja el barco.',
+            'Imbornales: los agujeros que desaguan el agua de la cubierta.',
+            'Escotillas: aberturas con tapa para bajar al interior. La escotilla principal es la más grande.',
+            'Lumbreras: aberturas para que entre luz y aire.',
+            'Manguerotes de ventilación: tubos que llevan aire al interior.',
+            'Portillos: ventanas del casco. Tragaluces: ventanas de la cubierta.',
+            'Pasamanos: barandillas para agarrarse. Candeleros: postes que las sostienen. Guardamancebos: cables o cabos que hacen de barandilla.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'estructura',
+      titulo: 'La estructura del barco',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto:
+            'La estructura es el esqueleto del barco. Está por dentro y casi no se ve desde fuera.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'Quilla: la pieza longitudinal del fondo, como la columna vertebral.',
+            'Roda: la pieza de proa que une la quilla con el casco.',
+            'Codaste: la pieza de popa.',
+            'Cuadernas: las costillas transversales.',
+            'Baos: las piezas transversales que sostienen la cubierta.',
+            'Borda: la parte superior del costado.',
+            'Regala: el remate de la borda.',
+            'Mamparos: los tabiques interiores.',
+            'Plan: el fondo del barco. Sentina: el espacio inferior donde se acumula el agua.',
+          ],
+        },
+        {
+          tipo: 'texto',
+          texto:
+            'Los grifos de fondo sirven para vaciar la sentina al exterior. Las bombas de achique sacan el agua que se acumula dentro.',
+        },
+      ],
+    },
+    {
+      id: 'fondeo',
+      titulo: 'El equipo de fondeo',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto: 'El fondeo es todo lo necesario para sujetar el barco al fondo.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'Molinete: la máquina que sube y baja el ancla. Tiene barbotén (la rueda dentada que agarra la cadena), embrague (conecta y desconecta) y freno (controla la caída).',
+            'Línea de fondeo: la cadena o el cabo que une el ancla al barco.',
+            'Grillete de unión: la pieza que une la línea con el ancla.',
+            'Partes del ancla sin cepo: arganeo (la anilla donde se une la línea), caña (el brazo) y uñas o patas (las que agarran el fondo).',
+            'Ancla de arado: patas curvas, va bien en arena y fango.',
+            'Ancla Danforth: uñas planas y articuladas, va bien en arena.',
+            'Rezón: varias uñas curvas, para roca y fondos con algas.',
+          ],
+        },
+        {
+          tipo: 'destacado',
+          titulo: 'Palabras del fondeo',
+          texto:
+            'Virar es recoger la línea. Filar es soltarla. A la pendura es llevar el ancla colgando, sin tocar el fondo. A pique es dejarla en el fondo. Levar es sacarla del fondo. Zarpar es salir del fondeo.',
+        },
+      ],
+    },
+    {
+      id: 'timon',
+      titulo: 'El timón',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto: 'El timón dirige el barco. Estas son sus partes.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'Caña o rueda: con lo que se gobierna.',
+            'Mecha: el eje vertical que une la caña o la rueda con la pala.',
+            'Limera: el orificio por donde pasa la mecha.',
+            'Guardines: los cabos o cables que mueven la pala desde la rueda.',
+            'Pala: la superficie que desvía el agua.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'helice',
+      titulo: 'La hélice',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto: 'La hélice empuja el barco. Estas son sus partes y sus tipos.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'Eje: la barra que une la hélice con el motor.',
+            'Bocina: la pieza por donde sale el eje y que evita que entre agua.',
+            'Núcleo: el centro de la hélice.',
+            'Palas: las aspas que empujan el agua.',
+            'Capacete: el cono o tapa del núcleo.',
+            'Dextrógira: gira a la derecha, en el sentido de las agujas del reloj, mirando desde popa hacia proa.',
+            'Levógira: gira a la izquierda.',
+            'Hélices gemelas de giro al exterior: dos hélices que giran hacia fuera.',
+            'Palas abatibles: se pliegan cuando no giran, para navegar a vela.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'dimensiones',
+      titulo: 'Las dimensiones',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto:
+            'Con estas medidas se describe el tamaño del barco. Son de las preguntas más habituales del examen.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'Eslora: la longitud de proa a popa.',
+            'Manga: la anchura. La manga máxima es la anchura mayor del casco.',
+            'Puntal: la altura desde la quilla hasta la cubierta.',
+            'Franco bordo: la altura desde la línea de flotación hasta la cubierta.',
+            'Calado: la distancia desde la flotación hasta la quilla. Hay calado de proa, calado de popa y calado medio.',
+            'Asiento: la diferencia entre el calado de popa y el de proa.',
+            'Desplazamiento máximo: el peso máximo que puede llevar el barco cargado, según su certificado.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'terminologia',
+      titulo: 'Terminología de navegación',
+      bloques: [
+        {
+          tipo: 'lista',
+          items: [
+            'Escorar: inclinar el barco hacia una banda.',
+            'Adrizar: volver a ponerlo vertical.',
+            'Barlovento: el lado de donde viene el viento.',
+            'Sotavento: el lado hacia donde va el viento.',
+          ],
+        },
+      ],
+    },
+  ],
+  resumen: [
+    'Proa delante, popa detrás. Estribor derecha, babor izquierda.',
+    'Obra viva es la parte sumergida; obra muerta, la que queda por encima del agua.',
+    'Quilla, roda y codaste forman la espina dorsal del barco.',
+    'Eslora, manga, puntal y calado son las medidas básicas.',
+    'Barlovento es de donde viene el viento; sotavento, hacia donde va.',
+  ],
+}

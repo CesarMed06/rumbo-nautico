@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Outlet } from 'react-router-dom'
 
 type Tamano = 'normal' | 'grande' | 'maximo'
+type Tema = 'claro' | 'oscuro'
 
 const tamanos: { id: Tamano; nombre: string }[] = [
   { id: 'normal', nombre: 'Normal' },
@@ -16,11 +17,19 @@ export default function Layout() {
     if (guardado === 'muy-grande' || guardado === 'maximo') return 'maximo'
     return 'normal'
   })
+  const [tema, setTema] = useState<Tema>(() =>
+    localStorage.getItem('tema') === 'oscuro' ? 'oscuro' : 'claro'
+  )
 
   useEffect(() => {
     document.documentElement.dataset.tamano = tamano
     localStorage.setItem('tamano', tamano)
   }, [tamano])
+
+  useEffect(() => {
+    document.documentElement.dataset.tema = tema
+    localStorage.setItem('tema', tema)
+  }, [tema])
 
   return (
     <>
@@ -34,17 +43,27 @@ export default function Layout() {
             <span aria-hidden="true">⚓</span> Rumbo Náutico
           </Link>
 
-          <div className="tamano" role="group" aria-label="Tamaño del texto">
-            <span className="tamano-etiqueta">Texto</span>
-            {tamanos.map((opcion) => (
-              <button
-                key={opcion.id}
-                onClick={() => setTamano(opcion.id)}
-                aria-pressed={tamano === opcion.id}
-              >
-                {opcion.nombre}
-              </button>
-            ))}
+          <div className="controles">
+            <div className="tamano" role="group" aria-label="Tamaño del texto">
+              <span className="tamano-etiqueta">Texto</span>
+              {tamanos.map((opcion) => (
+                <button
+                  key={opcion.id}
+                  onClick={() => setTamano(opcion.id)}
+                  aria-pressed={tamano === opcion.id}
+                >
+                  {opcion.nombre}
+                </button>
+              ))}
+            </div>
+
+            <button
+              className="boton-tema"
+              onClick={() => setTema(tema === 'oscuro' ? 'claro' : 'oscuro')}
+              aria-pressed={tema === 'oscuro'}
+            >
+              {tema === 'oscuro' ? '☀️ Claro' : '🌙 Oscuro'}
+            </button>
           </div>
         </div>
       </header>

@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { titulaciones } from '../data/titulaciones'
 import { unidadesPer } from '../data/per'
+import { leerResultado } from '../services/progreso'
 import NoEncontrada from './NoEncontrada'
 
 export default function Titulacion() {
@@ -23,22 +24,31 @@ export default function Titulacion() {
           <h2>Las 11 unidades del temario</h2>
           <p className="nota">Contenido basado en el Real Decreto 875/2014.</p>
           <ol className="lista-unidades">
-            {unidadesPer.map((unidad) => (
-              <li key={unidad.id}>
-                <Link to={`/per/unidad/${unidad.id}`}>
-                  <span className="numero">{unidad.numero}</span>
-                  <span>
-                    <strong>{unidad.nombre}</strong>
-                    <small>{unidad.resumen}</small>
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {unidadesPer.map((unidad) => {
+              const resultado = leerResultado(unidad.id)
+              return (
+                <li key={unidad.id}>
+                  <Link to={`/per/unidad/${unidad.id}`}>
+                    <span className="numero">{unidad.numero}</span>
+                    <span className="contenido-unidad">
+                      <strong>{unidad.nombre}</strong>
+                      <small>{unidad.resumen}</small>
+                      {unidad.disponible && <span className="etiqueta">Teoría y test</span>}
+                      {resultado && (
+                        <span className="marcador">
+                          Mejor test: {resultado.aciertos} de {resultado.total}
+                        </span>
+                      )}
+                    </span>
+                  </Link>
+                </li>
+              )
+            })}
           </ol>
         </section>
       ) : (
         <p className="aviso">
-          Este temario está en preparación. De momento ya puedes estudiar el PER completo.
+          Este temario está en preparación. De momento ya puedes estudiar la unidad 1 del PER.
         </p>
       )}
     </>

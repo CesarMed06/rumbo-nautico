@@ -3,6 +3,7 @@ export type Unidad = {
   id: string
   nombre: string
   resumen: string
+  disponible?: boolean
 }
 
 export const unidadesPer: Unidad[] = [
@@ -11,6 +12,7 @@ export const unidadesPer: Unidad[] = [
     id: 'nomenclatura',
     nombre: 'Nomenclatura náutica',
     resumen: 'Partes del barco, rumbos, demoras y el vocabulario de a bordo.',
+    disponible: true,
   },
   {
     numero: 2,

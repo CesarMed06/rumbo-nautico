@@ -9,9 +9,14 @@ export default function Home() {
         <p className="entrada">
           Teoría, tests y simulacros para sacarte tu título. Sin pagar, sin límites y sin anuncios.
         </p>
-        <Link className="boton" to="/titulacion/per">
-          Empezar con el PER
-        </Link>
+        <div className="acciones">
+          <Link className="boton" to="/per/unidad/nomenclatura">
+            Empezar por la unidad 1
+          </Link>
+          <Link className="boton-secundario" to="/titulacion/per">
+            Ver todo el temario
+          </Link>
+        </div>
       </section>
 
       <section>

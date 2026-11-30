@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { titulaciones } from '../data/titulaciones'
 import { unidadesPer } from '../data/per'
 import { leerResultado } from '../services/progreso'
+import Miga from '../components/Miga'
 import NoEncontrada from './NoEncontrada'
 
 export default function Titulacion() {
@@ -15,9 +16,7 @@ export default function Titulacion() {
 
   return (
     <>
-      <p className="miga">
-        <Link to="/">Inicio</Link> / {titulo.nombre}
-      </p>
+      <Miga pasos={[{ texto: 'Inicio', to: '/' }, { texto: titulo.nombre }]} />
       <h1>{titulo.nombre}</h1>
       <p className="entrada">{titulo.descripcion}</p>
 
@@ -51,11 +50,6 @@ export default function Titulacion() {
             </div>
           </div>
 
-          <nav className="nav-apartados" aria-label="Apartados del PER">
-            <a href="#teoria">Teoría</a>
-            <a href="#tests">Tests</a>
-          </nav>
-
           <section id="teoria">
             <h2>1. Teoría</h2>
             <p className="nota">
@@ -67,7 +61,9 @@ export default function Titulacion() {
                   <>
                     <span className="numero">{unidad.numero}</span>
                     <span className="contenido-unidad">
-                      <strong>{unidad.nombre}</strong>
+                      <strong>
+                        {unidad.emoji} {unidad.nombre}
+                      </strong>
                       <small>{unidad.resumen}</small>
                       {unidad.disponible ? (
                         <span className="etiqueta">Disponible</span>
@@ -103,9 +99,10 @@ export default function Titulacion() {
                   <li key={unidad.id}>
                     <div>
                       <strong>
-                        {unidad.numero}. {unidad.nombre}
+                        {unidad.emoji} {unidad.nombre}
                       </strong>
                       <small>
+                        Unidad {unidad.numero} ·{' '}
                         {resultado
                           ? `Mejor resultado: ${resultado.aciertos} de ${resultado.total}`
                           : 'Todavía sin hacer'}

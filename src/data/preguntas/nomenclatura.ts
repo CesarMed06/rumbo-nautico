@@ -291,4 +291,319 @@ export const preguntasNomenclatura: Pregunta[] = [
       'Barlovento y sotavento se usan para todo: para fondear, para elegir el lado del atraque y para explicar una maniobra.',
     fuente: 'RD 875/2014, UT1.7',
   },
+  {
+    id: 'n16',
+    enunciado: '¿Cómo se llama la zona del costado más cercana a proa?',
+    opciones: ['La aleta', 'La amura', 'El través', 'El codaste'],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. La aleta es la zona del costado más cercana a popa.',
+      'Correcto. La amura es la zona del costado más cercana a proa.',
+      'Incorrecto. El través es la zona central del costado.',
+      'Incorrecto. El codaste es una pieza de popa, no una zona del costado.',
+    ],
+    explicacion:
+      'Cada costado se divide en tres zonas: amura hacia proa, través en el centro y aleta hacia popa.',
+    fuente: 'RD 875/2014, UT1.1',
+  },
+  {
+    id: 'n17',
+    enunciado: '¿Qué es la bañera?',
+    opciones: [
+      'El espacio abierto de cubierta donde se maneja el barco',
+      'El depósito de agua dulce',
+      'La parte sumergida del casco',
+      'El hueco del ancla',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. La bañera es el espacio abierto de la cubierta donde se maneja el barco.',
+      'Incorrecto. El depósito de agua es un tanque, no una parte de la cubierta.',
+      'Incorrecto. La parte sumergida es la obra viva o carena.',
+      'Incorrecto. El hueco del ancla se llama caja de ancla o escoben.',
+    ],
+    explicacion:
+      'En los veleros pequeños la bañera suele estar en popa y es donde se sienta el patrón con la caña.',
+    fuente: 'RD 875/2014, UT1.1',
+  },
+  {
+    id: 'n18',
+    enunciado: '¿Para qué sirven los imbornales?',
+    opciones: [
+      'Para ventilar la cabina',
+      'Para desaguar el agua de la cubierta',
+      'Para sujetar los cabos',
+      'Para medir la profundidad',
+    ],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. La ventilación la hacen las lumbreras y los manguerotes.',
+      'Correcto. Los imbornales son los agujeros que desaguan el agua de la cubierta.',
+      'Incorrecto. Los cabos se sujetan en cornamusas y bitas.',
+      'Incorrecto. La profundidad se mide con la sonda o la corredera.',
+    ],
+    explicacion:
+      'Si los imbornales se tapan, el agua se queda en cubierta y el barco se vuelve inestable. Conviene revisarlos.',
+    fuente: 'RD 875/2014, UT1.1',
+  },
+  {
+    id: 'n19',
+    enunciado: 'Las lumbreras son...',
+    opciones: [
+      'Aberturas que dan luz y aire al interior',
+      'Los agujeros de desagüe de la cubierta',
+      'Las ventanas del casco',
+      'Las tapas del motor',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. Las lumbreras son aberturas para que entre luz y aire al interior.',
+      'Incorrecto. Los agujeros de desagüe son los imbornales.',
+      'Incorrecto. Las ventanas del casco son los portillos.',
+      'Incorrecto. La tapa del motor es el capó o el registro del motor.',
+    ],
+    explicacion:
+      'Portillos en el casco, tragaluces en la cubierta y lumbreras para luz y ventilación: las tres son aberturas, pero no iguales.',
+    fuente: 'RD 875/2014, UT1.1',
+  },
+  {
+    id: 'n20',
+    enunciado: 'La roda es...',
+    opciones: [
+      'La pieza de popa',
+      'La pieza de proa que une la quilla con el casco',
+      'La costilla transversal',
+      'El tabique interior',
+    ],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. La pieza de popa es el codaste.',
+      'Correcto. La roda es la pieza de proa que une la quilla con el casco.',
+      'Incorrecto. La costilla transversal es la cuaderna.',
+      'Incorrecto. El tabique interior es el mamparo.',
+    ],
+    explicacion:
+      'Roda delante, codaste detrás, quilla en el fondo: las tres forman la espina dorsal del barco.',
+    fuente: 'RD 875/2014, UT1.2',
+  },
+  {
+    id: 'n21',
+    enunciado: 'Las cuadernas son...',
+    opciones: [
+      'Las piezas transversales que sostienen la cubierta',
+      'Las costillas transversales del casco',
+      'Los tabiques interiores',
+      'Los refuerzos de la borda',
+    ],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. Las que sostienen la cubierta son los baos.',
+      'Correcto. Las cuadernas son las costillas transversales del casco.',
+      'Incorrecto. Los tabiques interiores son los mamparos.',
+      'Incorrecto. El remate de la borda es la regala.',
+    ],
+    explicacion:
+      'Cuadernas y baos se parecen, pero las cuadernas forman el casco y los baos aguantan la cubierta.',
+    fuente: 'RD 875/2014, UT1.2',
+  },
+  {
+    id: 'n22',
+    enunciado: 'Los baos son...',
+    opciones: [
+      'Las piezas transversales que sostienen la cubierta',
+      'Las costillas del casco',
+      'Los cables de la borda',
+      'Las piezas de proa',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. Los baos son las piezas transversales que sostienen la cubierta.',
+      'Incorrecto. Las costillas del casco son las cuadernas.',
+      'Incorrecto. Los cables de la borda son los guardamancebos.',
+      'Incorrecto. La pieza de proa es la roda.',
+    ],
+    explicacion:
+      'Los baos van de una banda a otra y sobre ellos se apoya la cubierta.',
+    fuente: 'RD 875/2014, UT1.2',
+  },
+  {
+    id: 'n23',
+    enunciado: 'La regala es...',
+    opciones: [
+      'El remate de la borda',
+      'El fondo del barco',
+      'La pieza de popa',
+      'La línea del agua',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. La regala es el remate de la borda, la parte de arriba del costado.',
+      'Incorrecto. El fondo del barco es el plan.',
+      'Incorrecto. La pieza de popa es el codaste.',
+      'Incorrecto. La línea del agua es la línea de flotación.',
+    ],
+    explicacion:
+      'La borda es la parte superior del costado y la regala es su remate, lo que se ve como borde de la cubierta.',
+    fuente: 'RD 875/2014, UT1.2',
+  },
+  {
+    id: 'n24',
+    enunciado: '¿Qué es la sentina?',
+    opciones: [
+      'El espacio inferior donde se acumula el agua',
+      'La zona de descanso',
+      'El depósito de combustible',
+      'La parte de proa',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. La sentina es el espacio inferior del barco donde se acumula el agua.',
+      'Incorrecto. La zona de descanso es el camarote.',
+      'Incorrecto. El combustible va en el tanque o depósito.',
+      'Incorrecto. La parte de proa es la proa.',
+    ],
+    explicacion:
+      'El agua de la sentina se saca con las bombas de achique o se vacía al exterior por los grifos de fondo.',
+    fuente: 'RD 875/2014, UT1.2',
+  },
+  {
+    id: 'n25',
+    enunciado: 'El arganeo del ancla es...',
+    opciones: [
+      'La anilla donde se une la línea de fondeo',
+      'La punta que agarra el fondo',
+      'El brazo del ancla',
+      'La cadena del molinete',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. El arganeo es la anilla del ancla donde se une la línea de fondeo.',
+      'Incorrecto. Las puntas que agarran el fondo son las uñas o patas.',
+      'Incorrecto. El brazo del ancla es la caña.',
+      'Incorrecto. La cadena es la línea de fondeo, no una parte del ancla.',
+    ],
+    explicacion:
+      'El ancla sin cepo tiene tres partes: arganeo, caña y uñas. Entre el arganeo y la cadena va el grillete de unión.',
+    fuente: 'RD 875/2014, UT1.3',
+  },
+  {
+    id: 'n26',
+    enunciado: '¿En qué fondo funciona mejor el rezón?',
+    opciones: [
+      'En arena fina',
+      'En roca y fondos con algas',
+      'En fango blando',
+      'En cualquier fondo por igual',
+    ],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. En arena fina agarran mejor el ancla Danforth o la de arado.',
+      'Correcto. El rezón tiene varias uñas curvas y va bien en roca y fondos con algas.',
+      'Incorrecto. En fango blando suele agarrar mejor el ancla de arado.',
+      'Incorrecto. Cada ancla está pensada para un tipo de fondo.',
+    ],
+    explicacion:
+      'El rezón se usa también para dragar o para recuperar objetos del fondo, por sus varias uñas curvas.',
+    fuente: 'RD 875/2014, UT1.3',
+  },
+  {
+    id: 'n27',
+    enunciado: 'Filar la línea de fondeo es...',
+    opciones: [
+      'Recogerla',
+      'Soltarla',
+      'Limpiarla',
+      'Medirla',
+    ],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. Recogerla es virar.',
+      'Correcto. Filar es soltar la línea de fondeo.',
+      'Incorrecto. Limpiarla no es un término de fondeo.',
+      'Incorrecto. Medirla se hace con las marcas de la cadena.',
+    ],
+    explicacion:
+      'Virar recoge y filar suelta. Al fondear se fila la cadena; al levar, se vira.',
+    fuente: 'RD 875/2014, UT1.3',
+  },
+  {
+    id: 'n28',
+    enunciado: 'Levar el ancla es...',
+    opciones: [
+      'Echarla al fondo',
+      'Sacarla del fondo',
+      'Dejarla colgando',
+      'Cambiarla de sitio',
+    ],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. Echarla al fondo es fondear o dar fondo.',
+      'Correcto. Levar es sacar el ancla del fondo.',
+      'Incorrecto. Llevarla colgando sin tocar el fondo es a la pendura.',
+      'Incorrecto. Cambiarla de sitio no es levar.',
+    ],
+    explicacion:
+      'Levar el ancla y zarpar suelen ir juntos: se leva el ancla y el barco sale del fondeadero.',
+    fuente: 'RD 875/2014, UT1.3',
+  },
+  {
+    id: 'n29',
+    enunciado: 'La bocina de la hélice es...',
+    opciones: [
+      'La pieza por donde sale el eje y que evita que entre agua',
+      'El centro de la hélice',
+      'El cono que tapa el núcleo',
+      'Una de las palas',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. La bocina es la pieza por donde sale el eje y que evita que entre agua.',
+      'Incorrecto. El centro de la hélice es el núcleo.',
+      'Incorrecto. El cono que tapa el núcleo es el capacete.',
+      'Incorrecto. Las palas son las aspas que empujan el agua.',
+    ],
+    explicacion:
+      'Si la bocina pierde estanqueidad, entra agua por el eje. Es una revisión habitual antes de cada temporada.',
+    fuente: 'RD 875/2014, UT1.5',
+  },
+  {
+    id: 'n30',
+    enunciado: 'El asiento es...',
+    opciones: [
+      'La diferencia entre el calado de popa y el de proa',
+      'La altura de la cubierta',
+      'La anchura máxima',
+      'El peso máximo que puede llevar el barco',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. El asiento es la diferencia entre el calado de popa y el de proa.',
+      'Incorrecto. La altura de la cubierta se mide con el puntal.',
+      'Incorrecto. La anchura máxima es la manga.',
+      'Incorrecto. El peso máximo es el desplazamiento máximo.',
+    ],
+    explicacion:
+      'Si el calado de popa es mayor, el barco está apopado. Si es mayor el de proa, está aproado.',
+    fuente: 'RD 875/2014, UT1.6',
+  },
+  {
+    id: 'n31',
+    enunciado: 'Sotavento es...',
+    opciones: [
+      'El lado de donde viene el viento',
+      'El lado hacia donde va el viento',
+      'La banda de estribor',
+      'La popa del barco',
+    ],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. El lado de donde viene el viento es barlovento.',
+      'Correcto. Sotavento es el lado hacia donde va el viento.',
+      'Incorrecto. Estribor es la banda derecha, mire el viento por donde mire.',
+      'Incorrecto. La popa es un extremo del barco.',
+    ],
+    explicacion:
+      'Al fondear se suele buscar abrigo a sotavento de la costa, es decir, con la costa protegiendo del viento.',
+    fuente: 'RD 875/2014, UT1.7',
+  },
 ]

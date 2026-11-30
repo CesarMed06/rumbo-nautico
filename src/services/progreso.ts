@@ -16,7 +16,8 @@ export function leerResultado(unidadId: string): Resultado | null {
 
 export function guardarResultado(unidadId: string, resultado: Resultado) {
   const anterior = leerResultado(unidadId)
-  if (!anterior || resultado.aciertos > anterior.aciertos) {
+  const nuevo = resultado.aciertos / resultado.total
+  if (!anterior || nuevo > anterior.aciertos / anterior.total) {
     localStorage.setItem(`rumbo:test:${unidadId}`, JSON.stringify(resultado))
   }
 }

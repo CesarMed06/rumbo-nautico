@@ -4,6 +4,7 @@ import { contenidosPorUnidad } from '../data/unidades'
 import type { UnidadContenido } from '../data/unidades/tipos'
 import BarcoDiagrama from '../components/BarcoDiagrama'
 import BotonLeer from '../components/BotonLeer'
+import Miga from '../components/Miga'
 import { leerResultado } from '../services/progreso'
 import NoEncontrada from './NoEncontrada'
 
@@ -30,10 +31,16 @@ export default function Unidad() {
 
   return (
     <>
-      <p className="miga">
-        <Link to="/">Inicio</Link> / <Link to="/titulacion/per">PER</Link> / Unidad {unidad.numero}
-      </p>
-      <h1>{unidad.nombre}</h1>
+      <Miga
+        pasos={[
+          { texto: 'Inicio', to: '/' },
+          { texto: 'PER', to: '/titulacion/per' },
+          { texto: unidad.nombre },
+        ]}
+      />
+      <h1>
+        {unidad.emoji} {unidad.nombre}
+      </h1>
 
       {contenido ? (
         <>
@@ -119,7 +126,8 @@ export default function Unidad() {
           <section className="cierre-unidad">
             <h2>¿Lo tienes claro?</h2>
             <p className="nota">
-              15 preguntas con la explicación de cada opción. Sin límite de intentos.
+              Preguntas con la explicación de cada opción. Elige cuántas hacer y en qué orden. Sin
+              límite de intentos.
             </p>
             {resultado && (
               <p className="nota">

@@ -4,11 +4,14 @@ import { preguntasPorUnidad } from '../data/preguntas'
 import type { Pregunta } from '../data/preguntas/tipos'
 import { unidadesPer } from '../data/per'
 import { guardarResultado, leerResultado } from '../services/progreso'
+import { prepararPreguntas } from '../services/tests'
+import Miga from '../components/Miga'
 import NoEncontrada from './NoEncontrada'
 
 type Modo = 'inmediato' | 'final'
 
 const LETRAS = ['A', 'B', 'C', 'D']
+const APROBADO = 70
 
 export default function Test() {
   const { id } = useParams()
@@ -23,6 +26,9 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
   const [activas, setActivas] = useState(preguntas)
   const [empezado, setEmpezado] = useState(false)
   const [modo, setModo] = useState<Modo>('inmediato')
+  const [cuantas, setCuantas] = useState(() => (preguntas.length >= 10 ? 10 : preguntas.length))
+  const [mezclar, setMezclar] = useState(true)
+  const [cuenta, setCuenta] = useState(true)
   const [indice, setIndice] = useState(0)
   const [respuestas, setRespuestas] = useState<(number | null)[]>(() => preguntas.map(() => null))
   const [comprobada, setComprobada] = useState(false)
@@ -30,6 +36,11 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
   const mejor = leerResultado(unidadId)
   const unidad = unidadesPer.find((u) => u.id === unidadId)
   const nombre = unidad?.nombre ?? 'la unidad'
+  const emoji = unidad?.emoji ?? '⚓'
+
+  const opcionesCantidad = Array.from(new Set([10, 15, preguntas.length]))
+    .filter((n) => n <= preguntas.length)
+    .sort((a, b) => a - b)
 
   const pregunta = activas[indice]
   const respuesta = respuestas[indice]
@@ -39,14 +50,19 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
   )
   const falladas = activas.filter((p, i) => respuestas[i] !== p.correcta)
 
-  function empezar(lista: Pregunta[] = preguntas) {
+  function empezar(lista: Pregunta[], cuentaResultado = true) {
     setActivas(lista)
     setRespuestas(lista.map(() => null))
     setIndice(0)
     setComprobada(false)
     setTerminado(false)
     setEmpezado(true)
+    setCuenta(cuentaResultado)
     window.scrollTo(0, 0)
+  }
+
+  function empezarNuevo() {
+    empezar(prepararPreguntas(preguntas, cuantas, mezclar))
   }
 
   function elegir(opcion: number) {
@@ -62,7 +78,7 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
         (suma, valor, i) => (valor === activas[i].correcta ? suma + 1 : suma),
         0
       )
-      if (activas.length === preguntas.length) {
+      if (cuenta) {
         guardarResultado(unidadId, {
           aciertos: total,
           total: activas.length,
@@ -78,23 +94,68 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
     window.scrollTo(0, 0)
   }
 
+  const miga = (
+    <Miga
+      pasos={[
+        { texto: 'Inicio', to: '/' },
+        { texto: 'PER', to: '/titulacion/per' },
+        { texto: nombre, to: `/per/unidad/${unidadId}` },
+        { texto: 'Test' },
+      ]}
+    />
+  )
+
   if (!empezado) {
     return (
       <>
-        <p className="miga">
-          <Link to="/">Inicio</Link> / <Link to="/titulacion/per">PER</Link> /{' '}
-          <Link to={`/per/unidad/${unidadId}`}>{nombre}</Link> / Test
-        </p>
-        <h1>Test de {nombre}</h1>
+        {miga}
+        <h1>
+          {emoji} Test de {nombre}
+        </h1>
         <p className="entrada">
-          {preguntas.length} preguntas. Al terminar verás por qué acierta o falla cada una de las
-          cuatro opciones. Sin tiempo límite y sin límite de intentos.
+          Tienes {preguntas.length} preguntas de esta unidad. Elige cuántas quieres hacer y si
+          quieres que salgan en otro orden. Sin tiempo límite y sin límite de intentos.
         </p>
         {mejor && (
           <p className="nota">
-            Tu mejor resultado hasta ahora: {mejor.aciertos} de {mejor.total}.
+            Tu mejor resultado hasta ahora: <strong>{mejor.aciertos} de {mejor.total}</strong> (
+            {Math.round((mejor.aciertos / mejor.total) * 100)} %).
           </p>
         )}
+
+        <div className="config">
+          <div className="config-grupo">
+            <span className="config-etiqueta">¿Cuántas preguntas?</span>
+            <div className="chips" role="group" aria-label="Número de preguntas">
+              {opcionesCantidad.map((n) => (
+                <button
+                  key={n}
+                  className="chip"
+                  aria-pressed={cuantas === n}
+                  onClick={() => setCuantas(n)}
+                >
+                  {n === preguntas.length ? `Todas (${n})` : n}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="config-grupo">
+            <span className="config-etiqueta">¿Barajar preguntas y respuestas?</span>
+            <div className="chips">
+              <button
+                className="chip"
+                aria-pressed={mezclar}
+                onClick={() => setMezclar(!mezclar)}
+              >
+                {mezclar ? '🔀 Sí, cada vez distinto' : 'En el orden de la teoría'}
+              </button>
+            </div>
+            <p className="nota">
+              Barajar cambia también la posición de las respuestas, para que no memorices la letra.
+            </p>
+          </div>
+        </div>
 
         <div className="modos" role="group" aria-label="Forma de corregir el test">
           <button
@@ -122,7 +183,7 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
         </div>
 
         <div className="acciones">
-          <button className="boton" onClick={() => empezar()}>
+          <button className="boton" onClick={empezarNuevo}>
             Empezar el test
           </button>
           <Link className="boton-secundario" to={`/per/unidad/${unidadId}`}>
@@ -135,39 +196,44 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
 
   if (terminado) {
     const porcentaje = Math.round((aciertos / activas.length) * 100)
-    const mensaje =
-      porcentaje === 100
-        ? 'Perfecto. Dominas la unidad.'
-        : porcentaje >= 70
-          ? 'Buen trabajo. Revisa las falladas y repítelas hasta que salgan solas.'
-          : 'Todavía no. Vuelve a la teoría sin prisa y repite el test cuando quieras.'
+    const aprobado = porcentaje >= APROBADO
+    const necesarios = Math.ceil((activas.length * APROBADO) / 100)
+    const faltan = necesarios - aciertos
 
     return (
       <>
-        <p className="miga">
-          <Link to="/">Inicio</Link> / <Link to="/titulacion/per">PER</Link> /{' '}
-          <Link to={`/per/unidad/${unidadId}`}>{nombre}</Link> / Test
-        </p>
+        {miga}
         <h1>Resultado del test</h1>
+        <p className={`resultado-estado ${aprobado ? 'aprobado' : 'a-repasar'}`}>
+          {aprobado ? '✅ Aprobado' : '📚 A repasar'}
+        </p>
         <p className="resultado-grande">
           {aciertos} de {activas.length}
         </p>
         <p className="entrada">
-          {mensaje} Has acertado el {porcentaje} %.
+          Has acertado el {porcentaje} %.{' '}
+          {porcentaje === 100
+            ? 'Perfecto, dominas la unidad.'
+            : aprobado
+              ? 'Vas bien: repite las falladas y lo dejas fino.'
+              : `Te faltan ${faltan} ${faltan === 1 ? 'acierto' : 'aciertos'} para llegar al ${APROBADO} %. Vuelve a la teoría sin prisa y repite las falladas.`}
         </p>
-        {activas.length < preguntas.length && (
+        {!cuenta && (
           <p className="nota">
-            Este resultado es solo del repaso de falladas y no cambia tu mejor marca de la unidad.
+            Este repaso no cambia tu mejor marca: solo cuentan los tests completos.
           </p>
         )}
 
         <div className="acciones">
-          <button className="boton" onClick={() => empezar(preguntas)}>
-            Repetir el test
+          <button className="boton" onClick={empezarNuevo}>
+            Repetir otro test
           </button>
-          {falladas.length > 0 && falladas.length < activas.length && (
-            <button className="boton-secundario" onClick={() => empezar(falladas)}>
-              Repetir solo las {falladas.length} falladas
+          {falladas.length > 0 && (
+            <button
+              className="boton-secundario"
+              onClick={() => empezar(prepararPreguntas(falladas, falladas.length, mezclar), false)}
+            >
+              Repetir las {falladas.length} falladas
             </button>
           )}
           <Link className="boton-secundario" to={`/per/unidad/${unidadId}`}>
@@ -184,7 +250,7 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
             const elegida = respuestas[i]
             const bien = elegida === p.correcta
             return (
-              <li key={p.id} className="revision-item">
+              <li key={`${p.id}-${i}`} className="revision-item">
                 <p className="revision-enunciado">
                   <strong>
                     {i + 1}. {p.enunciado}
@@ -214,10 +280,7 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
 
   return (
     <>
-      <p className="miga">
-        <Link to="/">Inicio</Link> / <Link to="/titulacion/per">PER</Link> /{' '}
-        <Link to={`/per/unidad/${unidadId}`}>{nombre}</Link> / Test
-      </p>
+      {miga}
 
       <p className="nota">
         Pregunta {indice + 1} de {activas.length} ·{' '}

@@ -4,6 +4,7 @@ import { contenidosPorUnidad } from '../data/unidades'
 import type { UnidadContenido } from '../data/unidades/tipos'
 import BarcoDiagrama from '../components/BarcoDiagrama'
 import BotonLeer from '../components/BotonLeer'
+import { leerResultado } from '../services/progreso'
 import NoEncontrada from './NoEncontrada'
 
 function textoParaLeer(contenido: UnidadContenido) {
@@ -25,6 +26,8 @@ export default function Unidad() {
 
   if (!unidad) return <NoEncontrada />
 
+  const resultado = leerResultado(unidad.id)
+
   return (
     <>
       <p className="miga">
@@ -40,10 +43,24 @@ export default function Unidad() {
             <BotonLeer texto={textoParaLeer(contenido)} />
           </div>
 
+          <nav className="indice" aria-label="Contenido de la unidad">
+            <strong>En esta unidad</strong>
+            <ol>
+              {contenido.secciones.map((seccion) => (
+                <li key={seccion.id}>
+                  <a href={`#${seccion.id}`}>{seccion.titulo}</a>
+                </li>
+              ))}
+              <li>
+                <a href="#resumen">Resumen rápido</a>
+              </li>
+            </ol>
+          </nav>
+
           {unidad.id === 'nomenclatura' && <BarcoDiagrama />}
 
           {contenido.secciones.map((seccion) => (
-            <section key={seccion.id} className="teoria">
+            <section key={seccion.id} id={seccion.id} className="teoria">
               <h2>{seccion.titulo}</h2>
               {seccion.bloques.map((bloque, indice) => {
                 if (bloque.tipo === 'texto') {
@@ -68,7 +85,7 @@ export default function Unidad() {
             </section>
           ))}
 
-          <section className="resumen">
+          <section id="resumen" className="resumen">
             <h2>Resumen rápido</h2>
             <ul>
               {contenido.resumen.map((linea) => (
@@ -77,14 +94,47 @@ export default function Unidad() {
             </ul>
           </section>
 
-          <div className="acciones">
-            <Link className="boton" to={`/per/unidad/${unidad.id}/test`}>
-              Hacer el test de esta unidad
-            </Link>
-            <Link className="boton-secundario" to="/titulacion/per">
-              Volver al temario
-            </Link>
-          </div>
+          {contenido.recursos && (
+            <section className="recursos">
+              <h2>Para ver y ampliar</h2>
+              <p className="nota">
+                Vídeos y fuentes externas. Se abren en una pestaña nueva.
+              </p>
+              <ul className="lista-recursos">
+                {contenido.recursos.map((recurso) => (
+                  <li key={recurso.url}>
+                    <span className={recurso.tipo === 'video' ? 'recurso-tipo video' : 'recurso-tipo'}>
+                      {recurso.tipo === 'video' ? '▶ Vídeo' : 'Oficial'}
+                    </span>
+                    <a href={recurso.url} target="_blank" rel="noreferrer">
+                      {recurso.titulo}
+                    </a>
+                    <p>{recurso.descripcion}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <section className="cierre-unidad">
+            <h2>¿Lo tienes claro?</h2>
+            <p className="nota">
+              15 preguntas con la explicación de cada opción. Sin límite de intentos.
+            </p>
+            {resultado && (
+              <p className="nota">
+                Tu mejor resultado: <strong>{resultado.aciertos} de {resultado.total}</strong>.
+              </p>
+            )}
+            <div className="acciones">
+              <Link className="boton" to={`/per/unidad/${unidad.id}/test`}>
+                Hacer el test de esta unidad
+              </Link>
+              <Link className="boton-secundario" to="/titulacion/per">
+                Volver al temario
+              </Link>
+            </div>
+          </section>
         </>
       ) : (
         <>
@@ -93,6 +143,9 @@ export default function Unidad() {
             La teoría de esta unidad está en preparación. La referencia oficial es la unidad teórica{' '}
             {unidad.numero} del Real Decreto 875/2014.
           </p>
+          <Link className="boton-secundario" to="/titulacion/per">
+            Volver al temario
+          </Link>
         </>
       )}
     </>

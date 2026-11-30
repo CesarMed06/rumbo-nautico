@@ -171,6 +171,12 @@ export const unidadNomenclatura: UnidadContenido = {
             'Desplazamiento máximo: el peso máximo que puede llevar el barco cargado, según su certificado.',
           ],
         },
+        {
+          tipo: 'destacado',
+          titulo: 'Ejemplo para fijarlo',
+          texto:
+            'Un velero de 10 m de eslora, 3,5 m de manga y 1,8 m de calado necesita al menos 1,8 m de agua para no tocar el fondo. Si su puntal es de 2,2 m y su franco bordo de 0,6 m, con el barco cargado de popa el calado de popa sube y el de proa baja: eso es el asiento.',
+        },
       ],
     },
     {
@@ -187,6 +193,29 @@ export const unidadNomenclatura: UnidadContenido = {
           ],
         },
       ],
+    },
+  ],
+  recursos: [
+    {
+      tipo: 'video',
+      titulo: 'Nomenclatura náutica, tema 1 (44 min)',
+      descripcion:
+        'Clase completa de la Escuela Náutica Neptuno. Va despacio y repasa todo el tema, ideal antes del test.',
+      url: 'https://www.youtube.com/watch?v=FIjt7RyDYQg',
+    },
+    {
+      tipo: 'video',
+      titulo: 'Partes de un barco (5 min)',
+      descripcion:
+        'Resumen visual y corto del casco y la timonería, de la Facultad de Estudios a Distancia UMNG.',
+      url: 'https://www.youtube.com/watch?v=uqW0xXmzygM',
+    },
+    {
+      tipo: 'oficial',
+      titulo: 'Real Decreto 875/2014 (BOE)',
+      descripcion:
+        'El temario oficial del PER y del PNB. Es la fuente que manda si hay cualquier duda.',
+      url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344',
     },
   ],
   resumen: [

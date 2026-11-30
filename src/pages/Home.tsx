@@ -5,35 +5,80 @@ export default function Home() {
   return (
     <>
       <section className="portada">
-        <h1>Aprende náutica a tu ritmo</h1>
+        <p className="etiqueta-portada">Náutica de recreo · España</p>
+        <h1>Estudia tu título náutico sin pagar nada</h1>
         <p className="entrada">
-          Teoría, tests y simulacros para sacarte tu título. Sin pagar, sin límites y sin anuncios.
+          Teoría clara, tests ilimitados y la explicación de cada respuesta. A tu ritmo, desde el
+          móvil o el ordenador.
         </p>
         <div className="acciones">
-          <Link className="boton" to="/per/unidad/nomenclatura">
-            Empezar por la unidad 1
-          </Link>
-          <Link className="boton-secundario" to="/titulacion/per">
-            Ver todo el temario
-          </Link>
+          <a className="boton" href="#titulos">
+            Elegir mi título
+          </a>
+          <a className="boton-secundario" href="#como-funciona">
+            Cómo funciona
+          </a>
         </div>
       </section>
 
-      <section>
-        <h2>Elige tu titulación</h2>
+      <section id="titulos">
+        <h2>¿Qué título quieres preparar?</h2>
+        <p className="nota">
+          Cada título tiene su temario y su examen. El PER ya está disponible; los demás llegarán
+          después.
+        </p>
         <div className="rejilla">
           {titulaciones.map((titulo) => (
-            <Link key={titulo.id} to={`/titulacion/${titulo.id}`} className="tarjeta">
-              <h3>{titulo.nombre}</h3>
+            <Link
+              key={titulo.id}
+              to={`/titulacion/${titulo.id}`}
+              className={titulo.id === 'per' ? 'tarjeta destacada' : 'tarjeta'}
+            >
+              <div className="tarjeta-cabecera">
+                <h3>{titulo.nombre}</h3>
+                <span className={titulo.id === 'per' ? 'estado activo' : 'estado'}>
+                  {titulo.id === 'per' ? 'Disponible' : 'En preparación'}
+                </span>
+              </div>
               <p>{titulo.descripcion}</p>
               <span className="dato">{titulo.examen}</span>
+              <span className="tarjeta-accion">
+                {titulo.id === 'per' ? 'Empezar por el PER' : 'Ver detalles'} →
+              </span>
             </Link>
           ))}
         </div>
       </section>
 
+      <section id="como-funciona">
+        <h2>Cómo funciona</h2>
+        <ol className="pasos">
+          <li>
+            <span className="paso-numero">1</span>
+            <div>
+              <strong>Elige tu título</strong>
+              <p>PNB, PER, Patrón de Yate o Capitán. Cada uno tiene sus límites y su examen.</p>
+            </div>
+          </li>
+          <li>
+            <span className="paso-numero">2</span>
+            <div>
+              <strong>Estudia la teoría</strong>
+              <p>Unidades cortas, con dibujos, ejemplos y la opción de escucharlas en voz alta.</p>
+            </div>
+          </li>
+          <li>
+            <span className="paso-numero">3</span>
+            <div>
+              <strong>Haz tests sin límite</strong>
+              <p>Corrige cada pregunta o todo al final. Repite solo las que falles.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
       <section>
-        <h2>Así de simple</h2>
+        <h2>Sin letra pequeña</h2>
         <ul className="ventajas">
           <li>
             <strong>Sin límites.</strong> Haz todos los tests que quieras.

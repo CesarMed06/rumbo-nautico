@@ -62,7 +62,7 @@ export default function Layout() {
               onClick={() => setTema(tema === 'oscuro' ? 'claro' : 'oscuro')}
               aria-pressed={tema === 'oscuro'}
             >
-              {tema === 'oscuro' ? '☀️ Claro' : '🌙 Oscuro'}
+              <span aria-hidden="true">🌙</span> Tema oscuro
             </button>
           </div>
         </div>

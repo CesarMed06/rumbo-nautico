@@ -10,6 +10,9 @@ export default function Titulacion() {
 
   if (!titulo) return <NoEncontrada />
 
+  const disponibles = unidadesPer.filter((unidad) => unidad.disponible).length
+  const testsHechos = unidadesPer.filter((unidad) => leerResultado(unidad.id)).length
+
   return (
     <>
       <p className="miga">
@@ -17,39 +20,124 @@ export default function Titulacion() {
       </p>
       <h1>{titulo.nombre}</h1>
       <p className="entrada">{titulo.descripcion}</p>
-      <p className="dato">{titulo.examen}</p>
+
+      <div className="panel-datos">
+        <div>
+          <span className="dato-etiqueta">
+            {titulo.id === 'licencia' ? 'Formación' : 'Examen teórico'}
+          </span>
+          <strong>{titulo.examen}</strong>
+        </div>
+        <p className="nota">
+          El temario es el mismo en toda España (RD 875/2014). Lo que cambia según tu comunidad
+          autónoma son las convocatorias, las tasas y las prácticas.
+        </p>
+      </div>
 
       {titulo.id === 'per' ? (
-        <section>
-          <h2>Las 11 unidades del temario</h2>
-          <p className="nota">Contenido basado en el Real Decreto 875/2014.</p>
-          <ol className="lista-unidades">
-            {unidadesPer.map((unidad) => {
-              const resultado = leerResultado(unidad.id)
-              return (
-                <li key={unidad.id}>
-                  <Link to={`/per/unidad/${unidad.id}`}>
+        <>
+          <div className="panel-progreso">
+            <div>
+              <strong>
+                {disponibles} de {unidadesPer.length}
+              </strong>
+              <span>unidades con teoría</span>
+            </div>
+            <div>
+              <strong>
+                {testsHechos} de {unidadesPer.length}
+              </strong>
+              <span>tests hechos</span>
+            </div>
+          </div>
+
+          <nav className="nav-apartados" aria-label="Apartados del PER">
+            <a href="#teoria">Teoría</a>
+            <a href="#tests">Tests</a>
+          </nav>
+
+          <section id="teoria">
+            <h2>1. Teoría</h2>
+            <p className="nota">
+              Lee la unidad y, cuando la tengas clara, pasa al test. Cada una tiene su resumen.
+            </p>
+            <ol className="lista-unidades">
+              {unidadesPer.map((unidad) => {
+                const contenido = (
+                  <>
                     <span className="numero">{unidad.numero}</span>
                     <span className="contenido-unidad">
                       <strong>{unidad.nombre}</strong>
                       <small>{unidad.resumen}</small>
-                      {unidad.disponible && <span className="etiqueta">Teoría y test</span>}
-                      {resultado && (
-                        <span className="marcador">
-                          Mejor test: {resultado.aciertos} de {resultado.total}
-                        </span>
+                      {unidad.disponible ? (
+                        <span className="etiqueta">Disponible</span>
+                      ) : (
+                        <span className="etiqueta apagada">En preparación</span>
                       )}
                     </span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ol>
-        </section>
+                  </>
+                )
+                return (
+                  <li key={unidad.id}>
+                    {unidad.disponible ? (
+                      <Link to={`/per/unidad/${unidad.id}`}>{contenido}</Link>
+                    ) : (
+                      <div className="fila-unidad">{contenido}</div>
+                    )}
+                  </li>
+                )
+              })}
+            </ol>
+          </section>
+
+          <section id="tests">
+            <h2>2. Tests</h2>
+            <p className="nota">
+              Elige el tema. Puedes corregir pregunta a pregunta o todo al final, y repetir solo
+              las que falles.
+            </p>
+            <ul className="lista-tests">
+              {unidadesPer.map((unidad) => {
+                const resultado = leerResultado(unidad.id)
+                return (
+                  <li key={unidad.id}>
+                    <div>
+                      <strong>
+                        {unidad.numero}. {unidad.nombre}
+                      </strong>
+                      <small>
+                        {resultado
+                          ? `Mejor resultado: ${resultado.aciertos} de ${resultado.total}`
+                          : 'Todavía sin hacer'}
+                      </small>
+                    </div>
+                    {unidad.disponible ? (
+                      <Link className="boton-test" to={`/per/unidad/${unidad.id}/test`}>
+                        Hacer test
+                      </Link>
+                    ) : (
+                      <span className="etiqueta apagada">Pronto</span>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        </>
       ) : (
-        <p className="aviso">
-          Este temario está en preparación. De momento ya puedes estudiar la unidad 1 del PER.
-        </p>
+        <div className="aviso">
+          <p>
+            <strong>Este temario todavía no está.</strong> Empezamos por el PER, que ya tiene la
+            primera unidad completa.
+          </p>
+          <p className="nota">
+            Cuando esté, tendrá la misma estructura: teoría por unidades y tests con la
+            explicación de cada respuesta.
+          </p>
+          <Link className="boton-secundario" to="/titulacion/per">
+            Ver el PER disponible
+          </Link>
+        </div>
       )}
     </>
   )

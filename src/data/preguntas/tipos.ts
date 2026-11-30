@@ -3,6 +3,7 @@ export type Pregunta = {
   enunciado: string
   opciones: string[]
   correcta: number
+  explicaciones: string[]
   explicacion: string
   fuente: string
 }

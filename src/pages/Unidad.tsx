@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { unidadesPer } from '../data/per'
+import { unidadesDe, tituloDe } from '../data/titulaciones'
 import { contenidosPorUnidad } from '../data/unidades'
 import type { UnidadContenido } from '../data/unidades/tipos'
 import BarcoDiagrama from '../components/BarcoDiagrama'
@@ -18,6 +18,7 @@ function textoParaLeer(contenido: UnidadContenido) {
         partes.push(
           [bloque.cabecera.join('. '), ...bloque.filas.map((fila) => fila.join(': '))].join('. ')
         )
+      else if (bloque.tipo === 'destacado') partes.push(`${bloque.titulo}. ${bloque.texto}`)
       else partes.push(bloque.texto)
     }
   }
@@ -25,24 +26,32 @@ function textoParaLeer(contenido: UnidadContenido) {
   return partes.join('. ')
 }
 
-export default function Unidad() {
+export default function Unidad({ titulacionId = 'per' }: { titulacionId?: string }) {
   const { id } = useParams()
-  const unidad = unidadesPer.find((u) => u.id === id)
+  const unidades = unidadesDe(titulacionId)
+  const unidad = unidades.find((u) => u.id === id)
   const contenido = id ? contenidosPorUnidad[id] : undefined
+  const titulo = tituloDe(titulacionId)
+  const corto = titulacionId === 'pnb' ? 'PNB' : 'PER'
 
   if (!unidad) return <NoEncontrada />
 
-  const resultado = leerResultado(unidad.id)
+  const numero = unidades.findIndex((u) => u.id === unidad.id) + 1
+  const resultado = leerResultado(`${titulacionId}:${unidad.id}`)
 
   return (
     <>
       <Miga
         pasos={[
           { texto: 'Inicio', to: '/' },
-          { texto: 'PER', to: '/titulacion/per' },
+          { texto: corto, to: `/titulacion/${titulacionId}` },
           { texto: unidad.nombre },
         ]}
       />
+      <p className="contexto">
+        Estás estudiando <strong>{titulo?.nombre ?? corto}</strong> · Unidad {numero} de{' '}
+        {unidades.length} · {unidad.nombre}
+      </p>
       <h1>
         {unidad.emoji} {unidad.nombre}
       </h1>
@@ -144,9 +153,7 @@ export default function Unidad() {
           {contenido.recursos && (
             <section className="recursos">
               <h2>Para ver y ampliar</h2>
-              <p className="nota">
-                Vídeos y fuentes externas. Se abren en una pestaña nueva.
-              </p>
+              <p className="nota">Vídeos y fuentes externas. Se abren en una pestaña nueva.</p>
               <ul className="lista-recursos">
                 {contenido.recursos.map((recurso) => (
                   <li key={recurso.url}>
@@ -175,10 +182,10 @@ export default function Unidad() {
               </p>
             )}
             <div className="acciones">
-              <Link className="boton" to={`/per/unidad/${unidad.id}/test`}>
+              <Link className="boton" to={`/${titulacionId}/unidad/${unidad.id}/test`}>
                 Hacer el test de esta unidad
               </Link>
-              <Link className="boton-secundario" to="/titulacion/per">
+              <Link className="boton-secundario" to={`/titulacion/${titulacionId}`}>
                 Volver al temario
               </Link>
             </div>
@@ -192,10 +199,10 @@ export default function Unidad() {
             {unidad.numero} del Real Decreto 875/2014.
           </p>
           <div className="acciones">
-            <Link className="boton" to={`/per/unidad/${unidad.id}/test`}>
+            <Link className="boton" to={`/${titulacionId}/unidad/${unidad.id}/test`}>
               Hacer el test de esta unidad
             </Link>
-            <Link className="boton-secundario" to="/titulacion/per">
+            <Link className="boton-secundario" to={`/titulacion/${titulacionId}`}>
               Volver al temario
             </Link>
           </div>

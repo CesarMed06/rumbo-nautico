@@ -25,3 +25,26 @@ export function prepararPreguntas(base: Pregunta[], cuantas: number, mezclar: bo
   if (!mezclar) return base.slice(0, cuantas)
   return barajar(base).slice(0, cuantas).map(mezclarOpciones)
 }
+
+const RECIENTES = 'nautema:recientes:v1'
+const MAXIMO_RECIENTES = 80
+
+export function leerRecientes(): string[] {
+  const bruto = localStorage.getItem(RECIENTES)
+  if (!bruto) return []
+  try {
+    const lista = JSON.parse(bruto)
+    return Array.isArray(lista) ? lista.filter((id): id is string => typeof id === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+export function recordarVistas(ids: string[]) {
+  const vistas = Array.from(new Set([...ids, ...leerRecientes()])).slice(0, MAXIMO_RECIENTES)
+  try {
+    localStorage.setItem(RECIENTES, JSON.stringify(vistas))
+  } catch {
+    return
+  }
+}

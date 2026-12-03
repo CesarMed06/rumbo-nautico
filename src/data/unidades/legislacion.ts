@@ -126,6 +126,48 @@ export const unidadLegislacion: UnidadContenido = {
         },
       ],
     },
+    {
+      id: 'normativa',
+      titulo: 'Normativa vigente y cambios recientes',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto:
+            'Las reglas cambian y el examen se actualiza con ellas. Esta sección recoge los cambios que ya están en vigor, con su norma y su fecha, para que no estudies una versión antigua.',
+        },
+        {
+          tipo: 'destacado',
+          titulo: 'RD 1188/2025: el alquiler ya exige título desde el 1 de octubre de 2026',
+          texto:
+            'El Real Decreto 1188/2025, de 26 de diciembre, modificó el artículo 10 del RD 875/2014. Desde el 1 de octubre de 2026, quien gobierne una embarcación de recreo en régimen de arrendamiento náutico necesita licencia de navegación o la titulación correspondiente, también en las embarcaciones a motor de hasta 5 metros y 15 CV que antes estaban exentas. El uso privado o deportivo de esas mismas embarcaciones pequeñas sigue sin exigir título, con las condiciones de siempre: hasta 5 m, 15 CV, 2 millas de puerto y navegación diurna.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'Una excepción para navegar sin título no es lo mismo que las atribuciones de un título: no las mezcles en el examen.',
+            'El contenido teórico se rige por el RD 875/2014 y su anexo II; las convocatorias, tasas y prácticas dependen de tu comunidad autónoma.',
+            'Antes de matricularte, consulta la convocatoria oficial y comprueba la fecha de la última actualización.',
+            'Si una pregunta del banco queda desactualizada por un cambio normativo, se revisa y se corrige; la norma publicada manda siempre.',
+          ],
+        },
+      ],
+    },
+  ],
+  recursos: [
+    {
+      tipo: 'oficial',
+      titulo: 'Real Decreto 875/2014 consolidado',
+      descripcion:
+        'Texto vigente de las titulaciones náuticas de recreo, con las modificaciones posteriores.',
+      url: 'https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344',
+    },
+    {
+      tipo: 'oficial',
+      titulo: 'Real Decreto 1188/2025',
+      descripcion:
+        'Modificación del artículo 10: alquiler y excepciones a la titulación, en vigor desde el 1 de octubre de 2026.',
+      url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-27010',
+    },
   ],
   resumen: [
     'Cada título tiene una eslora máxima y una distancia a la costa: son sus atribuciones y no se pueden superar.',
@@ -134,5 +176,6 @@ export const unidadLegislacion: UnidadContenido = {
     'El patrón responde de la seguridad de la tripulación y de los daños a terceros.',
     'Alcohol, vertidos y exceso de velocidad son infracciones graves, no simples descuidos.',
     'El título se expide después de acreditar las prácticas, no solo con aprobar el examen.',
+    'Desde el 1 de octubre de 2026, el alquiler de embarcaciones de recreo exige licencia o titulación (RD 1188/2025).',
   ],
 }

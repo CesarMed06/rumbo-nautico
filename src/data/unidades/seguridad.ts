@@ -99,7 +99,7 @@ export const unidadSeguridad: UnidadContenido = {
         {
           tipo: 'lista',
           items: [
-            'Radiobaliza EPIRB: emite en 406 MHz y en 121,5 MHz; se registra a nombre del barco y solo se activa en una emergencia real.',
+            'Radiobaliza EPIRB: la alerta de socorro se transmite por satélite en 406 MHz, con la identidad y la posición del barco. La señal de 121,5 MHz (y en algunos modelos el AIS) sirve para que el equipo de rescate te localice. Se registra a nombre del barco y solo se activa en una emergencia real.',
             'SART (transpondedor de radar): responde a los radares de los barcos de salvamento señalando tu posición en su pantalla.',
             'Radio VHF: el canal 16 es el de socorro y llamada. Con DSC, la alerta se envía pulsando el botón de socorro.',
             'El teléfono móvil sirve de apoyo, pero en el mar no hay cobertura en todas partes: la radio es el equipo principal.',
@@ -124,8 +124,13 @@ export const unidadSeguridad: UnidadContenido = {
             ['A', 'Sólidos: madera, cabos, papel, tejidos', 'Extintor de agua o polvo ABC, enfriando'],
             ['B', 'Líquidos: gasolina, gasóleo, aceite', 'Polvo ABC o espuma; nunca agua, que lo extiende'],
             ['C', 'Gases: butano, propano', 'Polvo ABC; primero se cierra la llave del gas'],
-            ['Eléctrico', 'Cuadros, baterías, cables', 'CO₂ o polvo; nunca agua'],
           ],
+        },
+        {
+          tipo: 'destacado',
+          titulo: 'El riesgo eléctrico no es una clase de fuego',
+          texto:
+            'Las clases A, B y C se refieren al combustible que arde. Un cuadro, una batería o un cable bajo tensión no forman una clase aparte: son un riesgo eléctrico. Primero se corta la corriente; si no se puede, se usa CO₂ o polvo y nunca agua.',
         },
         {
           tipo: 'lista',
@@ -174,6 +179,6 @@ export const unidadSeguridad: UnidadContenido = {
     'Un chaleco por persona, puesto y ajustado en cuanto el tiempo empeora.',
     'Bengalas y extintores caducan: revisa fechas antes de cada temporada.',
     'Fuego a bordo: cortar combustible y corriente, extintor en la base de las llamas y, si no se controla, MAYDAY y abandono.',
-    'La radiobaliza 406 MHz y el canal 16 son los equipos principales de socorro.',
+    'La radiobaliza transmite la alerta en 406 MHz y facilita la localización en 121,5 MHz; el canal 16 es la llamada de socorro por radio.',
   ],
 }

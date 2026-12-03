@@ -1,3 +1,5 @@
+import { unidadesPer } from './per'
+
 export type Titulacion = {
   id: string
   nombre: string
@@ -38,3 +40,27 @@ export const titulaciones: Titulacion[] = [
     examen: '40 preguntas · 150 minutos · 28 aciertos',
   },
 ]
+
+export const unidadesPnb = [
+  'nomenclatura',
+  'amarre-fondeo',
+  'seguridad',
+  'legislacion',
+  'balizamiento',
+  'ripa',
+]
+
+export function tituloDe(id: string | undefined) {
+  return titulaciones.find((titulo) => titulo.id === id)
+}
+
+export function unidadesDe(titulacionId: string) {
+  if (titulacionId === 'pnb') {
+    return unidadesPer.filter((unidad) => unidadesPnb.includes(unidad.id))
+  }
+  return unidadesPer
+}
+
+export function titulacionDisponible(id: string) {
+  return id === 'per' || id === 'pnb'
+}

@@ -1,0 +1,138 @@
+import type { UnidadContenido } from './tipos'
+
+export const unidadLegislacion: UnidadContenido = {
+  id: 'legislacion',
+  titulo: 'Legislación',
+  introduccion:
+    'Qué título necesitas para cada barco, qué papeles tienen que ir a bordo y de qué respondes cuando llevas el mando. La legislación es la unidad más «de memoria» del examen, pero casi todo sale de tres ideas: atribuciones, documentación y responsabilidad.',
+  secciones: [
+    {
+      id: 'titulos',
+      titulo: 'Títulos y atribuciones',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto:
+            'Cada título náutico de recreo permite mandar barcos hasta una eslora y navegar hasta una distancia de la costa. Esas son sus atribuciones, y no se pueden superar aunque el barco sea capaz de hacerlo. El temario es común en toda España (Real Decreto 875/2014); lo que cambia por comunidades son las convocatorias y las tasas.',
+        },
+        {
+          tipo: 'tabla',
+          titulo: 'Atribuciones de los títulos de recreo',
+          cabecera: ['Título', 'Eslora máxima', 'Distancia de la costa'],
+          filas: [
+            ['Licencia de Navegación', 'Hasta 6 m', 'Hasta 2 millas de puerto, solo de día'],
+            ['Patrón de Navegación Básica (PNB)', 'Hasta 8 m', 'Hasta 5 millas de puerto o abrigo'],
+            ['Patrón de Embarcaciones de Recreo (PER)', 'Hasta 15 m', 'Hasta 12 millas de la costa'],
+            ['Patrón de Yate', 'Hasta 24 m', 'Hasta 150 millas de la costa'],
+            ['Capitán de Yate', 'Hasta 24 m de eslora', 'Sin límite geográfico'],
+          ],
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'La Licencia de Navegación se obtiene con un curso, sin examen oficial, y no habilita para llevar motos náuticas de más de 5 m ni para navegar de noche.',
+            'Para el PNB y superiores hay que tener 18 años y superar el examen teórico; el PNB exige además las prácticas básicas de seguridad y navegación.',
+            'El PER habilita también las motos náuticas sin límite de potencia y la navegación nocturna.',
+            'Para llevar una embarcación de más de 10 m a motor hace falta, además, el certificado de patrón profesional o la habilitación correspondiente según el caso.',
+            'El título debe llevarse a bordo, en vigor, junto con el DNI o pasaporte.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'documentacion',
+      titulo: 'Documentación del barco',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto:
+            'Un barco de recreo es un bien registrado, y llevarlo sin papeles es como conducir un coche sin matrícula. La documentación básica debe ir a bordo y estar en vigor.',
+        },
+        {
+          tipo: 'tabla',
+          titulo: 'Papeles que deben ir a bordo',
+          cabecera: ['Documento', 'Qué acredita'],
+          filas: [
+            ['Título del patrón y DNI', 'Que quien manda está habilitado'],
+            ['Certificado de navegabilidad o de matriculación', 'Que el barco está registrado y puede navegar'],
+            ['Seguro de responsabilidad civil', 'Que hay cobertura si se causa un daño a terceros'],
+            ['Licencia de estación de barco', 'Que la radio VHF está autorizada (si se lleva radio)'],
+            ['Recibo del último impuesto o tasa', 'Que el barco está al corriente de sus obligaciones'],
+          ],
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'El seguro de responsabilidad civil es obligatorio para navegar con embarcaciones de recreo, aunque el barco esté parado en el puerto.',
+            'La matrícula va pintada o adherida en ambos costados de proa, bien visible.',
+            'Si cambias de dueño, de motor o de nombre, hay que comunicarlo a la Capitanía Marítima y actualizar los papeles.',
+            'La licencia de estación de barco se tramita ante la Secretaría de Estado de Telecomunicaciones; sin ella no se puede usar la VHF.',
+          ],
+        },
+      ],
+    },
+    {
+      id: 'obligaciones',
+      titulo: 'Obligaciones y responsabilidad del patrón',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto:
+            'El patrón responde de la seguridad de todos los que van a bordo, del barco y de los daños que se causen a terceros. Esa responsabilidad no se reparte: es suya aunque otro lleve el timón en un momento dado.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'Mantener una vigilancia permanente y navegar a una velocidad segura para las circunstancias.',
+            'No navegar bajo los efectos del alcohol o de las drogas: además de ser peligroso, es una infracción grave.',
+            'Auxiliar a cualquier persona en peligro en la mar, siempre que no se ponga en riesgo el propio barco.',
+            'Respetar las zonas de baño, las boyas y los límites de velocidad en puerto y en aguas interiores.',
+            'No verter residuos, aceites ni basura al mar: está prohibido y se sanciona.',
+            'Comunicar los accidentes y abordajes a la Capitanía Marítima y a Salvamento Marítimo.',
+          ],
+        },
+        {
+          tipo: 'destacado',
+          titulo: 'La velocidad también es legislación',
+          texto:
+            'Dentro de puerto y en aguas interiores se navega despacio y sin producir olas que molesten a los amarres. Cerca de bañistas, la velocidad mínima que permita gobernar. Una estela grande puede ser una sanción y, sobre todo, un susto a quien está en el agua.',
+        },
+      ],
+    },
+    {
+      id: 'practicas',
+      titulo: 'Prácticas y titulación: lo que no es examen',
+      bloques: [
+        {
+          tipo: 'texto',
+          texto:
+            'El examen teórico no es el título. Para que el título se expida hay que acreditar las prácticas correspondientes, que se hacen en escuela homologada o con un patrón autorizado, y presentar la documentación en la comunidad autónoma.',
+        },
+        {
+          tipo: 'lista',
+          items: [
+            'PNB: prácticas básicas de seguridad y navegación (normalmente 8 horas).',
+            'PER: prácticas de navegación y seguridad, más un curso de radiofonía de 12 horas si se quiere usar la VHF.',
+            'Patrón de Yate y Capitán de Yate: prácticas de navegación y, en su caso, de astronomía.',
+            'Las prácticas caducan: si tardas demasiado en presentar el título, pueden pedirte repetirlas.',
+            'El título se renueva o se actualiza según la normativa de cada comunidad; si cambias de residencia, se comunica.',
+          ],
+        },
+        {
+          tipo: 'destacado',
+          titulo: 'Guarda los papeles de las prácticas',
+          texto:
+            'El certificado de prácticas y el de radiofonía son documentos que te van a pedir al matricular el título. Escanéalos y guárdalos también en el móvil: se pierden con más facilidad que el título.',
+        },
+      ],
+    },
+  ],
+  resumen: [
+    'Cada título tiene una eslora máxima y una distancia a la costa: son sus atribuciones y no se pueden superar.',
+    'PER: hasta 15 m y 12 millas; PNB: hasta 8 m y 5 millas; Capitán de Yate: sin límite geográfico.',
+    'A bordo: título, DNI, certificado del barco, seguro de responsabilidad civil y licencia de radio si hay VHF.',
+    'El patrón responde de la seguridad de la tripulación y de los daños a terceros.',
+    'Alcohol, vertidos y exceso de velocidad son infracciones graves, no simples descuidos.',
+    'El título se expide después de acreditar las prácticas, no solo con aprobar el examen.',
+  ],
+}

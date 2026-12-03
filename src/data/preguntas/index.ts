@@ -10,17 +10,37 @@ import { preguntasEmergencias } from './emergencias'
 import { preguntasMeteorologia } from './meteorologia'
 import { preguntasTeoriaNavegacion } from './teoria-navegacion'
 import { preguntasCartaNavegacion } from './carta-navegacion'
+import {
+  ampliacionNomenclatura,
+  ampliacionAmarre,
+  ampliacionSeguridad,
+  ampliacionLegislacion,
+} from './ampliacion-basico'
+import { ampliacionBalizamiento, ampliacionRipa, ampliacionManiobra } from './ampliacion-mar'
+import {
+  ampliacionEmergencias,
+  ampliacionMeteorologia,
+  ampliacionTeoriaNavegacion,
+  ampliacionCartaNavegacion,
+} from './ampliacion-avanzado'
 
 export const preguntasPorUnidad: Record<string, Pregunta[]> = {
-  nomenclatura: preguntasNomenclatura,
-  'amarre-fondeo': preguntasAmarreFondeo,
-  seguridad: preguntasSeguridad,
-  legislacion: preguntasLegislacion,
-  balizamiento: preguntasBalizamiento,
-  ripa: preguntasRipa,
-  maniobra: preguntasManiobra,
-  emergencias: preguntasEmergencias,
-  meteorologia: preguntasMeteorologia,
-  'teoria-navegacion': preguntasTeoriaNavegacion,
-  'carta-navegacion': preguntasCartaNavegacion,
+  nomenclatura: [...preguntasNomenclatura, ...ampliacionNomenclatura],
+  'amarre-fondeo': [...preguntasAmarreFondeo, ...ampliacionAmarre],
+  seguridad: [...preguntasSeguridad, ...ampliacionSeguridad],
+  legislacion: [...preguntasLegislacion, ...ampliacionLegislacion],
+  balizamiento: [...preguntasBalizamiento, ...ampliacionBalizamiento],
+  ripa: [...preguntasRipa, ...ampliacionRipa],
+  maniobra: [...preguntasManiobra, ...ampliacionManiobra],
+  emergencias: [...preguntasEmergencias, ...ampliacionEmergencias],
+  meteorologia: [...preguntasMeteorologia, ...ampliacionMeteorologia],
+  'teoria-navegacion': [...preguntasTeoriaNavegacion, ...ampliacionTeoriaNavegacion],
+  'carta-navegacion': [...preguntasCartaNavegacion, ...ampliacionCartaNavegacion],
 }
+
+export const totalPreguntas = Object.values(preguntasPorUnidad).reduce(
+  (suma, lista) => suma + lista.length,
+  0
+)
+
+export const todasLasPreguntas: Pregunta[] = Object.values(preguntasPorUnidad).flat()

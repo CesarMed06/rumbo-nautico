@@ -30,6 +30,7 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Seguridad en la mar',
     emoji: '🦺',
     resumen: 'Material de seguridad, extintores, bengalas y radiobalizas.',
+    disponible: true,
   },
   {
     numero: 4,
@@ -37,6 +38,7 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Legislación',
     emoji: '📜',
     resumen: 'Títulos, documentación del barco, seguros y obligaciones del patrón.',
+    disponible: true,
   },
   {
     numero: 5,
@@ -44,6 +46,7 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Balizamiento',
     emoji: '🚩',
     resumen: 'Marcas laterales, cardinales, de peligro y de aguas seguras.',
+    disponible: true,
   },
   {
     numero: 6,
@@ -51,6 +54,7 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Reglamento (RIPA)',
     emoji: '🧭',
     resumen: 'Reglas de rumbo y gobierno, preferencias, luces y señales.',
+    disponible: true,
   },
   {
     numero: 7,
@@ -58,6 +62,7 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Maniobra',
     emoji: '🕹️',
     resumen: 'Atraque, desatraque, maniobras en puerto y con mal tiempo.',
+    disponible: true,
   },
   {
     numero: 8,
@@ -65,6 +70,7 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Emergencias',
     emoji: '🆘',
     resumen: 'Hombre al agua, abordajes, vía de agua e incendios a bordo.',
+    disponible: true,
   },
   {
     numero: 9,
@@ -72,6 +78,7 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Meteorología',
     emoji: '🌦️',
     resumen: 'Vientos, nubes, borrascas y cómo leer la previsión del tiempo.',
+    disponible: true,
   },
   {
     numero: 10,
@@ -79,6 +86,7 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Teoría de navegación',
     emoji: '📐',
     resumen: 'Coordenadas, rumbos, distancias, mareas y corrientes.',
+    disponible: true,
   },
   {
     numero: 11,
@@ -86,5 +94,6 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Carta de navegación',
     emoji: '🗺️',
     resumen: 'Situarse en la carta, trazar derrotas y corregir el rumbo.',
+    disponible: true,
   },
 ]

@@ -6,6 +6,15 @@ import { leerResultado } from '../services/progreso'
 import Miga from '../components/Miga'
 import NoEncontrada from './NoEncontrada'
 
+const unidadesPnb = [
+  'nomenclatura',
+  'amarre-fondeo',
+  'seguridad',
+  'legislacion',
+  'balizamiento',
+  'ripa',
+]
+
 export default function Titulacion() {
   const { id } = useParams()
   const titulo = titulaciones.find((t) => t.id === id)
@@ -14,6 +23,11 @@ export default function Titulacion() {
 
   const disponibles = unidadesPer.filter((unidad) => unidad.disponible).length
   const testsHechos = unidadesPer.filter((unidad) => leerResultado(unidad.id)).length
+  const examen = examenDe(titulo.id)
+  const unidadesDelTitulo =
+    titulo.id === 'pnb'
+      ? unidadesPer.filter((unidad) => unidadesPnb.includes(unidad.id))
+      : unidadesPer
 
   return (
     <>
@@ -61,40 +75,45 @@ export default function Titulacion() {
               Hacer un simulacro completo
             </Link>
           </section>
+        </>
+      ) : examen ? (
+        <section id="simulacro" className="simulacro-aviso">
+          <h2>Simulacro oficial del {titulo.nombre}</h2>
+          <p>
+            {examen.bloques.reduce((suma, bloque) => suma + bloque.preguntas, 0)} preguntas,{' '}
+            {examen.minutos} minutos y {examen.aciertosMinimos} aciertos mínimos. Las preguntas de
+            este simulacro salen de las unidades que comparten el PNB y el PER.
+          </p>
+          <Link className="boton" to={`/simulacro/${titulo.id}`}>
+            Hacer un simulacro completo
+          </Link>
+        </section>
+      ) : null}
 
+      {examen ? (
+        <>
           <section id="teoria">
             <h2>1. Teoría</h2>
             <p className="nota">
-              Lee la unidad y, cuando la tengas clara, pasa al test. Cada una tiene su resumen.
+              {titulo.id === 'pnb'
+                ? 'El PNB comparte estas seis unidades con el PER. La teoría es la misma y los tests también.'
+                : 'Lee la unidad y, cuando la tengas clara, pasa al test. Cada una tiene su resumen.'}
             </p>
             <ol className="lista-unidades">
-              {unidadesPer.map((unidad) => {
-                const contenido = (
-                  <>
+              {unidadesDelTitulo.map((unidad) => (
+                <li key={unidad.id}>
+                  <Link to={`/per/unidad/${unidad.id}`}>
                     <span className="numero">{unidad.numero}</span>
                     <span className="contenido-unidad">
                       <strong>
                         {unidad.emoji} {unidad.nombre}
                       </strong>
                       <small>{unidad.resumen}</small>
-                      {unidad.disponible ? (
-                        <span className="etiqueta">Disponible</span>
-                      ) : (
-                        <span className="etiqueta apagada">En preparación</span>
-                      )}
+                      <span className="etiqueta">Disponible</span>
                     </span>
-                  </>
-                )
-                return (
-                  <li key={unidad.id}>
-                    {unidad.disponible ? (
-                      <Link to={`/per/unidad/${unidad.id}`}>{contenido}</Link>
-                    ) : (
-                      <div className="fila-unidad">{contenido}</div>
-                    )}
-                  </li>
-                )
-              })}
+                  </Link>
+                </li>
+              ))}
             </ol>
           </section>
 
@@ -105,7 +124,7 @@ export default function Titulacion() {
               las que falles.
             </p>
             <ul className="lista-tests">
-              {unidadesPer.map((unidad) => {
+              {unidadesDelTitulo.map((unidad) => {
                 const resultado = leerResultado(unidad.id)
                 return (
                   <li key={unidad.id}>
@@ -118,7 +137,6 @@ export default function Titulacion() {
                         {resultado
                           ? `Mejor resultado: ${resultado.aciertos} de ${resultado.total}`
                           : 'Todavía sin hacer'}
-                        {!unidad.disponible && ' · Teoría en preparación'}
                       </small>
                     </div>
                     <Link className="boton-test" to={`/per/unidad/${unidad.id}/test`}>
@@ -130,35 +148,11 @@ export default function Titulacion() {
             </ul>
           </section>
         </>
-      ) : examenDe(titulo.id) ? (
-        <>
-          <section className="simulacro-aviso">
-            <h2>Simulacro oficial del {titulo.nombre}</h2>
-            <p>
-              {examenDe(titulo.id)?.bloques.reduce((suma, bloque) => suma + bloque.preguntas, 0)}{' '}
-              preguntas, {examenDe(titulo.id)?.minutos} minutos y{' '}
-              {examenDe(titulo.id)?.aciertosMinimos} aciertos mínimos. Las preguntas de este
-              simulacro salen de las unidades que comparten el PNB y el PER.
-            </p>
-            <Link className="boton" to={`/simulacro/${titulo.id}`}>
-              Hacer un simulacro completo
-            </Link>
-          </section>
-          <div className="aviso">
-            <p>
-              <strong>La teoría de este temario todavía no está.</strong> El simulacro ya
-              funciona con el banco de preguntas del PER.
-            </p>
-            <Link className="boton-secundario" to="/titulacion/per">
-              Ver el PER
-            </Link>
-          </div>
-        </>
       ) : (
         <div className="aviso">
           <p>
-            <strong>Este temario todavía no está.</strong> Empezamos por el PER, que ya tiene
-            teoría y tests de todas las unidades.
+            <strong>Este temario todavía no está.</strong> Empezamos por el PNB y el PER, que ya
+            tienen teoría y tests de todas sus unidades.
           </p>
           <p className="nota">
             Cuando esté, tendrá la misma estructura: teoría por unidades y tests con la

@@ -1169,3 +1169,158 @@ section[id],
     gap: 0.5rem;
   }
 }
+
+.tabla-teoria {
+  margin: 1.2rem 0;
+  border: 1px solid var(--borde);
+  border-radius: 0.6rem;
+  overflow: hidden;
+  background: var(--superficie, #fff);
+}
+
+.tabla-teoria figcaption {
+  font-weight: 700;
+  padding: 0.7rem 0.9rem;
+  background: var(--arena);
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla-scroll {
+  overflow-x: auto;
+}
+
+.tabla-teoria table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.tabla-teoria th,
+.tabla-teoria td {
+  text-align: left;
+  padding: 0.6rem 0.9rem;
+  border-bottom: 1px solid var(--borde);
+  vertical-align: top;
+}
+
+.tabla-teoria thead th {
+  background: var(--arena);
+}
+
+.tabla-teoria tbody th {
+  white-space: nowrap;
+  width: 30%;
+}
+
+.tabla-teoria tbody tr:last-child th,
+.tabla-teoria tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.simulacro-aviso {
+  background: var(--arena);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--azul);
+  border-radius: 0.8rem;
+  padding: 1.2rem 1.4rem;
+  margin: 2rem 0;
+}
+
+.barra-simulacro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.reloj {
+  font-size: 1.3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.reloj-apurado {
+  color: #b3261e;
+}
+
+.tabla-examen {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8rem 0 1.4rem;
+}
+
+.tabla-examen th,
+.tabla-examen td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--borde);
+}
+
+.tabla-examen thead th {
+  background: var(--arena);
+}
+
+.tabla-examen .fila-mal {
+  background: rgba(179, 38, 30, 0.08);
+}
+
+.rejilla-preguntas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.8rem 0 1.6rem;
+}
+
+.numero-pregunta {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--borde);
+  border-radius: 0.45rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.numero-pregunta.contestada {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+}
+
+.numero-pregunta.marcada {
+  border: 2px solid #b3261e;
+}
+
+.numero-pregunta.actual {
+  outline: 3px solid var(--azul-claro);
+  outline-offset: 2px;
+}
+
+.dialogo-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(6, 24, 38, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  z-index: 50;
+}
+
+.dialogo {
+  background: var(--superficie, #fff);
+  color: inherit;
+  border-radius: 0.9rem;
+  padding: 1.5rem;
+  max-width: 30rem;
+  width: 100%;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+}
+
+.dialogo h2 {
+  margin-top: 0;
+}

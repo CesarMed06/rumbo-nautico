@@ -99,10 +99,40 @@ export const unidadNomenclatura: UnidadContenido = {
           ],
         },
         {
-          tipo: 'destacado',
+          tipo: 'tabla',
           titulo: 'Palabras del fondeo',
+          cabecera: ['Término', 'Qué significa'],
+          filas: [
+            ['Virar', 'Recoger la línea de fondeo, acercando el barco al ancla.'],
+            ['Filar', 'Soltar línea de fondeo poco a poco.'],
+            ['A la pendura', 'Con el ancla colgando del molinete, fuera del agua y lista para dar fondo.'],
+            [
+              'A pique',
+              'Con la línea de fondeo vertical y tensa sobre el ancla: el barco está justo encima de ella.',
+            ],
+            ['Levar', 'Sacar el ancla del fondo.'],
+            ['Zarpar', 'Salir del fondeadero, normalmente después de levar.'],
+            [
+              'Clara y libre',
+              'El ancla sale limpia: sin enganches, sin cabos, sin algas ni piedras. Es lo que se busca al levar.',
+            ],
+          ],
+        },
+        {
+          tipo: 'destacado',
+          titulo: 'A pique no es «tocando el fondo»',
           texto:
-            'Virar es recoger la línea. Filar es soltarla. A la pendura es llevar el ancla colgando, sin tocar el fondo. A pique es dejarla en el fondo. Levar es sacarla del fondo. Zarpar es salir del fondeo.',
+            'Es la posición de la línea, no la del ancla. Cuando la cadena queda vertical y tensa, el barco está a pique sobre su ancla. Si el ancla está simplemente apoyada en el fondo con el barco desplazado, no está a pique.',
+        },
+        {
+          tipo: 'tabla',
+          titulo: 'Qué ancla va mejor en cada fondo',
+          cabecera: ['Ancla', 'Dónde agarra mejor'],
+          filas: [
+            ['Arado', 'Arena y fango. Es la más habitual a bordo por su agarre.'],
+            ['Danforth', 'Arena y fondos blandos, con uñas planas y articuladas.'],
+            ['Rezón', 'Roca y algas. Suele llevarse como ancla de respeto, plegada.'],
+          ],
         },
       ],
     },
@@ -168,14 +198,15 @@ export const unidadNomenclatura: UnidadContenido = {
             'Franco bordo: la altura desde la línea de flotación hasta la cubierta.',
             'Calado: la distancia desde la flotación hasta la quilla. Hay calado de proa, calado de popa y calado medio.',
             'Asiento: la diferencia entre el calado de popa y el de proa.',
-            'Desplazamiento máximo: el peso máximo que puede llevar el barco cargado, según su certificado.',
+            'Desplazamiento: el peso del barco, que equivale al volumen de agua que desplaza.',
+            'Desplazamiento máximo: el peso del barco totalmente cargado, según su certificado. No es lo mismo que la carga máxima ni que el número de personas autorizado.',
           ],
         },
         {
           tipo: 'destacado',
           titulo: 'Ejemplo para fijarlo',
           texto:
-            'Un velero de 10 m de eslora, 3,5 m de manga y 1,8 m de calado necesita al menos 1,8 m de agua para no tocar el fondo. Si su puntal es de 2,2 m y su franco bordo de 0,6 m, con el barco cargado de popa el calado de popa sube y el de proa baja: eso es el asiento.',
+            'Un velero de 10 m de eslora, 3,5 m de manga y 1,8 m de calado toca fondo con menos de 1,8 m de agua. Pero 1,8 m no es una profundidad segura: hay que sumar la ola, la bajada de la marea y un margen bajo la quilla. Si su puntal es de 2,2 m y su franco bordo de 0,6 m, con el barco cargado de popa el calado de popa sube y el de proa baja: eso es el asiento.',
         },
       ],
     },

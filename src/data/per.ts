@@ -22,6 +22,7 @@ export const unidadesPer: Unidad[] = [
     nombre: 'Amarre y fondeo',
     emoji: '🪢',
     resumen: 'Cabos, nudos, amarres a puerto y maniobras de fondeo.',
+    disponible: true,
   },
   {
     numero: 3,

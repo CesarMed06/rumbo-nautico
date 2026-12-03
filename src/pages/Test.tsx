@@ -33,12 +33,13 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
   const [respuestas, setRespuestas] = useState<(number | null)[]>(() => preguntas.map(() => null))
   const [comprobada, setComprobada] = useState(false)
   const [terminado, setTerminado] = useState(false)
+  const [confirmarFin, setConfirmarFin] = useState(false)
   const mejor = leerResultado(unidadId)
   const unidad = unidadesPer.find((u) => u.id === unidadId)
   const nombre = unidad?.nombre ?? 'la unidad'
   const emoji = unidad?.emoji ?? '⚓'
 
-  const opcionesCantidad = Array.from(new Set([10, 15, preguntas.length]))
+  const opcionesCantidad = Array.from(new Set([10, 15, 20, 30, preguntas.length]))
     .filter((n) => n <= preguntas.length)
     .sort((a, b) => a - b)
 
@@ -72,21 +73,30 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
     setRespuestas(copia)
   }
 
+  function finalizar() {
+    const total = respuestas.reduce<number>(
+      (suma, valor, i) => (valor === activas[i].correcta ? suma + 1 : suma),
+      0
+    )
+    if (cuenta) {
+      guardarResultado(unidadId, {
+        aciertos: total,
+        total: activas.length,
+        fecha: new Date().toISOString(),
+      })
+    }
+    setConfirmarFin(false)
+    setTerminado(true)
+    window.scrollTo(0, 0)
+  }
+
   function siguiente() {
     if (indice === activas.length - 1) {
-      const total = respuestas.reduce<number>(
-        (suma, valor, i) => (valor === activas[i].correcta ? suma + 1 : suma),
-        0
-      )
-      if (cuenta) {
-        guardarResultado(unidadId, {
-          aciertos: total,
-          total: activas.length,
-          fecha: new Date().toISOString(),
-        })
+      if (respuestas.some((valor) => valor === null)) {
+        setConfirmarFin(true)
+        return
       }
-      setTerminado(true)
-      window.scrollTo(0, 0)
+      finalizar()
       return
     }
     setIndice(indice + 1)
@@ -343,6 +353,31 @@ function TestUnidad({ unidadId, preguntas }: { unidadId: string; preguntas: Preg
           Dejar el test
         </Link>
       </div>
+
+      {confirmarFin && (
+        <div className="dialogo-fondo" role="presentation">
+          <div
+            className="dialogo"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="titulo-confirmar"
+          >
+            <h2 id="titulo-confirmar">¿Terminar el test?</h2>
+            <p>
+              Tienes {respuestas.filter((valor) => valor === null).length} preguntas sin contestar
+              y se contarán como fallo.
+            </p>
+            <div className="acciones">
+              <button className="boton" onClick={finalizar}>
+                Sí, ver el resultado
+              </button>
+              <button className="boton-secundario" onClick={() => setConfirmarFin(false)}>
+                Seguir contestando
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   )
 }

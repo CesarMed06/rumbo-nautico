@@ -33,7 +33,8 @@ export const titulaciones: Titulacion[] = [
   {
     id: 'cy',
     nombre: 'Capitán de Yate',
-    descripcion: 'Sin límite de eslora ni de distancia. El nivel más alto de la náutica de recreo.',
+    descripcion:
+      'Hasta 24 metros de eslora y navegación sin límite geográfico. El nivel más alto de la náutica de recreo, con atribuciones a motor y a vela según la habilitación.',
     examen: '40 preguntas · 150 minutos · 28 aciertos',
   },
 ]

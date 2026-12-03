@@ -7,7 +7,7 @@ export const preguntasNomenclatura: Pregunta[] = [
     opciones: ['Popa', 'Proa', 'Través', 'Aleta'],
     correcta: 1,
     explicaciones: [
-      'Incorrecto. La popa es la parte trasera, por donde sale la hélice.',
+      'Incorrecto. La popa es la parte trasera del barco; en muchas embarcaciones la hélice queda cerca, pero no la define.',
       'Correcto. La proa es la parte delantera, la que corta el agua cuando el barco avanza.',
       'Incorrecto. El través es la dirección perpendicular a la línea de crujía, no un extremo.',
       'Incorrecto. La aleta es la zona del costado más cercana a popa.',
@@ -605,5 +605,280 @@ export const preguntasNomenclatura: Pregunta[] = [
     explicacion:
       'Al fondear se suele buscar abrigo a sotavento de la costa, es decir, con la costa protegiendo del viento.',
     fuente: 'RD 875/2014, UT1.7',
+  },
+  {
+    id: 'n32',
+    enunciado: 'A bordo se ha instalado un manguerote. ¿Qué función cumple?',
+    opciones: [
+      'Dar luz natural al interior del buque',
+      'Permitir la entrada de agua de lluvia para limpiar las sentinas',
+      'Conducir aire al interior, orientándolo adecuadamente',
+      'Servir de vía de evacuación en emergencias',
+    ],
+    correcta: 2,
+    explicaciones: [
+      'Incorrecto. La luz natural entra por portillos, lumbreras y tragaluces.',
+      'Incorrecto. El agua de lluvia no se recoge por ahí; al contrario, se evita que entre.',
+      'Correcto. El manguerote es un tubo de ventilación que lleva aire al interior y se orienta para que entre o salga según el viento.',
+      'Incorrecto. No es una vía de evacuación, es un conducto de ventilación.',
+    ],
+    explicacion:
+      'Los manguerotes se orientan a favor del viento para ventilar la cámara y evitar acumulación de gases y humedad.',
+    fuente: 'Examen oficial PER, Andalucía 2026 · UT1',
+  },
+  {
+    id: 'n33',
+    enunciado: 'El eje alrededor del cual gira la pala del timón se denomina:',
+    opciones: ['Eje de pala', 'Limera', 'Mecha', 'Rueda'],
+    correcta: 2,
+    explicaciones: [
+      'Incorrecto. No es el nombre náutico de esa pieza.',
+      'Incorrecto. La limera es el orificio por donde pasa la mecha.',
+      'Correcto. La mecha es el eje vertical que une la caña o la rueda con la pala del timón.',
+      'Incorrecto. La rueda es el elemento con el que se gobierna.',
+    ],
+    explicacion:
+      'Timón: rueda o caña, mecha, limera y pala. La mecha transmite el giro a la pala.',
+    fuente: 'Examen oficial PER, Andalucía 2026 · UT1',
+  },
+  {
+    id: 'n34',
+    enunciado: 'El capacete de la hélice es la pieza que:',
+    opciones: [
+      'Aloja los rodamientos del eje dentro de la bocina',
+      'Une el núcleo con el eje transmitiéndole el par del motor',
+      'Cierra el extremo exterior del núcleo',
+      'Regula el paso de la hélice',
+    ],
+    correcta: 2,
+    explicaciones: [
+      'Incorrecto. Los rodamientos van en la bocina, no en el capacete.',
+      'Incorrecto. Esa unión la hace el cubo o el chavetero del eje.',
+      'Correcto. El capacete es el cono o tapa que cierra el extremo exterior del núcleo de la hélice.',
+      'Incorrecto. El paso variable es un sistema distinto.',
+    ],
+    explicacion:
+      'El capacete protege el extremo del eje y da forma hidrodinámica al conjunto.',
+    fuente: 'Examen oficial PER, Andalucía 2026 · UT1',
+  },
+  {
+    id: 'n35',
+    enunciado: 'La limera es:',
+    opciones: [
+      'El orificio por donde pasa la mecha del timón',
+      'La pala del timón',
+      'El cable que mueve el timón',
+      'La rueda del timón',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. La limera es el orificio del casco por donde pasa la mecha del timón.',
+      'Incorrecto. La pala es la superficie que desvía el agua.',
+      'Incorrecto. Los cables son los guardines.',
+      'Incorrecto. La rueda es el mando.',
+    ],
+    explicacion:
+      'La limera es también un punto que hay que vigilar: si su estanqueidad falla, entra agua.',
+    fuente: 'RD 875/2014, UT1.4',
+  },
+  {
+    id: 'n36',
+    enunciado: 'El desplazamiento máximo de una embarcación es:',
+    opciones: [
+      'El peso de la carga que puede llevar',
+      'El peso del barco completamente cargado, según su certificado',
+      'El número máximo de personas a bordo',
+      'El volumen de la bodega',
+    ],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. La carga máxima es otra cosa y también figura en el certificado.',
+      'Correcto. Es el peso del barco totalmente cargado, equivalente al volumen de agua que desplaza en esa condición.',
+      'Incorrecto. El número de personas es un dato distinto.',
+      'Incorrecto. El volumen no es un peso.',
+    ],
+    explicacion:
+      'No confundas desplazamiento, carga máxima y personas autorizadas: son tres datos diferentes del certificado.',
+    fuente: 'RD 875/2014, UT1.6',
+  },
+  {
+    id: 'n37',
+    enunciado: 'El calado es:',
+    opciones: [
+      'La altura desde la quilla hasta la cubierta',
+      'La distancia vertical entre la línea de flotación y la quilla',
+      'La anchura máxima del casco',
+      'La diferencia entre el calado de popa y el de proa',
+    ],
+    correcta: 1,
+    explicaciones: [
+      'Incorrecto. Esa altura es el puntal.',
+      'Correcto. El calado es lo que el barco se hunde bajo el agua: de la flotación a la quilla.',
+      'Incorrecto. La anchura es la manga.',
+      'Incorrecto. Esa diferencia es el asiento.',
+    ],
+    explicacion:
+      'El calado cambia con la carga y el combustible. Hay calado de proa, de popa y medio.',
+    fuente: 'RD 875/2014, UT1.6',
+  },
+  {
+    id: 'n38',
+    enunciado: 'El puntal es:',
+    opciones: [
+      'La altura desde la quilla hasta la cubierta',
+      'La longitud de proa a popa',
+      'La altura de la borda sobre el agua',
+      'La distancia entre dos cuadernas',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. El puntal es la altura interior del casco, de la quilla a la cubierta.',
+      'Incorrecto. Eso es la eslora.',
+      'Incorrecto. Eso es el franco bordo.',
+      'Incorrecto. Esa distancia es la separación entre cuadernas.',
+    ],
+    explicacion:
+      'Puntal es una medida del casco; franco bordo depende de cómo esté cargado el barco.',
+    fuente: 'RD 875/2014, UT1.6',
+  },
+  {
+    id: 'n39',
+    enunciado: 'El franco bordo es:',
+    opciones: [
+      'La altura desde la línea de flotación hasta la cubierta',
+      'La altura total del barco',
+      'El calado medio',
+      'La distancia de la quilla a la flotación',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. Es lo que queda del casco fuera del agua, de la flotación a la cubierta.',
+      'Incorrecto. La altura total no coincide con el franco bordo.',
+      'Incorrecto. El calado medio está bajo el agua.',
+      'Incorrecto. Esa es el calado.',
+    ],
+    explicacion:
+      'Cuanto más cargado va el barco, menor franco bordo y menos margen ante una ola o una entrada de agua.',
+    fuente: 'RD 875/2014, UT1.6',
+  },
+  {
+    id: 'n40',
+    enunciado: 'El asiento de una embarcación es:',
+    opciones: [
+      'La diferencia entre el calado de popa y el de proa',
+      'La altura del palo',
+      'El peso del barco vacío',
+      'La inclinación a una banda',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. El asiento compara el calado de popa con el de proa. Si es positivo, el barco está apopado.',
+      'Incorrecto. La altura del palo no es el asiento.',
+      'Incorrecto. El peso vacío es el desplazamiento en rosca.',
+      'Incorrecto. La inclinación a una banda es la escora.',
+    ],
+    explicacion:
+      'Asiento es proa-popa; escora es de banda a banda. Se corrige moviendo pesos o lastre.',
+    fuente: 'RD 875/2014, UT1.6',
+  },
+  {
+    id: 'n41',
+    enunciado: 'Una hélice dextrógira, mirando desde popa hacia proa, gira:',
+    opciones: [
+      'En el sentido de las agujas del reloj',
+      'En sentido contrario a las agujas del reloj',
+      'Alternando sentidos',
+      'No gira: es de paso fijo',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. Dextrógira viene de diestra: gira a la derecha, en sentido horario visto desde popa hacia proa.',
+      'Incorrecto. Ese es el sentido de una hélice levógira.',
+      'Incorrecto. El sentido de giro es fijo.',
+      'Incorrecto. El paso fijo no impide que gire.',
+    ],
+    explicacion:
+      'El sentido de giro siempre se mira desde popa hacia proa. Cambiarlo al leer la pregunta es el error más habitual.',
+    fuente: 'RD 875/2014, UT1.5',
+  },
+  {
+    id: 'n42',
+    enunciado: 'La sentina es:',
+    opciones: [
+      'El espacio inferior del casco donde se acumula el agua',
+      'La parte exterior del casco',
+      'La cubierta de proa',
+      'El hueco del ancla',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. La sentina es el fondo interior, donde acaba el agua que entra y donde van las bombas de achique.',
+      'Incorrecto. El exterior es el casco y la obra viva.',
+      'Incorrecto. La cubierta de proa es el castillo o la proa.',
+      'Incorrecto. El alojamiento del ancla es el pozo o la caja de cadenas.',
+    ],
+    explicacion:
+      'Revisar la sentina antes de salir permite detectar fugas antes de que sean un problema.',
+    fuente: 'RD 875/2014, UT1.2',
+  },
+  {
+    id: 'n43',
+    enunciado: 'Los imbornales son:',
+    opciones: [
+      'Los agujeros que desaguan el agua de la cubierta',
+      'Las ventanas del casco',
+      'Los refuerzos del fondo',
+      'Los tubos de ventilación',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. Los imbornales dejan salir el agua que se acumula en la cubierta o en la bañera.',
+      'Incorrecto. Las ventanas del casco son los portillos.',
+      'Incorrecto. Los refuerzos del fondo son las vagras y cuadernas.',
+      'Incorrecto. Los tubos de ventilación son los manguerotes.',
+    ],
+    explicacion:
+      'Si un imbornal se atasca, la cubierta se llena de agua y el barco se vuelve pesado y peligroso.',
+    fuente: 'RD 875/2014, UT1.1',
+  },
+  {
+    id: 'n44',
+    enunciado: 'El codaste es:',
+    opciones: [
+      'La pieza de popa que cierra el casco y sostiene el timón',
+      'La pieza de proa que corta el agua',
+      'La cubierta superior',
+      'El fondo del barco',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. El codaste es la pieza vertical de popa, donde suele ir el timón.',
+      'Incorrecto. La pieza de proa es la roda.',
+      'Incorrecto. La cubierta cierra el casco por arriba.',
+      'Incorrecto. El fondo se forma con la quilla y el plan.',
+    ],
+    explicacion:
+      'Roda a proa, codaste a popa, quilla en el centro: las tres piezas longitudinales del casco.',
+    fuente: 'RD 875/2014, UT1.2',
+  },
+  {
+    id: 'n45',
+    enunciado: 'La bañera de un velero es:',
+    opciones: [
+      'El espacio abierto de cubierta donde se maneja el barco',
+      'El camarote de proa',
+      'La zona del ancla',
+      'El depósito de agua',
+    ],
+    correcta: 0,
+    explicaciones: [
+      'Correcto. La bañera es el hueco abierto en cubierta, a popa, donde va la tripulación y se gobierna.',
+      'Incorrecto. El camarote de proa es un espacio interior.',
+      'Incorrecto. La zona del ancla está en proa.',
+      'Incorrecto. El depósito de agua va en el interior del casco.',
+    ],
+    explicacion:
+      'La bañera debe desaguar bien por los imbornales: es donde más agua se acumula navegando.',
+    fuente: 'RD 875/2014, UT1.1',
   },
 ]

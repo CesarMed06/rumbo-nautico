@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Titulacion from './pages/Titulacion'
 import Unidad from './pages/Unidad'
 import Test from './pages/Test'
+import Simulacro from './pages/Simulacro'
 import NoEncontrada from './pages/NoEncontrada'
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/titulacion/:id" element={<Titulacion />} />
         <Route path="/per/unidad/:id" element={<Unidad />} />
         <Route path="/per/unidad/:id/test" element={<Test />} />
+        <Route path="/simulacro/:id" element={<Simulacro />} />
         <Route path="*" element={<NoEncontrada />} />
       </Route>
     </Routes>

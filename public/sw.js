@@ -1,10 +1,11 @@
-const CACHE = 'rumbo-v1'
+const CACHE = 'rumbo-v2'
+const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(['/', '/manifest.webmanifest', '/icon.svg']))
+      .then((cache) => cache.addAll(SHELL))
       .then(() => self.skipWaiting())
   )
 })
@@ -21,17 +22,46 @@ self.addEventListener('activate', (event) => {
 })
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return
+  const request = event.request
+  if (request.method !== 'GET') return
+  if (new URL(request.url).origin !== self.location.origin) return
 
-  event.respondWith(
-    fetch(event.request)
-      .then((response) => {
-        const copy = response.clone()
-        caches.open(CACHE).then((cache) => cache.put(event.request, copy))
-        return response
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          const copia = response.clone()
+          event.waitUntil(caches.open(CACHE).then((cache) => cache.put('/', copia)))
+          return response
+        })
+        .catch(async () => {
+          const cache = await caches.open(CACHE)
+          return (await cache.match(request)) || (await cache.match('/')) || Response.error()
+        })
+    )
+    return
+  }
+
+  const destino = request.destination
+  if (destino === 'script' || destino === 'style' || destino === 'image' || destino === 'font') {
+    event.respondWith(
+      caches.match(request).then((guardada) => {
+        const red = fetch(request)
+          .then((response) => {
+            if (response && response.ok) {
+              const copia = response.clone()
+              event.waitUntil(guardarCache(request, copia))
+            }
+            return response
+          })
+          .catch(() => guardada || Response.error())
+        return guardada || red
       })
-      .catch(() =>
-        caches.match(event.request).then((cached) => cached || caches.match('/'))
-      )
-  )
+    )
+  }
 })
+
+async function guardarCache(request, response) {
+  const cache = await caches.open(CACHE)
+  await cache.put(request, response)
+}

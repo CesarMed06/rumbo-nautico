@@ -1,5 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
 import { titulaciones } from '../data/titulaciones'
+import { examenDe } from '../data/examenes'
 import { unidadesPer } from '../data/per'
 import { leerResultado } from '../services/progreso'
 import Miga from '../components/Miga'
@@ -49,6 +50,17 @@ export default function Titulacion() {
               <span>tests hechos</span>
             </div>
           </div>
+
+          <section id="simulacro" className="simulacro-aviso">
+            <h2>Simulacro oficial del PER</h2>
+            <p>
+              45 preguntas con la distribución oficial, 90 minutos y los mismos criterios de
+              corrección: 32 aciertos y un máximo de fallos en RIPA, balizamiento y carta.
+            </p>
+            <Link className="boton" to="/simulacro/per">
+              Hacer un simulacro completo
+            </Link>
+          </section>
 
           <section id="teoria">
             <h2>1. Teoría</h2>
@@ -106,26 +118,47 @@ export default function Titulacion() {
                         {resultado
                           ? `Mejor resultado: ${resultado.aciertos} de ${resultado.total}`
                           : 'Todavía sin hacer'}
+                        {!unidad.disponible && ' · Teoría en preparación'}
                       </small>
                     </div>
-                    {unidad.disponible ? (
-                      <Link className="boton-test" to={`/per/unidad/${unidad.id}/test`}>
-                        Hacer test
-                      </Link>
-                    ) : (
-                      <span className="etiqueta apagada">Pronto</span>
-                    )}
+                    <Link className="boton-test" to={`/per/unidad/${unidad.id}/test`}>
+                      Hacer test
+                    </Link>
                   </li>
                 )
               })}
             </ul>
           </section>
         </>
+      ) : examenDe(titulo.id) ? (
+        <>
+          <section className="simulacro-aviso">
+            <h2>Simulacro oficial del {titulo.nombre}</h2>
+            <p>
+              {examenDe(titulo.id)?.bloques.reduce((suma, bloque) => suma + bloque.preguntas, 0)}{' '}
+              preguntas, {examenDe(titulo.id)?.minutos} minutos y{' '}
+              {examenDe(titulo.id)?.aciertosMinimos} aciertos mínimos. Las preguntas de este
+              simulacro salen de las unidades que comparten el PNB y el PER.
+            </p>
+            <Link className="boton" to={`/simulacro/${titulo.id}`}>
+              Hacer un simulacro completo
+            </Link>
+          </section>
+          <div className="aviso">
+            <p>
+              <strong>La teoría de este temario todavía no está.</strong> El simulacro ya
+              funciona con el banco de preguntas del PER.
+            </p>
+            <Link className="boton-secundario" to="/titulacion/per">
+              Ver el PER
+            </Link>
+          </div>
+        </>
       ) : (
         <div className="aviso">
           <p>
-            <strong>Este temario todavía no está.</strong> Empezamos por el PER, que ya tiene la
-            primera unidad completa.
+            <strong>Este temario todavía no está.</strong> Empezamos por el PER, que ya tiene
+            teoría y tests de todas las unidades.
           </p>
           <p className="nota">
             Cuando esté, tendrá la misma estructura: teoría por unidades y tests con la

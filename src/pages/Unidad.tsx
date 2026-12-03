@@ -13,7 +13,12 @@ function textoParaLeer(contenido: UnidadContenido) {
   for (const seccion of contenido.secciones) {
     partes.push(seccion.titulo)
     for (const bloque of seccion.bloques) {
-      partes.push(bloque.tipo === 'lista' ? bloque.items.join('. ') : bloque.texto)
+      if (bloque.tipo === 'lista') partes.push(bloque.items.join('. '))
+      else if (bloque.tipo === 'tabla')
+        partes.push(
+          [bloque.cabecera.join('. '), ...bloque.filas.map((fila) => fila.join(': '))].join('. ')
+        )
+      else partes.push(bloque.texto)
     }
   }
   partes.push('Resumen rápido', ...contenido.resumen)
@@ -80,6 +85,41 @@ export default function Unidad() {
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
+                  )
+                }
+                if (bloque.tipo === 'tabla') {
+                  return (
+                    <figure key={indice} className="tabla-teoria">
+                      {bloque.titulo && <figcaption>{bloque.titulo}</figcaption>}
+                      <div className="tabla-scroll">
+                        <table>
+                          <thead>
+                            <tr>
+                              {bloque.cabecera.map((celda) => (
+                                <th key={celda} scope="col">
+                                  {celda}
+                                </th>
+                              ))}
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {bloque.filas.map((fila) => (
+                              <tr key={fila.join('-')}>
+                                {fila.map((celda, i) =>
+                                  i === 0 ? (
+                                    <th key={i} scope="row">
+                                      {celda}
+                                    </th>
+                                  ) : (
+                                    <td key={i}>{celda}</td>
+                                  )
+                                )}
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </figure>
                   )
                 }
                 return (
@@ -151,9 +191,14 @@ export default function Unidad() {
             La teoría de esta unidad está en preparación. La referencia oficial es la unidad teórica{' '}
             {unidad.numero} del Real Decreto 875/2014.
           </p>
-          <Link className="boton-secundario" to="/titulacion/per">
-            Volver al temario
-          </Link>
+          <div className="acciones">
+            <Link className="boton" to={`/per/unidad/${unidad.id}/test`}>
+              Hacer el test de esta unidad
+            </Link>
+            <Link className="boton-secundario" to="/titulacion/per">
+              Volver al temario
+            </Link>
+          </div>
         </>
       )}
     </>

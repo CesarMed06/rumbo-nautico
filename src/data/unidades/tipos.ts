@@ -2,6 +2,7 @@ export type Bloque =
   | { tipo: 'texto'; texto: string }
   | { tipo: 'lista'; items: string[] }
   | { tipo: 'destacado'; titulo: string; texto: string }
+  | { tipo: 'tabla'; titulo?: string; cabecera: string[]; filas: string[][] }
 
 export type Seccion = {
   id: string

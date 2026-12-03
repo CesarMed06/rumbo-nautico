@@ -1,6 +1,6 @@
 {
-  "name": "Rumbo Náutico",
-  "short_name": "Rumbo",
+  "name": "NAUTEMA — Academia Náutica Digital",
+  "short_name": "NAUTEMA",
   "description": "Aprende náutica y prepara tu título de recreo, gratis.",
   "start_url": "/",
   "display": "standalone",
@@ -12,7 +12,7 @@
       "src": "/icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }

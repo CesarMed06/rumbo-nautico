@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#0b3557" />
-  <g stroke="#ffffff" stroke-width="26" fill="none" stroke-linecap="round">
-    <circle cx="256" cy="140" r="34" />
-    <path d="M256 174v196" />
-    <path d="M180 232h152" />
-    <path d="M140 304c0 78 52 124 116 124s116-46 116-124" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NAUTEMA">
+  <rect width="512" height="512" rx="112" fill="#0b3557" />
+  <circle cx="256" cy="256" r="150" fill="none" stroke="#ffffff" stroke-width="18" opacity="0.85" />
+  <path d="M256 96v40M256 376v40M96 256h40M376 256h40" stroke="#ffffff" stroke-width="18" stroke-linecap="round" />
+  <path d="M330 182 282 282 182 330 230 230Z" fill="#ffffff" />
+  <circle cx="256" cy="256" r="16" fill="#0b3557" />
 </svg>

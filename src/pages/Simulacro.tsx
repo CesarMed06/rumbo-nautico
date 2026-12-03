@@ -3,16 +3,67 @@ import { Link, useParams } from 'react-router-dom'
 import { examenDe } from '../data/examenes'
 import type { ExamenOficial } from '../data/examenes'
 import { corregirExamen, generarExamen } from '../services/examen'
-import type { PreguntaExamen, ResultadoExamen } from '../services/examen'
+import type { PreguntaExamen } from '../services/examen'
+import { registrarIntento } from '../services/progreso'
 import Miga from '../components/Miga'
 import NoEncontrada from './NoEncontrada'
 
 const LETRAS = ['A', 'B', 'C', 'D']
 
+type Guardado = {
+  preguntas: PreguntaExamen[]
+  respuestas: (number | null)[]
+  marcadas: boolean[]
+  indice: number
+  restante: number
+}
+
+function claveGuardado(id: string) {
+  return `nautema:simulacro:${id}`
+}
+
+function leerGuardado(id: string): Guardado | null {
+  const bruto = localStorage.getItem(claveGuardado(id))
+  if (!bruto) return null
+  try {
+    const datos = JSON.parse(bruto) as Guardado
+    if (
+      !datos ||
+      !Array.isArray(datos.preguntas) ||
+      datos.preguntas.length === 0 ||
+      !Array.isArray(datos.respuestas) ||
+      !Array.isArray(datos.marcadas)
+    ) {
+      return null
+    }
+    return datos
+  } catch {
+    return null
+  }
+}
+
+function guardarEnCurso(id: string, datos: Guardado) {
+  try {
+    localStorage.setItem(claveGuardado(id), JSON.stringify(datos))
+  } catch {
+    return
+  }
+}
+
+function borrarGuardado(id: string) {
+  localStorage.removeItem(claveGuardado(id))
+}
+
 function reloj(segundos: number) {
   const m = Math.floor(segundos / 60)
   const s = segundos % 60
   return `${m}:${String(s).padStart(2, '0')}`
+}
+
+function duracion(segundos: number) {
+  const minutos = Math.floor(segundos / 60)
+  const resto = segundos % 60
+  return resto === 0 ? `${minutos} min` : `${minutos} min ${resto} s`
 }
 
 export default function Simulacro() {
@@ -30,9 +81,20 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
   const [indice, setIndice] = useState(0)
   const [restante, setRestante] = useState(examen.minutos * 60)
   const [confirmar, setConfirmar] = useState(false)
-  const [resultado, setResultado] = useState<ResultadoExamen | null>(null)
+  const [resultado, setResultado] = useState<ReturnType<typeof corregirExamen> | null>(null)
+  const [guardado, setGuardado] = useState<Guardado | null>(() => leerGuardado(examen.id))
+  const destino = examen.titulacionId === 'per-reducido' ? 'per' : examen.titulacionId
 
   const total = examen.bloques.reduce((suma, bloque) => suma + bloque.preguntas, 0)
+  const miga = (
+    <Miga
+      pasos={[
+        { texto: 'Inicio', to: '/' },
+        { texto: destino.toUpperCase(), to: `/titulacion/${destino}` },
+        { texto: 'Simulacro' },
+      ]}
+    />
+  )
 
   function empezar() {
     const lista = generarExamen(examen)
@@ -43,13 +105,42 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
     setRestante(examen.minutos * 60)
     setResultado(null)
     setConfirmar(false)
+    setGuardado(null)
+    borrarGuardado(examen.id)
+    setEstado('examen')
+    window.scrollTo(0, 0)
+  }
+
+  function continuar() {
+    if (!guardado) return
+    setPreguntas(guardado.preguntas)
+    setRespuestas(guardado.respuestas)
+    setMarcadas(guardado.marcadas)
+    setIndice(Math.min(guardado.indice, guardado.preguntas.length - 1))
+    setRestante(Math.max(0, guardado.restante))
+    setResultado(null)
+    setConfirmar(false)
+    setGuardado(null)
     setEstado('examen')
     window.scrollTo(0, 0)
   }
 
   function terminar() {
-    if (estado !== 'examen') return
-    setResultado(corregirExamen(examen, preguntas, respuestas))
+    if (estado !== 'examen' || preguntas.length === 0) return
+    const corregido = corregirExamen(examen, preguntas, respuestas)
+    setResultado(corregido)
+    registrarIntento({
+      titulacion: destino,
+      ambito: 'simulacro',
+      nombre: examen.nombre,
+      aciertos: corregido.aciertos,
+      total: corregido.total,
+      segundos: examen.minutos * 60 - restante,
+      aprobado: corregido.aprobado,
+      preguntas: preguntas.map((p) => p.id),
+      respuestas: [...respuestas],
+    })
+    borrarGuardado(examen.id)
     setEstado('resultado')
     setConfirmar(false)
     window.scrollTo(0, 0)
@@ -63,28 +154,48 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
 
   useEffect(() => {
     if (estado === 'examen' && restante === 0 && preguntas.length > 0) terminar()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [restante, estado])
 
-  const miga = (
-    <Miga
-      pasos={[
-        { texto: 'Inicio', to: '/' },
-        { texto: examen.titulacionId.toUpperCase(), to: `/titulacion/${examen.titulacionId}` },
-        { texto: 'Simulacro' },
-      ]}
-    />
-  )
+  useEffect(() => {
+    if (estado !== 'examen' || preguntas.length === 0) return
+    guardarEnCurso(examen.id, { preguntas, respuestas, marcadas, indice, restante })
+    // El reloj se guarda con el último cambio, para no escribir cada segundo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [estado, preguntas, respuestas, marcadas, indice, examen.id])
 
   if (estado === 'inicio') {
     return (
       <>
         {miga}
+        <p className="contexto">
+          Simulacro con <strong>formato oficial</strong>, generado con nuestro banco de preguntas
+        </p>
         <h1>📝 {examen.nombre}</h1>
         <p className="entrada">
-          {total} preguntas de todo el temario, con la misma distribución y los mismos criterios
-          que el examen oficial: {examen.minutos} minutos, mínimo de {examen.aciertosMinimos}{' '}
-          aciertos y límite de fallos en los bloques que lo tienen.
+          {total} preguntas, {examen.minutos} minutos, mínimo de {examen.aciertosMinimos} aciertos y
+          límite de fallos en los bloques que lo tienen. No es un examen histórico de una
+          convocatoria: las preguntas se eligen al azar de nuestro banco, con la distribución y los
+          criterios oficiales.
         </p>
+
+        {guardado && (
+          <div className="aviso">
+            <strong>Tienes un simulacro sin terminar</strong>
+            <p>
+              Lo dejaste en la pregunta {guardado.indice + 1} de {guardado.preguntas.length}, con{' '}
+              {reloj(guardado.restante)} de tiempo guardado.
+            </p>
+            <div className="acciones">
+              <button className="boton" onClick={continuar}>
+                Continuar donde lo dejé
+              </button>
+              <button className="boton-secundario" onClick={empezar}>
+                Empezar uno nuevo
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="panel-datos">
           <div>
@@ -128,7 +239,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
           <p>
             Durante el examen no verás si aciertas. Puedes cambiar de pregunta, dejarlas marcadas
             para revisar y entregar cuando quieras. El tiempo corre desde que empiezas y no se
-            detiene.
+            detiene. Si cierras la pestaña, podrás continuar donde lo dejaste.
           </p>
         </div>
 
@@ -136,32 +247,37 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
           <button className="boton" onClick={empezar}>
             Empezar el simulacro
           </button>
-          <Link className="boton-secundario" to={`/titulacion/${examen.titulacionId}`}>
-            Volver al temario
-          </Link>
+          {examen.id === 'per-reducido' ? (
+            <Link className="boton-secundario" to="/titulacion/per">
+              Volver al PER
+            </Link>
+          ) : (
+            <Link className="boton-secundario" to={`/titulacion/${examen.titulacionId}`}>
+              Volver al temario
+            </Link>
+          )}
         </div>
       </>
     )
   }
 
   if (estado === 'resultado' && resultado) {
-    const preguntasBien = resultado.aciertos
     return (
       <>
         {miga}
         <h1>Resultado del simulacro</h1>
         <p className={`resultado-estado ${resultado.aprobado ? 'aprobado' : 'a-repasar'}`}>
-          {resultado.aprobado ? '✅ Aprobado' : '📚 No aprobado'}
+          {resultado.aprobado ? '✅ Aprobado según criterios oficiales' : '📚 No aprobado'}
         </p>
         <p className="resultado-grande">
-          {preguntasBien} de {resultado.total}
+          {resultado.aciertos} de {resultado.total}
         </p>
         <p className="entrada">
           {resultado.aprobado
-            ? `Has superado todas las condiciones del examen oficial. ${Math.round(
-                (preguntasBien / resultado.total) * 100
-              )} % de aciertos.`
-            : `Necesitas ${examen.aciertosMinimos} aciertos y no superar los fallos permitidos en cada bloque.`}
+            ? `Has superado todas las condiciones del examen. ${Math.round(
+                (resultado.aciertos / resultado.total) * 100
+              )} % de aciertos en ${duracion(examen.minutos * 60 - restante)}.`
+            : `Necesitas ${examen.aciertosMinimos} aciertos y no superar los fallos permitidos en cada bloque. Tiempo empleado: ${duracion(examen.minutos * 60 - restante)}.`}
         </p>
 
         {resultado.motivos.length > 0 && (
@@ -208,8 +324,11 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
           <button className="boton" onClick={empezar}>
             Repetir otro simulacro
           </button>
-          <Link className="boton-secundario" to={`/titulacion/${examen.titulacionId}`}>
+          <Link className="boton-secundario" to={`/titulacion/${destino}`}>
             Volver al temario
+          </Link>
+          <Link className="boton-secundario" to="/progreso">
+            Ver mi progreso
           </Link>
         </div>
 
@@ -255,6 +374,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
                     </li>
                   ))}
                 </ul>
+                <p className="fuente">Fuente: {pregunta.fuente}</p>
               </li>
             )
           })}

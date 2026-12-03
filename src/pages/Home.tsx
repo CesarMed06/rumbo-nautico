@@ -1,16 +1,17 @@
 import { Link } from 'react-router-dom'
-import { titulaciones } from '../data/titulaciones'
+import { titulaciones, titulacionDisponible } from '../data/titulaciones'
 import { totalPreguntas } from '../data/preguntas'
 
 export default function Home() {
   return (
     <>
       <section className="portada">
-        <p className="etiqueta-portada">Náutica de recreo · España</p>
-        <h1>Estudia tu título náutico sin pagar nada</h1>
+        <p className="etiqueta-portada">NAUTEMA · Academia Náutica Digital</p>
+        <h1>Aprende náutica. Navega con criterio.</h1>
         <p className="entrada">
-          Teoría clara, {totalPreguntas} preguntas con la explicación de cada respuesta y
-          simulacros oficiales. A tu ritmo, desde el móvil o el ordenador.
+          Teoría clara, {totalPreguntas} preguntas con la explicación de cada respuesta, simulacros
+          con formato oficial y exámenes históricos de la Junta de Andalucía. Gratis, sin cuenta y
+          sin anuncios.
         </p>
         <div className="acciones">
           <a className="boton" href="#titulos">
@@ -25,11 +26,12 @@ export default function Home() {
       <section id="titulos">
         <h2>¿Qué título quieres preparar?</h2>
         <p className="nota">
-          El PER y el PNB ya están disponibles, con teoría y tests. Los demás llegarán después.
+          El PER y el PNB están disponibles completos. Los títulos superiores se incorporarán con
+          contenido verificado, no con material inventado.
         </p>
         <div className="rejilla">
           {titulaciones.map((titulo) => {
-            const disponible = titulo.id === 'per' || titulo.id === 'pnb'
+            const disponible = titulacionDisponible(titulo.id)
             return (
               <Link
                 key={titulo.id}
@@ -65,7 +67,7 @@ export default function Home() {
             <span className="paso-numero">1</span>
             <div>
               <strong>Elige tu título</strong>
-              <p>PNB, PER, Patrón de Yate o Capitán. Cada uno tiene sus límites y su examen.</p>
+              <p>PNB o PER. Cada uno tiene sus límites, su examen y su progreso por separado.</p>
             </div>
           </li>
           <li>
@@ -79,7 +81,10 @@ export default function Home() {
             <span className="paso-numero">3</span>
             <div>
               <strong>Haz tests sin límite</strong>
-              <p>Corrige cada pregunta o todo al final. Repite solo las que falles.</p>
+              <p>
+                Elige cuántas preguntas, cómo corregirlas y evita las que ya has visto. Repite solo
+                las falladas.
+              </p>
             </div>
           </li>
           <li>
@@ -87,36 +92,63 @@ export default function Home() {
             <div>
               <strong>Comprueba con el simulacro</strong>
               <p>
-                El mismo número de preguntas, el mismo tiempo y los mismos criterios que el examen
-                oficial.
+                Mismo número de preguntas, mismo tiempo y mismos criterios que el examen oficial, y
+                examen histórico para comparar.
               </p>
             </div>
           </li>
         </ol>
       </section>
 
-      <section className="simulacro-aviso">
-        <h2>🎲 Práctica libre</h2>
-        <p>
-          Tandas de preguntas al azar de todo el temario, sin decirte de qué unidad vienen. Es la
-          mejor forma de saber si estás listo para el examen de verdad.
-        </p>
-        <Link className="boton" to="/practica">
-          Empezar una tanda de 20 preguntas
-        </Link>
+      <section>
+        <h2>Todo lo que puedes hacer</h2>
+        <div className="rejilla">
+          <Link className="tarjeta" to="/practica">
+            <h3>🎲 Práctica libre</h3>
+            <p>
+              Tandas de preguntas al azar de todo el temario, sin decirte de qué unidad vienen.
+              Configuras la cantidad, la corrección y si evitas las vistas.
+            </p>
+            <span className="tarjeta-accion">Empezar una tanda →</span>
+          </Link>
+          <Link className="tarjeta" to="/historico">
+            <h3>📚 Exámenes oficiales</h3>
+            <p>
+              Cuestionarios y plantillas de la Junta de Andalucía, ordenados por año, convocatoria,
+              titulación y modelo.
+            </p>
+            <span className="tarjeta-accion">Ver el archivo →</span>
+          </Link>
+          <Link className="tarjeta" to="/herramientas">
+            <h3>🧰 Herramientas</h3>
+            <p>
+              Calculadora de velocidad, tiempo y distancia, conversor de unidades y corrección
+              total.
+            </p>
+            <span className="tarjeta-accion">Abrir las calculadoras →</span>
+          </Link>
+          <Link className="tarjeta" to="/progreso">
+            <h3>📈 Mi progreso</h3>
+            <p>
+              Historial de intentos, acierto medio, resultados por unidad y simulacros aprobados.
+              Solo en tu dispositivo.
+            </p>
+            <span className="tarjeta-accion">Ver mi progreso →</span>
+          </Link>
+        </div>
       </section>
 
       <section>
         <h2>Sin letra pequeña</h2>
         <ul className="ventajas">
           <li>
-            <strong>Sin límites.</strong> Haz todos los tests que quieras.
+            <strong>Sin límites.</strong> Haz todos los tests y simulacros que quieras.
           </li>
           <li>
             <strong>Sin cuenta.</strong> Tu progreso se queda en tu dispositivo.
           </li>
           <li>
-            <strong>Sin trampas.</strong> Ni anuncios, ni contenido premium.
+            <strong>Sin trampas.</strong> Ni anuncios, ni contenido premium, ni exámenes inventados.
           </li>
         </ul>
       </section>

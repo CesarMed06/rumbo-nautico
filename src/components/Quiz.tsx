@@ -1,15 +1,16 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Pregunta } from '../data/preguntas/tipos'
-import { guardarResultado, leerResultado } from '../services/progreso'
-import { prepararPreguntas } from '../services/tests'
+import { guardarResultado, leerResultado, registrarIntento } from '../services/progreso'
+import { leerRecientes, prepararPreguntas, recordarVistas } from '../services/tests'
 import Miga from './Miga'
 
 type Modo = 'inmediato' | 'final'
 type Paso = { texto: string; to?: string }
+type Ambito = 'test' | 'practica'
 
 const LETRAS = ['A', 'B', 'C', 'D']
-const APROBADO = 70
+const OBJETIVO = 70
 
 type Props = {
   preguntas: Pregunta[]
@@ -21,9 +22,19 @@ type Props = {
   descripcion: string
   etiquetaCantidad?: string
   guardarComo?: string
-  generar?: () => Pregunta[]
   conCantidad?: boolean
-  inicioInmediato?: boolean
+  cantidades?: number[]
+  titulacion?: string
+  ambito?: Ambito
+  unidadId?: string
+  evitarRecientes?: boolean
+}
+
+function duracion(segundos: number) {
+  if (segundos < 60) return `${segundos} s`
+  const minutos = Math.floor(segundos / 60)
+  const resto = segundos % 60
+  return resto === 0 ? `${minutos} min` : `${minutos} min ${resto} s`
 }
 
 export default function Quiz({
@@ -36,29 +47,36 @@ export default function Quiz({
   descripcion,
   etiquetaCantidad = 'Tienes',
   guardarComo,
-  generar,
   conCantidad = true,
-  inicioInmediato = false,
+  cantidades,
+  titulacion,
+  ambito = 'test',
+  unidadId,
+  evitarRecientes = true,
 }: Props) {
   const [activas, setActivas] = useState(preguntas)
-  const [empezado, setEmpezado] = useState(inicioInmediato)
+  const [empezado, setEmpezado] = useState(false)
   const [modo, setModo] = useState<Modo>('inmediato')
   const [cuantas, setCuantas] = useState(() =>
     conCantidad ? Math.min(10, preguntas.length) : preguntas.length
   )
   const [mezclar, setMezclar] = useState(true)
+  const [evitar, setEvitar] = useState(evitarRecientes)
   const [cuenta, setCuenta] = useState(true)
   const [indice, setIndice] = useState(0)
-  const [respuestas, setRespuestas] = useState<(number | null)[]>(() =>
-    (inicioInmediato ? preguntas : []).map(() => null)
-  )
+  const [respuestas, setRespuestas] = useState<(number | null)[]>([])
   const [comprobada, setComprobada] = useState(false)
   const [terminado, setTerminado] = useState(false)
   const [confirmarFin, setConfirmarFin] = useState(false)
+  const [inicioMs, setInicioMs] = useState(0)
+  const [segundos, setSegundos] = useState(0)
+  const registrado = useRef(false)
   const mejor = guardarComo ? leerResultado(guardarComo) : null
 
-  const opcionesCantidad = Array.from(new Set([10, 15, 20, 30, preguntas.length]))
-    .filter((n) => n <= preguntas.length)
+  const opcionesCantidad = Array.from(
+    new Set(cantidades ?? [10, 15, 20, 30, preguntas.length])
+  )
+    .filter((n) => n > 0 && n <= preguntas.length)
     .sort((a, b) => a - b)
 
   const pregunta = activas[indice]
@@ -76,17 +94,19 @@ export default function Quiz({
     setComprobada(false)
     setTerminado(false)
     setEmpezado(true)
+    setInicioMs(Date.now())
+    setSegundos(0)
+    registrado.current = false
+    recordarVistas(lista.map((p) => p.id))
     window.scrollTo(0, 0)
   }
 
   function empezarNuevo() {
-    if (generar) {
-      setCuenta(true)
-      empezar(generar())
-      return
-    }
     setCuenta(true)
-    empezar(prepararPreguntas(preguntas, cuantas, mezclar))
+    const vistas = evitar ? new Set(leerRecientes()) : null
+    const sinVer = vistas ? preguntas.filter((p) => !vistas.has(p.id)) : preguntas
+    const banco = sinVer.length >= cuantas ? sinVer : preguntas
+    empezar(prepararPreguntas(banco, Math.min(cuantas, banco.length), mezclar))
   }
 
   function elegir(opcion: number) {
@@ -101,13 +121,32 @@ export default function Quiz({
       (suma, valor, i) => (valor === activas[i]?.correcta ? suma + 1 : suma),
       0
     )
-    if (cuenta && guardarComo) {
+    const empleado = inicioMs ? Math.max(0, Math.round((Date.now() - inicioMs) / 1000)) : 0
+    setSegundos(empleado)
+    if (registrado.current) {
+      setConfirmarFin(false)
+      setTerminado(true)
+      return
+    }
+    registrado.current = true
+    if (guardarComo) {
       guardarResultado(guardarComo, {
         aciertos: total,
         total: activas.length,
         fecha: new Date().toISOString(),
       })
     }
+    registrarIntento({
+      titulacion: titulacion ?? 'per',
+      ambito,
+      nombre,
+      unidadId,
+      aciertos: total,
+      total: activas.length,
+      segundos: empleado,
+      preguntas: activas.map((p) => p.id),
+      respuestas: [...respuestas],
+    })
     setConfirmarFin(false)
     setTerminado(true)
     window.scrollTo(0, 0)
@@ -161,24 +200,28 @@ export default function Quiz({
                 ))}
               </div>
               <p className="nota">
-                {etiquetaCantidad} {preguntas.length} preguntas en este banco.
+                {etiquetaCantidad} {preguntas.length} preguntas en este banco. Sin tiempo límite.
               </p>
             </div>
           )}
 
           <div className="config-grupo">
-            <span className="config-etiqueta">¿Barajar preguntas y respuestas?</span>
+            <span className="config-etiqueta">¿Cómo quieres las preguntas?</span>
             <div className="chips">
               <button
                 className="chip"
                 aria-pressed={mezclar}
                 onClick={() => setMezclar(!mezclar)}
               >
-                {mezclar ? '🔀 Sí, cada vez distinto' : 'En el orden de la teoría'}
+                {mezclar ? '🔀 Mezcladas y en otro orden' : 'En el orden de la teoría'}
+              </button>
+              <button className="chip" aria-pressed={evitar} onClick={() => setEvitar(!evitar)}>
+                {evitar ? '🙈 Evitar las que ya he visto' : 'Incluir todas, también las vistas'}
               </button>
             </div>
             <p className="nota">
               Barajar cambia también la posición de las respuestas, para que no memorices la letra.
+              Si quedan pocas preguntas sin ver, se completa con las demás.
             </p>
           </div>
         </div>
@@ -222,32 +265,36 @@ export default function Quiz({
 
   if (terminado) {
     const porcentaje = Math.round((aciertos / activas.length) * 100)
-    const aprobado = porcentaje >= APROBADO
-    const necesarios = Math.ceil((activas.length * APROBADO) / 100)
+    const buenResultado = porcentaje >= OBJETIVO
+    const necesarios = Math.ceil((activas.length * OBJETIVO) / 100)
     const faltan = necesarios - aciertos
+    const sinContestar = respuestas.filter((valor) => valor === null).length
 
     return (
       <>
         {miga}
         <h1>Resultado del test</h1>
-        <p className={`resultado-estado ${aprobado ? 'aprobado' : 'a-repasar'}`}>
-          {aprobado ? '✅ Aprobado' : '📚 A repasar'}
+        <p className={`resultado-estado ${buenResultado ? 'aprobado' : 'a-repasar'}`}>
+          {buenResultado ? '✅ Buen resultado' : '📚 Necesitas repasar'}
         </p>
         <p className="resultado-grande">
           {aciertos} de {activas.length}
         </p>
         <p className="entrada">
-          Has acertado el {porcentaje} %.{' '}
+          Has acertado el {porcentaje} % en {duracion(segundos)}
+          {sinContestar > 0 ? `, con ${sinContestar} sin contestar` : ''}.{' '}
           {porcentaje === 100
             ? 'Perfecto, dominas la unidad.'
-            : aprobado
+            : buenResultado
               ? 'Vas bien: repite las falladas y lo dejas fino.'
-              : `Te faltan ${faltan} ${faltan === 1 ? 'acierto' : 'aciertos'} para llegar al ${APROBADO} %. Vuelve a la teoría sin prisa y repite las falladas.`}
+              : `Te faltan ${faltan} ${faltan === 1 ? 'acierto' : 'aciertos'} para llegar al ${OBJETIVO} %. Vuelve a la teoría sin prisa y repite las falladas.`}
+        </p>
+        <p className="nota">
+          Esto es práctica, no un examen oficial: aquí no hay aprobado ni suspenso. El 70 % es solo
+          una orientación. Para saber si aprobarías, haz un simulacro con los criterios oficiales.
         </p>
         {!cuenta && (
-          <p className="nota">
-            Este repaso no cambia tu mejor marca: solo cuentan los tests completos.
-          </p>
+          <p className="nota">Este repaso no cambia tu mejor marca: solo cuentan los tests completos.</p>
         )}
 
         <div className="acciones">
@@ -264,6 +311,11 @@ export default function Quiz({
             >
               Repetir las {falladas.length} falladas
             </button>
+          )}
+          {titulacion && (
+            <Link className="boton-secundario" to={`/simulacro/${titulacion}`}>
+              Hacer un simulacro
+            </Link>
           )}
           <Link className="boton-secundario" to={volverTo}>
             {volverTexto}

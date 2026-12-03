@@ -18,7 +18,7 @@ export const examenes: ExamenOficial[] = [
   {
     id: 'per',
     titulacionId: 'per',
-    nombre: 'Simulacro oficial del PER',
+    nombre: 'Simulacro PER · formato oficial',
     minutos: 90,
     aciertosMinimos: 32,
     bloques: [
@@ -38,7 +38,7 @@ export const examenes: ExamenOficial[] = [
   {
     id: 'pnb',
     titulacionId: 'pnb',
-    nombre: 'Simulacro oficial del PNB',
+    nombre: 'Simulacro PNB · formato oficial',
     minutos: 45,
     aciertosMinimos: 17,
     bloques: [
@@ -50,8 +50,22 @@ export const examenes: ExamenOficial[] = [
       { unidadId: 'ripa', nombre: 'Reglamento (RIPA)', preguntas: 10, maxErrores: 5 },
     ],
   },
+  {
+    id: 'per-reducido',
+    titulacionId: 'per-reducido',
+    nombre: 'Simulacro PER reducido · formato oficial',
+    minutos: 45,
+    aciertosMinimos: 15,
+    bloques: [
+      { unidadId: 'maniobra', nombre: 'Maniobra', preguntas: 2 },
+      { unidadId: 'emergencias', nombre: 'Emergencias en la mar', preguntas: 2 },
+      { unidadId: 'meteorologia', nombre: 'Meteorología', preguntas: 4 },
+      { unidadId: 'teoria-navegacion', nombre: 'Teoría de navegación', preguntas: 6 },
+      { unidadId: 'carta-navegacion', nombre: 'Carta de navegación', preguntas: 4, maxErrores: 2 },
+    ],
+  },
 ]
 
-export function examenDe(titulacionId: string) {
-  return examenes.find((examen) => examen.titulacionId === titulacionId)
+export function examenDe(id: string) {
+  return examenes.find((examen) => examen.titulacionId === id)
 }

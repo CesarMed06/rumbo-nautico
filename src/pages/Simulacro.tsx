@@ -15,7 +15,7 @@ type Guardado = {
   respuestas: (number | null)[]
   marcadas: boolean[]
   indice: number
-  restante: number
+  deadlineAt: number
 }
 
 function claveGuardado(id: string) {
@@ -23,10 +23,15 @@ function claveGuardado(id: string) {
 }
 
 function leerGuardado(id: string): Guardado | null {
-  const bruto = localStorage.getItem(claveGuardado(id))
+  let bruto: string | null = null
+  try {
+    bruto = localStorage.getItem(claveGuardado(id))
+  } catch {
+    return null
+  }
   if (!bruto) return null
   try {
-    const datos = JSON.parse(bruto) as Guardado
+    const datos = JSON.parse(bruto) as Guardado & { restante?: number }
     if (
       !datos ||
       !Array.isArray(datos.preguntas) ||
@@ -36,7 +41,17 @@ function leerGuardado(id: string): Guardado | null {
     ) {
       return null
     }
-    return datos
+    const deadlineAt =
+      typeof datos.deadlineAt === 'number'
+        ? datos.deadlineAt
+        : Date.now() + (typeof datos.restante === 'number' ? datos.restante * 1000 : 0)
+    return {
+      preguntas: datos.preguntas,
+      respuestas: datos.respuestas,
+      marcadas: datos.marcadas,
+      indice: datos.indice,
+      deadlineAt,
+    }
   } catch {
     return null
   }
@@ -51,7 +66,11 @@ function guardarEnCurso(id: string, datos: Guardado) {
 }
 
 function borrarGuardado(id: string) {
-  localStorage.removeItem(claveGuardado(id))
+  try {
+    localStorage.removeItem(claveGuardado(id))
+  } catch {
+    return
+  }
 }
 
 function reloj(segundos: number) {
@@ -70,7 +89,7 @@ export default function Simulacro() {
   const { id } = useParams()
   const examen = id ? examenDe(id) : undefined
   if (!examen) return <NoEncontrada />
-  return <SimulacroExamen examen={examen} />
+  return <SimulacroExamen key={examen.id} examen={examen} />
 }
 
 function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
@@ -79,6 +98,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
   const [respuestas, setRespuestas] = useState<(number | null)[]>([])
   const [marcadas, setMarcadas] = useState<boolean[]>([])
   const [indice, setIndice] = useState(0)
+  const [deadlineAt, setDeadlineAt] = useState(0)
   const [restante, setRestante] = useState(examen.minutos * 60)
   const [confirmar, setConfirmar] = useState(false)
   const [resultado, setResultado] = useState<ReturnType<typeof corregirExamen> | null>(null)
@@ -102,6 +122,8 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
     setRespuestas(lista.map(() => null))
     setMarcadas(lista.map(() => false))
     setIndice(0)
+    const limite = Date.now() + examen.minutos * 60 * 1000
+    setDeadlineAt(limite)
     setRestante(examen.minutos * 60)
     setResultado(null)
     setConfirmar(false)
@@ -117,7 +139,8 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
     setRespuestas(guardado.respuestas)
     setMarcadas(guardado.marcadas)
     setIndice(Math.min(guardado.indice, guardado.preguntas.length - 1))
-    setRestante(Math.max(0, guardado.restante))
+    setDeadlineAt(guardado.deadlineAt)
+    setRestante(Math.max(0, Math.ceil((guardado.deadlineAt - Date.now()) / 1000)))
     setResultado(null)
     setConfirmar(false)
     setGuardado(null)
@@ -139,6 +162,14 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
       aprobado: corregido.aprobado,
       preguntas: preguntas.map((p) => p.id),
       respuestas: [...respuestas],
+      condiciones: {
+        minutos: examen.minutos,
+        aciertosMinimos: examen.aciertosMinimos,
+        bloques: examen.bloques.map((bloque) => ({
+          unidadId: bloque.unidadId,
+          maxErrores: bloque.maxErrores,
+        })),
+      },
     })
     borrarGuardado(examen.id)
     setEstado('resultado')
@@ -147,10 +178,15 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
   }
 
   useEffect(() => {
-    if (estado !== 'examen') return
-    const intervalo = setInterval(() => setRestante((valor) => (valor > 0 ? valor - 1 : 0)), 1000)
+    if (estado !== 'examen' || deadlineAt === 0) return
+    const actualizar = () => {
+      const segundosRestantes = Math.max(0, Math.ceil((deadlineAt - Date.now()) / 1000))
+      setRestante(segundosRestantes)
+    }
+    actualizar()
+    const intervalo = setInterval(actualizar, 250)
     return () => clearInterval(intervalo)
-  }, [estado])
+  }, [estado, deadlineAt])
 
   useEffect(() => {
     if (estado === 'examen' && restante === 0 && preguntas.length > 0) terminar()
@@ -158,11 +194,11 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
   }, [restante, estado])
 
   useEffect(() => {
-    if (estado !== 'examen' || preguntas.length === 0) return
-    guardarEnCurso(examen.id, { preguntas, respuestas, marcadas, indice, restante })
-    // El reloj se guarda con el último cambio, para no escribir cada segundo.
+    if (estado !== 'examen' || preguntas.length === 0 || deadlineAt === 0) return
+    guardarEnCurso(examen.id, { preguntas, respuestas, marcadas, indice, deadlineAt })
+    // Se guarda una fecha límite absoluta: el tiempo no se puede "pausar" cerrando la pestaña.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [estado, preguntas, respuestas, marcadas, indice, examen.id])
+  }, [estado, preguntas, respuestas, marcadas, indice, deadlineAt, examen.id])
 
   if (estado === 'inicio') {
     return (
@@ -184,7 +220,8 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
             <strong>Tienes un simulacro sin terminar</strong>
             <p>
               Lo dejaste en la pregunta {guardado.indice + 1} de {guardado.preguntas.length}, con{' '}
-              {reloj(guardado.restante)} de tiempo guardado.
+              {reloj(Math.max(0, Math.ceil((guardado.deadlineAt - Date.now()) / 1000)))} de tiempo
+              restante. El reloj sigue corriendo aunque cierres la pestaña.
             </p>
             <div className="acciones">
               <button className="boton" onClick={continuar}>
@@ -262,6 +299,10 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
   }
 
   if (estado === 'resultado' && resultado) {
+    const empleado = examen.minutos * 60 - restante
+    const porcentaje = Math.round((resultado.aciertos / resultado.total) * 100)
+    const sinContestar = respuestas.filter((valor) => valor === null).length
+    const marcadasTotal = marcadas.filter(Boolean).length
     return (
       <>
         {miga}
@@ -274,10 +315,13 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
         </p>
         <p className="entrada">
           {resultado.aprobado
-            ? `Has superado todas las condiciones del examen. ${Math.round(
-                (resultado.aciertos / resultado.total) * 100
-              )} % de aciertos en ${duracion(examen.minutos * 60 - restante)}.`
-            : `Necesitas ${examen.aciertosMinimos} aciertos y no superar los fallos permitidos en cada bloque. Tiempo empleado: ${duracion(examen.minutos * 60 - restante)}.`}
+            ? `Has superado todas las condiciones del examen. ${porcentaje} % de aciertos en ${duracion(empleado)}.`
+            : `Necesitas ${examen.aciertosMinimos} aciertos y no superar los fallos permitidos en cada bloque. Tiempo empleado: ${duracion(empleado)}.`}
+        </p>
+        <p className="nota">
+          {porcentaje} % de aciertos · Tiempo empleado: {duracion(empleado)} · Media:{' '}
+          {resultado.total > 0 ? duracion(Math.round(empleado / resultado.total)) : '—'} por
+          pregunta · {sinContestar} sin contestar · {marcadasTotal} marcadas para revisar.
         </p>
 
         {resultado.motivos.length > 0 && (
@@ -409,7 +453,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
       <div className="opciones">
         {pregunta.opciones.map((opcion, i) => (
           <button
-            key={opcion}
+            key={i}
             className={respuestas[indice] === i ? 'opcion elegida' : 'opcion'}
             aria-pressed={respuestas[indice] === i}
             onClick={() => {

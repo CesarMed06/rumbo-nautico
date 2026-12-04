@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Pregunta } from '../data/preguntas/tipos'
 import { guardarResultado, leerResultado, registrarIntento } from '../services/progreso'
@@ -8,6 +8,17 @@ import Miga from './Miga'
 type Modo = 'inmediato' | 'final'
 type Paso = { texto: string; to?: string }
 type Ambito = 'test' | 'practica'
+
+type Sesion = {
+  activas: Pregunta[]
+  respuestas: (number | null)[]
+  comprobadas: boolean[]
+  marcadas: boolean[]
+  indice: number
+  modo: Modo
+  cuenta: boolean
+  inicioMs: number
+}
 
 const LETRAS = ['A', 'B', 'C', 'D']
 const OBJETIVO = 70
@@ -35,6 +46,43 @@ function duracion(segundos: number) {
   const minutos = Math.floor(segundos / 60)
   const resto = segundos % 60
   return resto === 0 ? `${minutos} min` : `${minutos} min ${resto} s`
+}
+
+function leerSesion(clave: string): Sesion | null {
+  try {
+    const bruto = localStorage.getItem(clave)
+    if (!bruto) return null
+    const datos = JSON.parse(bruto) as Sesion
+    if (
+      !datos ||
+      !Array.isArray(datos.activas) ||
+      datos.activas.length === 0 ||
+      !Array.isArray(datos.respuestas) ||
+      !Array.isArray(datos.comprobadas) ||
+      !Array.isArray(datos.marcadas)
+    ) {
+      return null
+    }
+    return datos
+  } catch {
+    return null
+  }
+}
+
+function guardarSesion(clave: string, sesion: Sesion) {
+  try {
+    localStorage.setItem(clave, JSON.stringify(sesion))
+  } catch {
+    return
+  }
+}
+
+function borrarSesion(clave: string) {
+  try {
+    localStorage.removeItem(clave)
+  } catch {
+    return
+  }
 }
 
 export default function Quiz({
@@ -65,13 +113,18 @@ export default function Quiz({
   const [cuenta, setCuenta] = useState(true)
   const [indice, setIndice] = useState(0)
   const [respuestas, setRespuestas] = useState<(number | null)[]>([])
-  const [comprobada, setComprobada] = useState(false)
+  const [comprobadas, setComprobadas] = useState<boolean[]>([])
+  const [marcadas, setMarcadas] = useState<boolean[]>([])
   const [terminado, setTerminado] = useState(false)
   const [confirmarFin, setConfirmarFin] = useState(false)
   const [inicioMs, setInicioMs] = useState(0)
   const [segundos, setSegundos] = useState(0)
+  const [sesionGuardada, setSesionGuardada] = useState<Sesion | null>(() =>
+    guardarComo ? leerSesion(`nautema:sesion:${guardarComo}`) : null
+  )
   const registrado = useRef(false)
   const mejor = guardarComo ? leerResultado(guardarComo) : null
+  const claveSesion = guardarComo ? `nautema:sesion:${guardarComo}` : null
 
   const opcionesCantidad = Array.from(
     new Set(cantidades ?? [10, 15, 20, 30, preguntas.length])
@@ -81,17 +134,47 @@ export default function Quiz({
 
   const pregunta = activas[indice]
   const respuesta = respuestas[indice]
+  const comprobada = comprobadas[indice] ?? false
   const aciertos = respuestas.reduce<number>(
     (total, valor, i) => (valor === activas[i]?.correcta ? total + 1 : total),
     0
   )
   const falladas = activas.filter((p, i) => respuestas[i] !== p.correcta)
 
+  useEffect(() => {
+    if (!claveSesion || !empezado || terminado || activas.length === 0) return
+    guardarSesion(claveSesion, {
+      activas,
+      respuestas,
+      comprobadas,
+      marcadas,
+      indice,
+      modo,
+      cuenta,
+      inicioMs,
+    })
+  }, [
+    claveSesion,
+    empezado,
+    terminado,
+    activas,
+    respuestas,
+    comprobadas,
+    marcadas,
+    indice,
+    modo,
+    cuenta,
+    inicioMs,
+  ])
+
   function empezar(lista: Pregunta[]) {
+    if (claveSesion) borrarSesion(claveSesion)
+    setSesionGuardada(null)
     setActivas(lista)
     setRespuestas(lista.map(() => null))
+    setComprobadas(lista.map(() => false))
+    setMarcadas(lista.map(() => false))
     setIndice(0)
-    setComprobada(false)
     setTerminado(false)
     setEmpezado(true)
     setInicioMs(Date.now())
@@ -107,6 +190,28 @@ export default function Quiz({
     const sinVer = vistas ? preguntas.filter((p) => !vistas.has(p.id)) : preguntas
     const banco = sinVer.length >= cuantas ? sinVer : preguntas
     empezar(prepararPreguntas(banco, Math.min(cuantas, banco.length), mezclar))
+  }
+
+  function continuarSesion() {
+    if (!sesionGuardada) return
+    setActivas(sesionGuardada.activas)
+    setRespuestas(sesionGuardada.respuestas)
+    setComprobadas(sesionGuardada.comprobadas)
+    setMarcadas(sesionGuardada.marcadas)
+    setIndice(Math.min(sesionGuardada.indice, sesionGuardada.activas.length - 1))
+    setModo(sesionGuardada.modo)
+    setCuenta(sesionGuardada.cuenta)
+    setInicioMs(sesionGuardada.inicioMs)
+    setTerminado(false)
+    setEmpezado(true)
+    setSesionGuardada(null)
+    registrado.current = false
+    window.scrollTo(0, 0)
+  }
+
+  function descartarSesion() {
+    if (claveSesion) borrarSesion(claveSesion)
+    setSesionGuardada(null)
   }
 
   function elegir(opcion: number) {
@@ -129,7 +234,7 @@ export default function Quiz({
       return
     }
     registrado.current = true
-    if (guardarComo) {
+    if (cuenta && guardarComo) {
       guardarResultado(guardarComo, {
         aciertos: total,
         total: activas.length,
@@ -138,7 +243,7 @@ export default function Quiz({
     }
     registrarIntento({
       titulacion: titulacion ?? 'per',
-      ambito,
+      ambito: cuenta ? ambito : 'repaso',
       nombre,
       unidadId,
       aciertos: total,
@@ -147,6 +252,7 @@ export default function Quiz({
       preguntas: activas.map((p) => p.id),
       respuestas: [...respuestas],
     })
+    if (claveSesion) borrarSesion(claveSesion)
     setConfirmarFin(false)
     setTerminado(true)
     window.scrollTo(0, 0)
@@ -162,11 +268,46 @@ export default function Quiz({
       return
     }
     setIndice(indice + 1)
-    setComprobada(false)
+    window.scrollTo(0, 0)
+  }
+
+  function comprobar() {
+    if (respuesta === null) return
+    const copia = [...comprobadas]
+    copia[indice] = true
+    setComprobadas(copia)
+  }
+
+  function marcar() {
+    const copia = [...marcadas]
+    copia[indice] = !copia[indice]
+    setMarcadas(copia)
+  }
+
+  function irA(posicion: number) {
+    setIndice(posicion)
     window.scrollTo(0, 0)
   }
 
   const miga = <Miga pasos={migas} />
+
+  if (preguntas.length === 0) {
+    return (
+      <>
+        {miga}
+        <h1>
+          {emoji} Test de {nombre}
+        </h1>
+        <div className="aviso">
+          <strong>Este test todavía no tiene preguntas.</strong>
+          <p>Vuelve a la teoría o elige otra unidad mientras completamos el banco.</p>
+          <Link className="boton-secundario" to={volverTo}>
+            {volverTexto}
+          </Link>
+        </div>
+      </>
+    )
+  }
 
   if (!empezado) {
     return (
@@ -178,9 +319,29 @@ export default function Quiz({
         <p className="entrada">{descripcion}</p>
         {mejor && (
           <p className="nota">
-            Tu mejor resultado hasta ahora: <strong>{mejor.aciertos} de {mejor.total}</strong> (
-            {Math.round((mejor.aciertos / mejor.total) * 100)} %).
+            Tu mejor porcentaje hasta ahora: <strong>{mejor.aciertos} de {mejor.total}</strong> (
+            {Math.round((mejor.aciertos / mejor.total) * 100)} %), sobre {mejor.total} preguntas.
           </p>
+        )}
+
+        {sesionGuardada && (
+          <div className="aviso">
+            <strong>Tienes un test sin terminar</strong>
+            <p>
+              Lo dejaste en la pregunta{' '}
+              {Math.min(sesionGuardada.indice + 1, sesionGuardada.activas.length)} de{' '}
+              {sesionGuardada.activas.length}. Puedes continuar con tus respuestas o empezar de
+              cero.
+            </p>
+            <div className="acciones">
+              <button className="boton" onClick={continuarSesion}>
+                Continuar donde lo dejé
+              </button>
+              <button className="boton-secundario" onClick={descartarSesion}>
+                Descartar el intento
+              </button>
+            </div>
+          </div>
         )}
 
         <div className="config">
@@ -294,7 +455,10 @@ export default function Quiz({
           una orientación. Para saber si aprobarías, haz un simulacro con los criterios oficiales.
         </p>
         {!cuenta && (
-          <p className="nota">Este repaso no cambia tu mejor marca: solo cuentan los tests completos.</p>
+          <p className="nota">
+            Este repaso queda en el historial como repaso, pero no cambia tu mejor marca ni cuenta
+            como test completo.
+          </p>
         )}
 
         <div className="acciones">
@@ -356,8 +520,23 @@ export default function Quiz({
     )
   }
 
+  if (!pregunta) {
+    return (
+      <>
+        {miga}
+        <div className="aviso">
+          <strong>No se ha podido cargar la pregunta.</strong>
+          <button className="boton-secundario" onClick={empezarNuevo}>
+            Volver a empezar
+          </button>
+        </div>
+      </>
+    )
+  }
+
   const corregida = modo === 'inmediato' && comprobada
   const esCorrecta = respuesta === pregunta.correcta
+  const sinContestar = respuestas.filter((valor) => valor === null).length
 
   return (
     <>
@@ -381,7 +560,7 @@ export default function Quiz({
           if (corregida && respuesta === i && i !== pregunta.correcta) clases.push('incorrecta')
           return (
             <button
-              key={opcion}
+              key={i}
               className={clases.join(' ')}
               onClick={() => elegir(i)}
               aria-pressed={respuesta === i}
@@ -411,18 +590,60 @@ export default function Quiz({
       )}
 
       <div className="acciones">
+        <button
+          className="boton-secundario"
+          onClick={() => irA(indice - 1)}
+          disabled={indice === 0}
+        >
+          ← Anterior
+        </button>
         {modo === 'inmediato' && !comprobada ? (
-          <button className="boton" onClick={() => setComprobada(true)} disabled={respuesta === null}>
-            Comprobar respuesta
-          </button>
+          <>
+            <button className="boton" onClick={comprobar} disabled={respuesta === null}>
+              Comprobar respuesta
+            </button>
+            <button className="boton-secundario" onClick={siguiente}>
+              Saltar →
+            </button>
+          </>
         ) : (
-          <button className="boton" onClick={siguiente} disabled={respuesta === null}>
-            {indice === activas.length - 1 ? 'Ver el resultado' : 'Siguiente pregunta'}
+          <button className="boton" onClick={siguiente}>
+            {indice === activas.length - 1 ? 'Ver el resultado' : 'Siguiente →'}
           </button>
         )}
+        <button className="boton-secundario" aria-pressed={marcadas[indice]} onClick={marcar}>
+          {marcadas[indice] ? '★ Marcada' : '☆ Marcar para revisar'}
+        </button>
         <Link className="boton-secundario" to={volverTo}>
           {volverTexto}
         </Link>
+      </div>
+
+      <p className="nota">
+        {sinContestar} sin contestar · {marcadas.filter(Boolean).length} marcadas para revisar.
+      </p>
+
+      <h2>Ir a una pregunta</h2>
+      <div className="rejilla-preguntas" role="group" aria-label="Ir a una pregunta">
+        {activas.map((_, i) => {
+          const clases = ['numero-pregunta']
+          if (respuestas[i] !== null) clases.push('contestada')
+          if (marcadas[i]) clases.push('marcada')
+          if (i === indice) clases.push('actual')
+          return (
+            <button
+              key={i}
+              className={clases.join(' ')}
+              aria-current={i === indice}
+              aria-label={`Pregunta ${i + 1}${
+                respuestas[i] !== null ? ', contestada' : ', sin contestar'
+              }${marcadas[i] ? ', marcada' : ''}`}
+              onClick={() => irA(i)}
+            >
+              {i + 1}
+            </button>
+          )
+        })}
       </div>
 
       {confirmarFin && (
@@ -462,7 +683,7 @@ function Explicaciones({ pregunta, elegida }: { pregunta: Pregunta; elegida: num
           const esTuya = i === elegida
           return (
             <li
-              key={`${pregunta.id}-${i}`}
+              key={i}
               className={`explicacion-op ${esCorrecta ? 'correcta' : 'incorrecta'}`}
             >
               <span className="letra" aria-hidden="true">

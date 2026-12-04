@@ -12,17 +12,26 @@ Web gratuita, sin cuentas y sin anuncios para preparar las titulaciones náutica
 - Simulacros con la distribución y los criterios oficiales del PER, PNB y PER reducido.
 - Archivo de exámenes oficiales de Andalucía (2026 y enlaces a convocatorias anteriores).
 - Práctica libre configurable, historial de intentos y estadísticas locales.
-- Calculadoras de navegación y corrección total.
+- Historial separado por titulación, exportación e importación de una copia de seguridad.
+- Tests normales con navegación entre preguntas, marcado para revisar y sesión recuperable.
+- Simulacros con reloj por fecha límite real, aunque se cierre la pestaña.
+- Calculadoras de navegación y corrección total, con validación y tests de signos E/W.
+- PWA instalable con iconos, modo offline y aviso controlado de nueva versión.
 
 ## Desarrollo
 
 ```bash
 npm install
 npm run dev
+npm test
 npm run build
 ```
 
-React 18, TypeScript y Vite. El progreso se guarda solo en el navegador (`localStorage`).
+`npm run build` ejecuta TypeScript, Vitest y el build de Vite. `npm run check` hace el typecheck y los tests sin compilar. GitHub Actions ejecuta `npm install`, TypeScript, tests y build en cada push a `main`.
+
+React 18, TypeScript y Vite. Las rutas se cargan bajo demanda para que la portada no descargue todo el banco de preguntas. El progreso se guarda solo en el navegador (`localStorage`), con validación de datos, exportación e importación.
+
+El banco de preguntas está en `src/data/preguntas` (una pregunta es un objeto de `tipos.ts` con cuatro opciones y cuatro explicaciones) y la teoría en `src/data/unidades`. Los tests estructurales del banco se ejecutan con `npm test`.
 
 ## Aviso
 

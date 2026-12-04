@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import { todasLasPreguntas, totalPreguntas } from './index'
+import { TOTAL_PREGUNTAS } from './contador'
 import { mezclarOpciones } from '../../services/tests'
 
 describe('banco de preguntas', () => {
-  it('tiene al menos 222 preguntas', () => {
+  it('tiene al menos 222 preguntas y el contador de la portada coincide', () => {
     expect(totalPreguntas).toBe(todasLasPreguntas.length)
     expect(totalPreguntas).toBeGreaterThanOrEqual(222)
+    expect(TOTAL_PREGUNTAS).toBe(totalPreguntas)
   })
 
   it('no repite identificadores', () => {
@@ -28,6 +30,13 @@ describe('banco de preguntas', () => {
         expect(explicacion.trim().length).toBeGreaterThan(0)
       }
     }
+  })
+
+  it('la pregunta de seguridad s3-3 deja la costa a barlovento como respuesta correcta', () => {
+    const pregunta = todasLasPreguntas.find((item) => item.id === 's3-3')
+    expect(pregunta).toBeDefined()
+    expect(pregunta?.opciones[pregunta.correcta]).toBe('A barlovento')
+    expect(pregunta?.explicaciones[pregunta.correcta]).toContain('sopla desde tierra')
   })
 
   it('al mezclar opciones la respuesta correcta y su explicación siguen juntas', () => {

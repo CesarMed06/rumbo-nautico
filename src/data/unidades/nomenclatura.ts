@@ -74,7 +74,7 @@ export const unidadNomenclatura: UnidadContenido = {
         {
           tipo: 'texto',
           texto:
-            'Los grifos de fondo sirven para vaciar la sentina al exterior. Las bombas de achique sacan el agua que se acumula dentro.',
+            'Los grifos de fondo son válvulas instaladas en las tomas que atraviesan el casco por debajo de la línea de flotación. Abren o cierran el paso del agua exterior hacia los servicios del barco, como el motor o la refrigeración. No son la bomba de achique: esa es la que expulsa el agua acumulada en la sentina. Son dos elementos distintos y con funciones distintas.',
         },
       ],
     },
@@ -198,15 +198,17 @@ export const unidadNomenclatura: UnidadContenido = {
             'Franco bordo: la altura desde la línea de flotación hasta la cubierta.',
             'Calado: la distancia desde la flotación hasta la quilla. Hay calado de proa, calado de popa y calado medio.',
             'Asiento: la diferencia entre el calado de popa y el de proa.',
-            'Desplazamiento: el peso del barco, que equivale al volumen de agua que desplaza.',
-            'Desplazamiento máximo: el peso del barco totalmente cargado, según su certificado. No es lo mismo que la carga máxima ni que el número de personas autorizado.',
+            'Desplazamiento: el peso del agua que desplaza el barco en un estado de carga determinado. Se mide en kilogramos o toneladas y cambia según lo que lleve a bordo.',
+            'Desplazamiento máximo: el desplazamiento del barco cargado hasta su límite autorizado, según su certificado. Es un peso, no una carga ni un número de personas.',
+            'Carga máxima: el peso que se puede añadir al barco vacío sin superar el desplazamiento máximo autorizado. No es lo mismo que el desplazamiento máximo.',
+            'Número máximo de personas: un límite independiente, fijado por el fabricante o la Administración, que no se deduce del desplazamiento.',
           ],
         },
         {
           tipo: 'destacado',
           titulo: 'Ejemplo para fijarlo',
           texto:
-            'Un velero de 10 m de eslora, 3,5 m de manga y 1,8 m de calado toca fondo con menos de 1,8 m de agua. Pero 1,8 m no es una profundidad segura: hay que sumar la ola, la bajada de la marea y un margen bajo la quilla. Si su puntal es de 2,2 m y su franco bordo de 0,6 m, con el barco cargado de popa el calado de popa sube y el de proa baja: eso es el asiento.',
+            'Un velero de 10 m de eslora, 3,5 m de manga y 1,8 m de calado toca fondo con menos de 1,8 m de agua. Pero 1,8 m no es una profundidad segura: hay que sumar la ola, la bajada de la marea y un margen bajo la quilla. Si su puntal es de 2,2 m y su franco bordo de 0,6 m, con el barco cargado de popa el calado de popa sube y el de proa baja: eso es el asiento. El desplazamiento también cambia: el mismo barco vacío y con tanques a medias puede desplazar 4.000 kg, y con tripulación, combustible, agua y equipo hasta su límite autorizado puede llegar a 5.200 kg. Ese segundo valor es el desplazamiento máximo; la diferencia entre ambos es la carga que has añadido.',
         },
       ],
     },
@@ -254,6 +256,8 @@ export const unidadNomenclatura: UnidadContenido = {
     'Obra viva es la parte sumergida; obra muerta, la que queda por encima del agua.',
     'Quilla, roda y codaste forman la espina dorsal del barco.',
     'Eslora, manga, puntal y calado son las medidas básicas.',
+    'Desplazamiento es el peso del agua desplazada en un estado de carga; desplazamiento máximo, el del barco cargado hasta su límite autorizado.',
+    'Los grifos de fondo son válvulas del casco; la bomba de achique es la que vacía la sentina.',
     'Barlovento es de donde viene el viento; sotavento, hacia donde va.',
   ],
 }

@@ -45,15 +45,15 @@ export const preguntasSeguridad: Pregunta[] = [
     id: 's3-3',
     enunciado: 'Cuando el tiempo empeora, es recomendable dejar la costa:',
     opciones: ['A barlovento', 'A sotavento', 'Justo por el través', 'Da igual, no influye'],
-    correcta: 1,
+    correcta: 0,
     explicaciones: [
-      'Incorrecto. A barlovento el viento empuja el barco hacia la costa, que es el peligro.',
-      'Correcto. Con la costa a sotavento el viento aleja el barco de tierra y hay más espacio para maniobrar.',
-      'Incorrecto. Con la costa por el través el barco puede derivar hacia ella.',
-      'Incorrecto. La posición de la costa respecto al viento cambia por completo la situación.',
+      'Correcto. Si la costa queda a barlovento, el viento sopla desde tierra hacia el mar: empuja el barco lejos de la costa y conservas espacio de mar para maniobrar.',
+      'Incorrecto. Con la costa a sotavento el viento y el oleaje empujan el barco hacia tierra. Es una costa de sotavento peligrosa (lee shore), la peor situación con mal tiempo.',
+      'Incorrecto. Con la costa por el través el barco puede derivar hacia ella si el viento o la corriente la empujan.',
+      'Incorrecto. La posición de la costa respecto al viento cambia por completo la seguridad y la salida disponible.',
     ],
     explicacion:
-      'Barlovento es de donde viene el viento. Si la costa queda a barlovento, el viento y la mar te empujan hacia ella y no hay salida.',
+      'Barlovento es el lado de donde viene el viento. Con la costa a barlovento, el viento sopla de tierra mar adentro y te separa de ella. Con la costa a sotavento, en cambio, el viento y la mar te empujan hacia tierra: es la clásica costa de sotavento peligrosa.',
     fuente: 'Examen oficial PER, Andalucía 2026 · UT3',
   },
   {

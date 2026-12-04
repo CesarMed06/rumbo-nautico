@@ -39,6 +39,16 @@ describe('banco de preguntas', () => {
     expect(pregunta?.explicaciones[pregunta.correcta]).toContain('sopla desde tierra')
   })
 
+  it('mantiene corregidas la sentina y la longitud de fondeo', () => {
+    const sentina = todasLasPreguntas.find((item) => item.id === 'n24')
+    expect(sentina?.explicacion).toContain('bombas de achique')
+    expect(sentina?.explicacion).not.toContain('se vacía al exterior por los grifos de fondo')
+
+    const fondeo = todasLasPreguntas.find((item) => item.id === 'a2-x04')
+    expect(fondeo).toBeDefined()
+    expect(fondeo!.opciones[fondeo!.correcta]).toContain('con cabo, más')
+  })
+
   it('al mezclar opciones la respuesta correcta y su explicación siguen juntas', () => {
     for (const pregunta of todasLasPreguntas.slice(0, 40)) {
       const mezclada = mezclarOpciones(pregunta)

@@ -17,6 +17,7 @@ import {
   ampliacionLegislacion,
 } from './ampliacion-basico'
 import { ampliacionBalizamiento, ampliacionRipa, ampliacionManiobra } from './ampliacion-mar'
+import { aplicarCorrecciones } from './correcciones'
 import {
   ampliacionEmergencias,
   ampliacionMeteorologia,
@@ -24,7 +25,7 @@ import {
   ampliacionCartaNavegacion,
 } from './ampliacion-avanzado'
 
-export const preguntasPorUnidad: Record<string, Pregunta[]> = {
+const porUnidad: Record<string, Pregunta[]> = {
   nomenclatura: [...preguntasNomenclatura, ...ampliacionNomenclatura],
   'amarre-fondeo': [...preguntasAmarreFondeo, ...ampliacionAmarre],
   seguridad: [...preguntasSeguridad, ...ampliacionSeguridad],
@@ -37,6 +38,10 @@ export const preguntasPorUnidad: Record<string, Pregunta[]> = {
   'teoria-navegacion': [...preguntasTeoriaNavegacion, ...ampliacionTeoriaNavegacion],
   'carta-navegacion': [...preguntasCartaNavegacion, ...ampliacionCartaNavegacion],
 }
+
+export const preguntasPorUnidad: Record<string, Pregunta[]> = Object.fromEntries(
+  Object.entries(porUnidad).map(([id, lista]) => [id, aplicarCorrecciones(lista)])
+)
 
 export const totalPreguntas = Object.values(preguntasPorUnidad).reduce(
   (suma, lista) => suma + lista.length,

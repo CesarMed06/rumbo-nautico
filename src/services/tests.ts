@@ -30,7 +30,12 @@ const RECIENTES = 'nautema:recientes:v1'
 const MAXIMO_RECIENTES = 80
 
 export function leerRecientes(): string[] {
-  const bruto = localStorage.getItem(RECIENTES)
+  let bruto: string | null = null
+  try {
+    bruto = localStorage.getItem(RECIENTES)
+  } catch {
+    return []
+  }
   if (!bruto) return []
   try {
     const lista = JSON.parse(bruto)
@@ -44,6 +49,14 @@ export function recordarVistas(ids: string[]) {
   const vistas = Array.from(new Set([...ids, ...leerRecientes()])).slice(0, MAXIMO_RECIENTES)
   try {
     localStorage.setItem(RECIENTES, JSON.stringify(vistas))
+  } catch {
+    return
+  }
+}
+
+export function borrarRecientes() {
+  try {
+    localStorage.removeItem(RECIENTES)
   } catch {
     return
   }

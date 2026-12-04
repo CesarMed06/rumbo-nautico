@@ -5,8 +5,54 @@ import App from './App'
 import './styles.css'
 
 if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
+  window.addEventListener('load', async () => {
+    try {
+      const registro = await navigator.serviceWorker.register('/sw.js')
+
+      const mostrarAviso = (trabajador: ServiceWorker) => {
+        if (document.getElementById('aviso-actualizacion')) return
+        const aviso = document.createElement('div')
+        aviso.id = 'aviso-actualizacion'
+        aviso.className = 'aviso-actualizacion'
+        aviso.setAttribute('role', 'status')
+        const texto = document.createElement('span')
+        texto.textContent = 'Hay una versión nueva de NAUTEMA. Puedes terminar lo que estás haciendo.'
+        const boton = document.createElement('button')
+        boton.type = 'button'
+        boton.className = 'boton-lectura'
+        boton.textContent = 'Actualizar ahora'
+        boton.addEventListener('click', () => {
+          boton.disabled = true
+          boton.textContent = 'Actualizando…'
+          trabajador.postMessage({ type: 'SKIP_WAITING' })
+        })
+        aviso.append(texto, boton)
+        document.body.appendChild(aviso)
+      }
+
+      if (registro.waiting && navigator.serviceWorker.controller) {
+        mostrarAviso(registro.waiting)
+      }
+
+      registro.addEventListener('updatefound', () => {
+        const nuevo = registro.installing
+        if (!nuevo) return
+        nuevo.addEventListener('statechange', () => {
+          if (nuevo.state === 'installed' && navigator.serviceWorker.controller) {
+            mostrarAviso(nuevo)
+          }
+        })
+      })
+
+      let recargando = false
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (recargando) return
+        recargando = true
+        window.location.reload()
+      })
+    } catch {
+      // Sin service worker la web sigue funcionando; el modo offline es una mejora.
+    }
   })
 }
 

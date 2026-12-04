@@ -10,6 +10,22 @@ const tamanos: { id: Tamano; nombre: string }[] = [
   { id: 'maximo', nombre: 'Máximo' },
 ]
 
+function leerPreferencia(clave: string): string | null {
+  try {
+    return localStorage.getItem(clave)
+  } catch {
+    return null
+  }
+}
+
+function guardarPreferencia(clave: string, valor: string) {
+  try {
+    localStorage.setItem(clave, valor)
+  } catch {
+    return
+  }
+}
+
 const secciones = [
   { to: '/titulacion/per', texto: 'Aprender' },
   { to: '/practica', texto: 'Practicar' },
@@ -20,23 +36,23 @@ const secciones = [
 
 export default function Layout() {
   const [tamano, setTamano] = useState<Tamano>(() => {
-    const guardado = localStorage.getItem('tamano')
+    const guardado = leerPreferencia('tamano')
     if (guardado === 'grande') return 'grande'
     if (guardado === 'muy-grande' || guardado === 'maximo') return 'maximo'
     return 'normal'
   })
   const [tema, setTema] = useState<Tema>(() =>
-    localStorage.getItem('tema') === 'oscuro' ? 'oscuro' : 'claro'
+    leerPreferencia('tema') === 'oscuro' ? 'oscuro' : 'claro'
   )
 
   useEffect(() => {
     document.documentElement.dataset.tamano = tamano
-    localStorage.setItem('tamano', tamano)
+    guardarPreferencia('tamano', tamano)
   }, [tamano])
 
   useEffect(() => {
     document.documentElement.dataset.tema = tema
-    localStorage.setItem('tema', tema)
+    guardarPreferencia('tema', tema)
   }, [tema])
 
   return (
@@ -48,7 +64,16 @@ export default function Layout() {
       <header className="cabecera">
         <div className="contenedor fila-cabecera">
           <Link to="/" className="marca">
-            <span aria-hidden="true">⚓</span>
+            <svg className="marca-icono" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path
+                d="M16 4v3M16 25v3M4 16h3M25 16h3"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path d="M21 11l-4 6-6 4 4-6z" fill="currentColor" />
+            </svg>
             <span className="marca-texto">
               NAUTEMA
               <small>Academia Náutica Digital</small>

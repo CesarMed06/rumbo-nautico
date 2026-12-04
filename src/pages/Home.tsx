@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { titulaciones, titulacionDisponible } from '../data/titulaciones'
-import { totalPreguntas } from '../data/preguntas'
+import { TOTAL_PREGUNTAS } from '../data/preguntas/contador'
 
 export default function Home() {
   return (
@@ -9,7 +9,7 @@ export default function Home() {
         <p className="etiqueta-portada">NAUTEMA · Academia Náutica Digital</p>
         <h1>Aprende náutica. Navega con criterio.</h1>
         <p className="entrada">
-          Teoría clara, {totalPreguntas} preguntas con la explicación de cada respuesta, simulacros
+          Teoría clara, {TOTAL_PREGUNTAS} preguntas con la explicación de cada respuesta, simulacros
           con formato oficial y exámenes históricos de la Junta de Andalucía. Gratis, sin cuenta y
           sin anuncios.
         </p>

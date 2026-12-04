@@ -18,9 +18,10 @@ export const unidadAmarreFondeo: UnidadContenido = {
         {
           tipo: 'lista',
           items: [
-            'Firme o chicote: el extremo del cabo.',
+            'Chicote: el extremo libre del cabo, el que se trabaja o se remata.',
+            'Firme: la parte del cabo que queda afirmada o trabajando sujeta; también se llama firme al cabo que aguanta la tensión.',
+            'Seno: la curva que forma el cabo cuando cuelga o se fila.',
             'Gaza: un ojo hecho en el extremo, que no se corre.',
-            'Seno: la curva que forma el cabo cuando cuelga.',
             'Cote: la vuelta que da el cabo alrededor de un palo o de otro cabo.',
             'Vuelta: una vuelta completa alrededor de algo.',
             'Menestral: cabo que se lanza de un barco a otro o al muelle para pasar después el cabo bueno.',
@@ -139,10 +140,25 @@ export const unidadAmarreFondeo: UnidadContenido = {
           ],
         },
         {
-          tipo: 'destacado',
-          titulo: 'Cuánta línea hay que filar',
+          tipo: 'texto',
           texto:
-            'Como referencia: unas tres veces el calado con cadena y unas cinco con cabo, siempre que el tiempo lo permita. Con mal tiempo o mucho viento se fila más. Si el fondo es de roca, conviene llevar el ancla de rezón.',
+            'La longitud de la línea de fondeo no se calcula con el calado del barco, sino con la profundidad de fondeo. Esa profundidad es la sonda bajo el ancla más la altura del punto por donde sale la línea sobre el agua (el escandallo). A partir de ahí se fila una longitud de línea suficiente para que el ancla trabaje con un ángulo bajo y no se desgarre.',
+        },
+        {
+          tipo: 'tabla',
+          titulo: 'Cómo estimar la línea de fondeo',
+          cabecera: ['Condición', 'Cadena', 'Cabo'],
+          filas: [
+            ['Tiempo tranquilo, poco viento y corriente', '3 a 5 veces la profundidad de fondeo', '5 a 7 veces la profundidad de fondeo'],
+            ['Viento moderado o algo de mar', '5 a 7 veces', '7 a 10 veces'],
+            ['Mal tiempo, corriente fuerte o fondo dudoso', 'Más de 7 veces y comprobar que garra', 'Más de 10 veces y vigilar la línea'],
+          ],
+        },
+        {
+          tipo: 'destacado',
+          titulo: 'No es una cifra fija',
+          texto:
+            'Las proporciones son orientativas: dependen del tipo de ancla, del fondo, del abrigo, del viento, de la corriente y de si la línea es de cadena, de cabo o mixta. La cadena pesa y mantiene la línea tumbada, por eso suele necesitar menos longitud que el cabo. Si el fondo es de roca, conviene llevar el ancla de rezón.',
         },
       ],
     },
@@ -189,7 +205,9 @@ export const unidadAmarreFondeo: UnidadContenido = {
     'Largos sujetan por la eslora; esprines impiden avanzar o retroceder; través mantiene pegado al muelle.',
     'As de guía hace una gaza que no se corre; ballestrinque amarra a un poste; escota une cabos de distinto grosor.',
     'El orinque es un cabo con boya amarrado a la cruz del ancla.',
-    'Con cadena se fila menos que con cabo: unas tres veces el calado frente a unas cinco.',
+    'Chicote es el extremo libre del cabo; firme, la parte que trabaja sujeta; seno, la curva intermedia.',
+    'La línea de fondeo se mide por la profundidad de fondeo (sonda + altura de salida), no por el calado del barco.',
+    'Como orientación, con cadena se fila menos que con cabo: 3-5 veces la profundidad frente a 5-7 en tiempo tranquilo, y más con mal tiempo.',
     'A la pendura es con el ancla colgando; a pique, con la línea vertical y tensa.',
     'Al levar, el ancla sale clara y libre.',
   ],

@@ -85,7 +85,7 @@ export const unidadManiobra: UnidadContenido = {
           tipo: 'lista',
           items: [
             'Fondo de arena o fango: agarra bien. Roca, algas o cascajo: el ancla puede garrear.',
-            'Larga el cabo o la cadena entre tres y cinco veces la profundidad, según el tiempo que haga.',
+            'Larga de tres a cinco veces la profundidad de fondeo con cadena, y de cinco a siete con cabo; con mal tiempo, más.',
             'Comprueba que el ancla agarra: da atrás despacio y mira si el barco se queda o garrea.',
             'Deja espacio para girar 360 grados alrededor del ancla sin tocar a nadie.',
             'No fondees sobre cables, bajos, zonas de baño ni en el canal de entrada a puerto.',

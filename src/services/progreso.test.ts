@@ -164,3 +164,61 @@ describe('copia de seguridad completa', () => {
     expect(leerResultado('per:seguridad')?.aciertos).toBe(9)
   })
 })
+
+describe('validación estricta de datos', () => {
+  function guardarHistorial(lista: unknown[]) {
+    localStorage.setItem('nautema:historial:v2', JSON.stringify(lista))
+  }
+
+  it('descarta respuestas fuera del rango de opciones', () => {
+    guardarHistorial([
+      { ...intento, id: 'rango', fecha: '2026-01-01T00:00:00.000Z', respuestas: [0, 9] },
+      { ...intento, id: 'decimal', fecha: '2026-01-01T00:00:00.000Z', respuestas: [0, 1.5] },
+      { ...intento, id: 'bueno', fecha: '2026-01-01T00:00:00.000Z' },
+    ])
+    expect(leerHistorial().map((item) => item.id)).toEqual(['bueno'])
+  })
+
+  it('descarta tiempos imposibles y aciertos incoherentes', () => {
+    guardarHistorial([
+      { ...intento, id: 'infinito', fecha: '2026-01-01T00:00:00.000Z', segundos: Infinity },
+      { ...intento, id: 'negativo', fecha: '2026-01-01T00:00:00.000Z', segundos: -5 },
+      { ...intento, id: 'dos-dias', fecha: '2026-01-01T00:00:00.000Z', segundos: 200_000 },
+      { ...intento, id: 'aciertos', fecha: '2026-01-01T00:00:00.000Z', aciertos: 11 },
+      { ...intento, id: 'decimal', fecha: '2026-01-01T00:00:00.000Z', aciertos: 8.5 },
+      { ...intento, id: 'futuro', fecha: '2099-01-01T00:00:00.000Z' },
+      { ...intento, id: 'bueno', fecha: '2026-01-01T00:00:00.000Z' },
+    ])
+    expect(leerHistorial().map((item) => item.id)).toEqual(['bueno'])
+  })
+
+  it('descarta un intento con más preguntas que el total declarado', () => {
+    guardarHistorial([
+      { ...intento, id: 'largo', fecha: '2026-01-01T00:00:00.000Z', total: 1, aciertos: 0 },
+    ])
+    expect(leerHistorial()).toEqual([])
+  })
+
+  it('no deja una restauración a medias si falla una escritura', () => {
+    localStorage.setItem(
+      'nautema:historial:v2',
+      JSON.stringify([{ ...intento, id: 'previo', fecha: '2026-02-01T00:00:00.000Z' }])
+    )
+    const copia = JSON.stringify({
+      version: 3,
+      intentos: [{ ...intento, id: 'nuevo', fecha: '2026-03-01T00:00:00.000Z' }],
+      archivados: [{ ...intento, id: 'antiguo', fecha: '2025-01-01T00:00:00.000Z' }],
+      almacen: {},
+    })
+
+    const guardar = localStorage.setItem.bind(localStorage)
+    localStorage.setItem = (clave: string, valor: string) => {
+      if (clave === 'nautema:historial:archivo:v1') throw new Error('sin espacio')
+      guardar(clave, valor)
+    }
+
+    expect(() => importarHistorial(copia)).toThrow(/No se pudo guardar la copia completa/)
+    expect(leerHistorial().map((item) => item.id)).toEqual(['previo'])
+    expect(leerArchivo()).toEqual([])
+  })
+})

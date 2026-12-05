@@ -89,7 +89,7 @@ describe('rutas de NAUTEMA', () => {
   it('el progreso arranca con un estado vacío claro', async () => {
     const html = await render('/progreso')
     expect(html).toContain('Mi progreso')
-    expect(html).toContain('No hay intentos guardados de PER')
+    expect(html).toContain('No hay intentos activos de PER')
   })
 
   it('una ruta desconocida muestra la página de no encontrada', async () => {

@@ -35,6 +35,12 @@ const MAXIMO = 1000
 const MAXIMO_ARCHIVO = 3000
 const VERSION_COPIA = 3
 const MAXIMO_CLAVE = 200_000
+const MAXIMO_CLAVES_COPIA = 200
+const MAXIMO_POR_INTENTO = 200
+const MAXIMO_SEGUNDOS = 86_400
+const MAXIMO_ID = 64
+const MINIMO_FECHA = Date.parse('2000-01-01T00:00:00.000Z')
+const MARGEN_FUTURO = 24 * 60 * 60 * 1000
 
 // Claves que forman parte de la copia de seguridad: mejores marcas, tests y
 // simulacros a medias y preguntas recientes. Todo lo demás no se toca.
@@ -96,50 +102,101 @@ function ambitoValido(valor: unknown): Ambito {
   return 'test'
 }
 
+function enteroEnRango(valor: unknown, minimo: number, maximo: number): number | null {
+  if (typeof valor !== 'number' || !Number.isInteger(valor)) return null
+  return valor >= minimo && valor <= maximo ? valor : null
+}
+
+function textoBreve(valor: unknown, maximo: number): string | null {
+  if (typeof valor !== 'string') return null
+  const limpio = valor.trim()
+  if (limpio.length === 0 || limpio.length > maximo) return null
+  return limpio
+}
+
+function normalizarCondiciones(valor: unknown): CondicionesExamen | undefined {
+  if (!valor || typeof valor !== 'object' || Array.isArray(valor)) return undefined
+  const datos = valor as Record<string, unknown>
+  const condiciones: CondicionesExamen = {}
+  const minutos = enteroEnRango(datos.minutos, 0, 600)
+  if (minutos !== null) condiciones.minutos = minutos
+  const aciertosMinimos = enteroEnRango(datos.aciertosMinimos, 0, MAXIMO_POR_INTENTO)
+  if (aciertosMinimos !== null) condiciones.aciertosMinimos = aciertosMinimos
+  if (Array.isArray(datos.bloques)) {
+    const bloques = datos.bloques
+      .slice(0, 20)
+      .map((bloque) => {
+        if (!bloque || typeof bloque !== 'object') return null
+        const datosBloque = bloque as Record<string, unknown>
+        const unidadId = textoBreve(datosBloque.unidadId, 40)
+        if (!unidadId) return null
+        const maxErrores = enteroEnRango(datosBloque.maxErrores, 0, MAXIMO_POR_INTENTO)
+        return maxErrores === null ? { unidadId } : { unidadId, maxErrores }
+      })
+      .filter((bloque): bloque is { unidadId: string; maxErrores?: number } => bloque !== null)
+    if (bloques.length > 0) condiciones.bloques = bloques
+  }
+  return Object.keys(condiciones).length > 0 ? condiciones : undefined
+}
+
 function normalizarIntento(item: unknown): Intento | null {
   if (!item || typeof item !== 'object') return null
   const datos = item as Record<string, unknown>
-  if (
-    typeof datos.aciertos !== 'number' ||
-    !Number.isFinite(datos.aciertos) ||
-    typeof datos.total !== 'number' ||
-    !Number.isFinite(datos.total) ||
-    datos.total <= 0 ||
-    typeof datos.fecha !== 'string' ||
-    Number.isNaN(Date.parse(datos.fecha)) ||
-    !Array.isArray(datos.preguntas)
-  ) {
+
+  const total = enteroEnRango(datos.total, 1, MAXIMO_POR_INTENTO)
+  if (total === null) return null
+  const aciertos = enteroEnRango(datos.aciertos, 0, total)
+  if (aciertos === null) return null
+
+  if (typeof datos.fecha !== 'string') return null
+  const fecha = Date.parse(datos.fecha)
+  if (!Number.isFinite(fecha) || fecha < MINIMO_FECHA || fecha > Date.now() + MARGEN_FUTURO) {
     return null
   }
-  const preguntas = datos.preguntas.filter((id): id is string => typeof id === 'string')
-  const respuestasValidas = Array.isArray(datos.respuestas)
-    ? datos.respuestas
-        .slice(0, preguntas.length)
-        .map((valor) => (typeof valor === 'number' && valor >= 0 ? Math.floor(valor) : null))
+
+  const segundosBrutos = datos.segundos
+  const segundos =
+    segundosBrutos === undefined ? 0 : enteroEnRango(segundosBrutos, 0, MAXIMO_SEGUNDOS)
+  if (segundos === null) return null
+
+  if (!Array.isArray(datos.preguntas) || datos.preguntas.length > total) return null
+  const preguntas: string[] = []
+  for (const valor of datos.preguntas) {
+    const id = textoBreve(valor, MAXIMO_ID)
+    if (!id) return null
+    preguntas.push(id)
+  }
+
+  const respuestas: (number | null)[] = []
+  const guardadas = Array.isArray(datos.respuestas)
+    ? datos.respuestas.slice(0, preguntas.length)
     : []
-  // Si la copia trae menos respuestas que preguntas, se completan con null en
-  // lugar de dejar una sesión con longitudes distintas.
-  while (respuestasValidas.length < preguntas.length) respuestasValidas.push(null)
+  for (const valor of guardadas) {
+    if (valor === null || valor === undefined) {
+      respuestas.push(null)
+      continue
+    }
+    const indice = enteroEnRango(valor, 0, 3)
+    if (indice === null) return null
+    respuestas.push(indice)
+  }
+  while (respuestas.length < preguntas.length) respuestas.push(null)
+
   return {
     id:
-      typeof datos.id === 'string' && datos.id.length > 0
-        ? datos.id
-        : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      textoBreve(datos.id, MAXIMO_ID) ?? `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     fecha: datos.fecha,
-    titulacion: typeof datos.titulacion === 'string' ? datos.titulacion : 'per',
+    titulacion: textoBreve(datos.titulacion, 20) ?? 'per',
     ambito: ambitoValido(datos.ambito),
-    nombre: typeof datos.nombre === 'string' ? datos.nombre : 'Intento',
-    unidadId: typeof datos.unidadId === 'string' ? datos.unidadId : undefined,
-    aciertos: Math.max(0, Math.min(datos.aciertos, datos.total)),
-    total: datos.total,
-    segundos: typeof datos.segundos === 'number' && datos.segundos >= 0 ? datos.segundos : 0,
+    nombre: textoBreve(datos.nombre, 120) ?? 'Intento',
+    unidadId: textoBreve(datos.unidadId, 40) ?? undefined,
+    aciertos,
+    total,
+    segundos,
     aprobado: typeof datos.aprobado === 'boolean' ? datos.aprobado : undefined,
     preguntas,
-    respuestas: respuestasValidas,
-    condiciones:
-      datos.condiciones && typeof datos.condiciones === 'object'
-        ? (datos.condiciones as CondicionesExamen)
-        : undefined,
+    respuestas,
+    condiciones: normalizarCondiciones(datos.condiciones),
   }
 }
 
@@ -304,6 +361,20 @@ function combinar(actuales: Intento[], nuevos: Intento[], maximo: number): Inten
     .slice(0, maximo)
 }
 
+function aplicarCambios(cambios: { clave: string; valor: string }[]): boolean {
+  const previos = cambios.map(({ clave }) => [clave, leer(clave)] as const)
+  for (let i = 0; i < cambios.length; i += 1) {
+    if (escribir(cambios[i].clave, cambios[i].valor)) continue
+    for (let j = i; j >= 0; j -= 1) {
+      const [clave, anterior] = previos[j]
+      if (anterior === null) borrarClave(clave)
+      else escribir(clave, anterior)
+    }
+    return false
+  }
+  return true
+}
+
 export function importarHistorial(texto: string): ResultadoImportacion {
   let datos: unknown
   try {
@@ -313,10 +384,10 @@ export function importarHistorial(texto: string): ResultadoImportacion {
   }
 
   if (Array.isArray(datos)) {
-    const validos = listaDeIntentos(datos)
+    const validos = listaDeIntentos(datos.slice(0, MAXIMO))
     if (validos.length === 0) throw new Error('El archivo no tiene intentos válidos.')
     const combinado = combinar(leerHistorial(), validos, MAXIMO)
-    if (!escribir(HISTORIAL, JSON.stringify(combinado))) {
+    if (!aplicarCambios([{ clave: HISTORIAL, valor: JSON.stringify(combinado) }])) {
       throw new Error('No se pudo guardar el historial importado en este dispositivo.')
     }
     return { importados: validos.length, total: combinado.length, archivados: 0, claves: 0 }
@@ -345,10 +416,10 @@ export function importarHistorial(texto: string): ResultadoImportacion {
     }
   }
 
-  const intentos = listaDeIntentos(copia.intentos)
-  const archivados = listaDeIntentos(copia.archivados)
+  const intentos = listaDeIntentos(copia.intentos).slice(0, MAXIMO)
+  const archivados = listaDeIntentos(copia.archivados).slice(0, MAXIMO_ARCHIVO)
   const almacen =
-    copia.almacen && typeof copia.almacen === 'object'
+    copia.almacen && typeof copia.almacen === 'object' && !Array.isArray(copia.almacen)
       ? (copia.almacen as Record<string, unknown>)
       : {}
 
@@ -356,24 +427,24 @@ export function importarHistorial(texto: string): ResultadoImportacion {
     throw new Error('El archivo no contiene datos de NAUTEMA que se puedan restaurar.')
   }
 
-  const combinado = combinar(leerHistorial(), intentos, MAXIMO)
-  if (intentos.length > 0 && !escribir(HISTORIAL, JSON.stringify(combinado))) {
-    throw new Error('No se pudo guardar el historial importado en este dispositivo.')
+  const cambios: { clave: string; valor: string }[] = []
+  let total = leerHistorial().length
+
+  if (intentos.length > 0) {
+    const combinado = combinar(leerHistorial(), intentos, MAXIMO)
+    total = combinado.length
+    cambios.push({ clave: HISTORIAL, valor: JSON.stringify(combinado) })
   }
 
-  let archivadosRestaurados = 0
   if (archivados.length > 0) {
     const combinadoArchivo = combinar(leerArchivo(), archivados, MAXIMO_ARCHIVO)
-    if (!escribir(ARCHIVO, JSON.stringify(combinadoArchivo))) {
-      throw new Error('No se pudo guardar el historial archivado en este dispositivo.')
-    }
-    archivadosRestaurados = archivados.length
+    cambios.push({ clave: ARCHIVO, valor: JSON.stringify(combinadoArchivo) })
   }
 
   // Las marcas y sesiones se restauran solo si esa clave no existe ya en este
   // dispositivo: una copia antigua nunca debe pisar datos más recientes.
-  let claves = 0
-  for (const [clave, valor] of Object.entries(almacen)) {
+  for (const [clave, valor] of Object.entries(almacen).slice(0, MAXIMO_CLAVES_COPIA)) {
+    if (clave.length > 200) continue
     if (!PREFIJOS_COPIA.some((prefijo) => clave.startsWith(prefijo))) continue
     if (typeof valor !== 'string' || valor.length > MAXIMO_CLAVE) continue
     try {
@@ -382,13 +453,19 @@ export function importarHistorial(texto: string): ResultadoImportacion {
       continue
     }
     if (leer(clave) !== null) continue
-    if (escribir(clave, valor)) claves += 1
+    cambios.push({ clave, valor })
+  }
+
+  if (!aplicarCambios(cambios)) {
+    throw new Error(
+      'No se pudo guardar la copia completa. No se ha modificado nada en este dispositivo.'
+    )
   }
 
   return {
     importados: intentos.length,
-    total: combinado.length,
-    archivados: archivadosRestaurados,
-    claves,
+    total,
+    archivados: archivados.length,
+    claves: cambios.filter(({ clave }) => !clave.startsWith('nautema:historial:')).length,
   }
 }

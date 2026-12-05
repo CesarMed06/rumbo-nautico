@@ -157,10 +157,10 @@ export const preguntasTeoriaNavegacion: Pregunta[] = [
     ],
     correcta: 1,
     explicaciones: [
-      'Correcto. Los paralelos son círculos paralelos al Ecuador y solo el Ecuador es un círculo máximo.',
-      'Incorrecto. Esa definición corresponde a los meridianos.',
+      'Incorrecto. Los círculos máximos que pasan por los polos son los meridianos, no los paralelos.',
+      'Correcto. Los paralelos son círculos paralelos al Ecuador y menores que él; solo el Ecuador es un círculo máximo.',
       'Incorrecto. Las líneas que unen los polos son los meridianos.',
-      'Incorrecto. Los meridianos son otra cosa.',
+      'Incorrecto. Los meridianos no son paralelos: se unen en los polos.',
     ],
     explicacion:
       'El Ecuador es el paralelo 0 y el único círculo máximo entre los paralelos. La latitud se mide desde él.',
@@ -177,8 +177,8 @@ export const preguntasTeoriaNavegacion: Pregunta[] = [
     ],
     correcta: 1,
     explicaciones: [
-      'Correcto. La corredera da la velocidad y, acumulada, la distancia navegada.',
       'Incorrecto. La profundidad la mide la sonda.',
+      'Correcto. La corredera da la velocidad y, acumulada, la distancia navegada.',
       'Incorrecto. La dirección del viento la da la veleta.',
       'Incorrecto. La presión se mide con el barómetro.',
     ],

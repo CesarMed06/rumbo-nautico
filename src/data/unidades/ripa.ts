@@ -88,8 +88,16 @@ export const unidadRipa: UnidadContenido = {
             ['Restringido por calado', 'Tres luces rojas todo horizonte, una encima de otra'],
             ['Remolcando', 'Dos luces de tope, una encima de otra, y las de costado y popa'],
             ['Pesca de arrastre', 'Dos luces todo horizonte: verde arriba, blanca abajo'],
-            ['Pesca distinta del arrastre', 'Roja arriba y blanca abajo; si el arte se extiende más de 150 m, blanca sobre roja'],
+            [
+              'Pesca distinta del arrastre',
+              'Roja arriba y blanca abajo; si el arte se extiende más de 150 m, se añade una luz blanca todo horizonte en dirección al arte',
+            ],
           ],
+        },
+        {
+          tipo: 'texto',
+          texto:
+            'La regla 26 tiene una señal adicional que se confunde con facilidad: cuando el arte de pesca se extiende horizontalmente más de 150 metros, el buque añade una luz blanca todo horizonte en la dirección del arte, además de sus luces de pesca. De día, esa misma dirección se señala con un cono negro con el vértice hacia arriba. No se sustituyen las luces roja y blanca por otra combinación: se añade una luz más.',
         },
         {
           tipo: 'lista',
@@ -154,9 +162,10 @@ export const unidadRipa: UnidadContenido = {
   ],
   resumen: [
     'Vigilancia, velocidad de seguridad y maniobrar pronto: la base de todo el RIPA.',
-    'Vuelta encontrada: los dos caen a estribor. Cruce: cede el que tiene al otro por su estribor. Alcance: cede siempre el que alcanza.',
+    'Vuelta encontrada: los dos caen a estribor. Cruce: cede el que ve al otro por estribor. Alcance: cede siempre el que alcanza.',
     'Veleros: con el viento por bandas contrarias cede el que lo lleva por babor; con el viento por la misma banda cede el de barlovento.',
     'De noche: rojo a babor, verde a estribor, blanco en popa; el fondeado, una blanca todo horizonte y una bola de día.',
+    'Pesca de día y de noche: arrastre, verde sobre blanca; las demás, roja sobre blanca; con arte a más de 150 m, luz blanca hacia el arte y cono con el vértice hacia arriba.',
     'Pitidos: 1 corto estribor, 2 babor, 3 marcha atrás, 5 duda.',
     'Nunca tienes preferencia ante un barco sin gobierno, restringido por calado o dedicado a la pesca.',
   ],

@@ -67,8 +67,8 @@ export const preguntasCartaNavegacion: Pregunta[] = [
     ],
     correcta: 1,
     explicaciones: [
-      'Correcto. Dos marcas alineadas forman una línea de posición segura para entrar a un puerto o pasar un canal.',
       'Incorrecto. La profundidad la da la sonda.',
+      'Correcto. Dos marcas alineadas forman una línea de posición segura para entrar a un puerto o pasar un canal.',
       'Incorrecto. El viento se mide con anemómetro.',
       'Incorrecto. La marea se consulta en tablas.',
     ],
@@ -102,8 +102,8 @@ export const preguntasCartaNavegacion: Pregunta[] = [
     opciones: ['El norte magnético', 'El norte verdadero', 'El norte de la aguja', 'El norte del viento'],
     correcta: 1,
     explicaciones: [
-      'Correcto. La carta está orientada al norte verdadero o geográfico.',
       'Incorrecto. El magnético es el que marca la aguja, con declinación.',
+      'Correcto. La carta está orientada al norte verdadero o geográfico.',
       'Incorrecto. El norte de la aguja incluye declinación y desvío.',
       'Incorrecto. No existe el norte del viento como referencia de carta.',
     ],

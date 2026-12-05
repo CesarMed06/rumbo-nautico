@@ -1,6 +1,7 @@
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { unidadesDe, tituloDe } from '../data/titulaciones'
-import { contenidosPorUnidad } from '../data/unidades'
+import { cargadoresUnidad } from '../data/unidades'
 import type { UnidadContenido } from '../data/unidades/tipos'
 import BarcoDiagrama from '../components/BarcoDiagrama'
 import BotonLeer from '../components/BotonLeer'
@@ -30,9 +31,37 @@ export default function Unidad({ titulacionId = 'per' }: { titulacionId?: string
   const { id } = useParams()
   const unidades = unidadesDe(titulacionId)
   const unidad = unidades.find((u) => u.id === id)
-  const contenido = id ? contenidosPorUnidad[id] : undefined
   const titulo = tituloDe(titulacionId)
   const corto = titulacionId === 'pnb' ? 'PNB' : 'PER'
+  const [contenido, setContenido] = useState<UnidadContenido | null>(null)
+  const [cargando, setCargando] = useState(true)
+
+  useEffect(() => {
+    let activo = true
+    const cargador = id ? cargadoresUnidad[id] : undefined
+    if (!cargador) {
+      setContenido(null)
+      setCargando(false)
+      return () => {
+        activo = false
+      }
+    }
+    setCargando(true)
+    cargador()
+      .then((cargada) => {
+        if (!activo) return
+        setContenido(cargada)
+        setCargando(false)
+      })
+      .catch(() => {
+        if (!activo) return
+        setContenido(null)
+        setCargando(false)
+      })
+    return () => {
+      activo = false
+    }
+  }, [id])
 
   if (!unidad) return <NoEncontrada />
 
@@ -56,7 +85,11 @@ export default function Unidad({ titulacionId = 'per' }: { titulacionId?: string
         {unidad.emoji} {unidad.nombre}
       </h1>
 
-      {contenido ? (
+      {cargando ? (
+        <p className="nota" role="status">
+          Cargando la unidad…
+        </p>
+      ) : contenido ? (
         <>
           <p className="entrada">{contenido.introduccion}</p>
 
@@ -169,27 +202,6 @@ export default function Unidad({ titulacionId = 'per' }: { titulacionId?: string
               </ul>
             </section>
           )}
-
-          <section className="cierre-unidad">
-            <h2>¿Lo tienes claro?</h2>
-            <p className="nota">
-              Preguntas con la explicación de cada opción. Elige cuántas hacer y en qué orden. Sin
-              límite de intentos.
-            </p>
-            {resultado && (
-              <p className="nota">
-                Tu mejor resultado: <strong>{resultado.aciertos} de {resultado.total}</strong>.
-              </p>
-            )}
-            <div className="acciones">
-              <Link className="boton" to={`/${titulacionId}/unidad/${unidad.id}/test`}>
-                Hacer el test de esta unidad
-              </Link>
-              <Link className="boton-secundario" to={`/titulacion/${titulacionId}`}>
-                Volver al temario
-              </Link>
-            </div>
-          </section>
         </>
       ) : (
         <>
@@ -198,16 +210,29 @@ export default function Unidad({ titulacionId = 'per' }: { titulacionId?: string
             La teoría de esta unidad está en preparación. La referencia oficial es la unidad teórica{' '}
             {unidad.numero} del Real Decreto 875/2014.
           </p>
-          <div className="acciones">
-            <Link className="boton" to={`/${titulacionId}/unidad/${unidad.id}/test`}>
-              Hacer el test de esta unidad
-            </Link>
-            <Link className="boton-secundario" to={`/titulacion/${titulacionId}`}>
-              Volver al temario
-            </Link>
-          </div>
         </>
       )}
+
+      <section className="cierre-unidad">
+        <h2>¿Lo tienes claro?</h2>
+        <p className="nota">
+          Preguntas con la explicación de cada opción. Elige cuántas hacer y en qué orden. Sin
+          límite de intentos.
+        </p>
+        {resultado && (
+          <p className="nota">
+            Tu mejor resultado: <strong>{resultado.aciertos} de {resultado.total}</strong>.
+          </p>
+        )}
+        <div className="acciones">
+          <Link className="boton" to={`/${titulacionId}/unidad/${unidad.id}/test`}>
+            Hacer el test de esta unidad
+          </Link>
+          <Link className="boton-secundario" to={`/titulacion/${titulacionId}`}>
+            Volver al temario
+          </Link>
+        </div>
+      </section>
     </>
   )
 }

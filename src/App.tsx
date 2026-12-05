@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
+import TituloRuta from './components/TituloRuta'
 
 const Home = lazy(() => import('./pages/Home'))
 const Titulacion = lazy(() => import('./pages/Titulacion'))
@@ -22,6 +23,7 @@ export default function App() {
         </div>
       }
     >
+      <TituloRuta />
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />

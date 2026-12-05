@@ -193,7 +193,7 @@ export const ampliacionRipa: Pregunta[] = [
       'Incorrecto. Mantener rumbo con riesgo de abordaje es un error.',
     ],
     explicacion:
-      'Regla de memoria: «si le ves la banda de estribor, te apartas». Y se maniobra pronto y con claridad: caer a estribor o reducir.',
+      'La luz ayuda, pero lo que decide es la demora: si el otro está por delante de tu través de estribor, cedes tú. Y se maniobra pronto y con claridad: caer a estribor o reducir.',
     fuente: 'Material propio basado en el RD 875/2014 · UT6',
   },
   {
@@ -220,21 +220,21 @@ export const ampliacionRipa: Pregunta[] = [
     id: 'r6-x04',
     enunciado: 'Dos veleros navegan con el viento por el mismo costado. ¿Quién cede?',
     opciones: [
-      'El que está a babor',
-      'El que está a estribor',
+      'El que está a barlovento',
+      'El que está a sotavento',
       'El que va más despacio',
       'El que lleva más tripulación',
     ],
     correcta: 0,
     explicaciones: [
-      'Correcto. Si los dos van por el mismo lado, cede el que navega con el viento por su babor.',
-      'Incorrecto. El de estribor tiene preferencia.',
+      'Correcto. Con el viento por la misma banda, cede el velero que está a barlovento, el que tiene el viento por su lado.',
+      'Incorrecto. El de sotavento sigue a rumbo y velocidad.',
       'Incorrecto. La velocidad no decide.',
       'Incorrecto. La tripulación no influye.',
     ],
     explicacion:
-      'Y si van por costados distintos, cede el que está a barlovento, es decir, el que tiene el viento por su lado de donde viene.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT6',
+      'Dos reglas que no hay que mezclar: con el viento por bandas contrarias cede el que lo lleva por babor; con el viento por la misma banda cede el de barlovento.',
+    fuente: 'Material propio basado en el RIPA, regla 12 · UT6',
   },
   {
     id: 'r6-x05',

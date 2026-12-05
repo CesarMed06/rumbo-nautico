@@ -154,19 +154,19 @@ export const ampliacionAmarre: Pregunta[] = [
     enunciado: 'Al fondear, ¿qué longitud de cabo o cadena se debe largar?',
     opciones: [
       'La misma que la profundidad',
-      'Entre tres y cinco veces la profundidad',
+      'Entre tres y cinco veces la profundidad con cadena; con cabo, más',
       'La mitad de la profundidad',
       'Diez veces la profundidad, siempre',
     ],
     correcta: 1,
     explicaciones: [
       'Incorrecto. Con la misma longitud que el fondo, el ancla no trabaja y garrea con facilidad.',
-      'Correcto. Se larga entre tres y cinco veces la profundidad: más con mal tiempo, menos en un fondeo de un rato con buen tiempo.',
+      'Correcto. Con cadena se larga del orden de tres a cinco veces la profundidad de fondeo; con cabo, de cinco a siete. Con mal tiempo, más.',
       'Incorrecto. Es demasiado poco para que el ancla agarre.',
-      'Incorrecto. Diez veces es demasiado y el barco giraría en un círculo enorme.',
+      'Incorrecto. Diez veces no es una regla fija: depende del viento, la corriente, el fondo y el equipo.',
     ],
     explicacion:
-      'La relación clásica es 3 a 1 con buen tiempo y 5 a 1 o más si hay viento. Con cadena se puede largar algo menos que con cabo.',
+      'La relación clásica es 3 a 1 con cadena y 5 a 1 con cabo en buen tiempo, y más si hay viento. La profundidad de fondeo incluye la sonda y la altura de salida de la línea.',
     fuente: 'Material propio basado en el RD 875/2014 · UT2',
   },
   {

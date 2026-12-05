@@ -463,7 +463,7 @@ export const preguntasNomenclatura: Pregunta[] = [
       'Incorrecto. La parte de proa es la proa.',
     ],
     explicacion:
-      'El agua de la sentina se saca con las bombas de achique o se vacía al exterior por los grifos de fondo.',
+      'El agua de la sentina se saca con las bombas de achique. Los grifos de fondo son válvulas del casco para abrir o cerrar tomas de agua, no un desagüe de la sentina.',
     fuente: 'RD 875/2014, UT1.2',
   },
   {

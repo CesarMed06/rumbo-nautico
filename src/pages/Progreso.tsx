@@ -146,7 +146,7 @@ export default function Progreso() {
 
       {intentos === 0 ? (
         <div className="aviso">
-          <strong>No hay intentos guardados de {titulacion.toUpperCase()}.</strong>
+          <strong>No hay intentos activos de {titulacion.toUpperCase()}.</strong>
           <p>
             Haz un test de una unidad o una tanda de práctica libre y aparecerá aquí. Los
             simulacros y los repasos de falladas se guardan con su propia etiqueta.
@@ -260,21 +260,80 @@ export default function Progreso() {
             <Link className="boton" to="/practica">
               Seguir practicando
             </Link>
-            <button className="boton-secundario" onClick={descargar}>
-              Descargar copia de seguridad
-            </button>
-            <button className="boton-secundario" onClick={() => entradaArchivo.current?.click()}>
-              Restaurar una copia
-            </button>
-            <input
-              ref={entradaArchivo}
-              type="file"
-              accept="application/json,.json"
-              onChange={importar}
-              hidden
-            />
           </div>
+        </>
+      )}
 
+      {archivadosFiltrados.length > 0 && (
+        <>
+          <h2>Intentos archivados</h2>
+          <p className="nota">
+            Cuando el historial supera los 1.000 intentos, los más antiguos pasan a este archivo
+            para no ocupar el almacenamiento del navegador. Aparecen aquí aunque no te quede ningún
+            intento activo. Siguen contando como historial: se descargan con la copia de seguridad
+            y se restauran al importarla. Aquí tienes los {archivadosFiltrados.length} de{' '}
+            {titulacion.toUpperCase()}.
+          </p>
+          <div className="tabla-scroll">
+            <table className="tabla-examen">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Qué hiciste</th>
+                  <th scope="col">Resultado</th>
+                  <th scope="col">Tiempo</th>
+                </tr>
+              </thead>
+              <tbody>
+                {archivadosFiltrados.slice(0, 50).map((intento) => (
+                  <tr key={intento.id}>
+                    <td>{fecha(intento.fecha)}</td>
+                    <th scope="row">
+                      {intento.nombre}
+                      <small className="etiqueta-ambito">{etiquetaAmbito(intento.ambito)}</small>
+                    </th>
+                    <td>
+                      {intento.aciertos} de {intento.total} (
+                      {porcentaje(intento.aciertos, intento.total)} %)
+                    </td>
+                    <td>{duracion(intento.segundos)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {archivadosFiltrados.length > 50 && (
+            <p className="nota">
+              Se muestran los 50 más recientes. La copia de seguridad incluye los{' '}
+              {archivadosFiltrados.length}.
+            </p>
+          )}
+        </>
+      )}
+
+      <h2>Copia de seguridad</h2>
+      <p className="nota">
+        Descarga un archivo con el historial, los intentos archivados, las mejores marcas y las
+        sesiones a medias. Al restaurarlo en otro navegador no se borra lo que ya haya allí.
+      </p>
+      <div className="acciones">
+        <button className="boton-secundario" onClick={descargar}>
+          Descargar copia de seguridad
+        </button>
+        <button className="boton-secundario" onClick={() => entradaArchivo.current?.click()}>
+          Restaurar una copia
+        </button>
+        <input
+          ref={entradaArchivo}
+          type="file"
+          accept="application/json,.json"
+          onChange={importar}
+          hidden
+        />
+      </div>
+
+      {(intentos > 0 || archivadosFiltrados.length > 0) && (
+        <>
           <div className="acciones">
             {confirmar ? (
               <>
@@ -296,51 +355,6 @@ export default function Progreso() {
             dispositivo. Descarga antes una copia si quieres conservarlos: la copia incluye también
             los intentos archivados.
           </p>
-          {archivadosFiltrados.length > 0 && (
-            <>
-              <h2>Intentos archivados</h2>
-              <p className="nota">
-                Cuando el historial supera los 1.000 intentos, los más antiguos pasan a este
-                archivo para no ocupar el almacenamiento del navegador. Siguen contando como
-                historial: se descargan con la copia de seguridad y se restauran al importarla.
-                Aquí tienes los {archivadosFiltrados.length} de {titulacion.toUpperCase()}.
-              </p>
-              <div className="tabla-scroll">
-                <table className="tabla-examen">
-                  <thead>
-                    <tr>
-                      <th scope="col">Fecha</th>
-                      <th scope="col">Qué hiciste</th>
-                      <th scope="col">Resultado</th>
-                      <th scope="col">Tiempo</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {archivadosFiltrados.slice(0, 50).map((intento) => (
-                      <tr key={intento.id}>
-                        <td>{fecha(intento.fecha)}</td>
-                        <th scope="row">
-                          {intento.nombre}
-                          <small className="etiqueta-ambito">{etiquetaAmbito(intento.ambito)}</small>
-                        </th>
-                        <td>
-                          {intento.aciertos} de {intento.total} (
-                          {porcentaje(intento.aciertos, intento.total)} %)
-                        </td>
-                        <td>{duracion(intento.segundos)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              {archivadosFiltrados.length > 50 && (
-                <p className="nota">
-                  Se muestran los 50 más recientes. La copia de seguridad incluye los{' '}
-                  {archivadosFiltrados.length}.
-                </p>
-              )}
-            </>
-          )}
         </>
       )}
     </>

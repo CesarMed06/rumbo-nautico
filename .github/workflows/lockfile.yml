@@ -1,0 +1,31 @@
+name: Lockfile
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  lockfile:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar si falta el lockfile
+        id: falta
+        run: echo "si=$([ -f package-lock.json ] && echo no || echo yes)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.falta.outputs.si == 'yes'
+        with:
+          node-version: 20
+      - name: Generar y publicar package-lock.json
+        if: steps.falta.outputs.si == 'yes'
+        run: |
+          npm install --package-lock-only --no-audit --no-fund
+          git config user.name "César Medina Gago"
+          git config user.email "cmedgag@gmail.com"
+          git add package-lock.json
+          git commit -m "chore(deps): add package-lock.json"
+          git push

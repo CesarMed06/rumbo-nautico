@@ -1,0 +1,27 @@
+name: Aplicar cambios
+
+on:
+  push:
+    paths:
+      - cambios.patch
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  aplicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Aplicar el parche
+        run: |
+          if [ ! -f cambios.patch ]; then
+            echo "No hay parche pendiente."
+            exit 0
+          fi
+          git config user.name "César Medina Gago"
+          git config user.email "cmedgag@gmail.com"
+          git apply --index cambios.patch
+          git commit -m "fix(content): fold the editorial corrections and harden the progress backup"
+          git push origin HEAD:main

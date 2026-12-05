@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { examenDe } from '../data/examenes'
 import type { ExamenOficial } from '../data/examenes'
@@ -22,6 +22,24 @@ function claveGuardado(id: string) {
   return `nautema:simulacro:${id}`
 }
 
+function esPreguntaValida(valor: unknown): boolean {
+  if (!valor || typeof valor !== 'object') return false
+  const pregunta = valor as Record<string, unknown>
+  return (
+    typeof pregunta.id === 'string' &&
+    typeof pregunta.enunciado === 'string' &&
+    Array.isArray(pregunta.opciones) &&
+    pregunta.opciones.length >= 2 &&
+    pregunta.opciones.every((opcion) => typeof opcion === 'string') &&
+    Array.isArray(pregunta.explicaciones) &&
+    pregunta.explicaciones.length === pregunta.opciones.length &&
+    typeof pregunta.correcta === 'number' &&
+    Number.isInteger(pregunta.correcta) &&
+    pregunta.correcta >= 0 &&
+    pregunta.correcta < pregunta.opciones.length
+  )
+}
+
 function leerGuardado(id: string): Guardado | null {
   let bruto: string | null = null
   try {
@@ -41,15 +59,42 @@ function leerGuardado(id: string): Guardado | null {
     ) {
       return null
     }
+    // Una sesión antigua o manipulada no debe romper el examen: se descarta
+    // entera si las preguntas o las longitudes no encajan.
+    if (!datos.preguntas.every(esPreguntaValida)) return null
+    const preguntas = datos.preguntas
+    if (
+      datos.respuestas.length !== preguntas.length ||
+      datos.marcadas.length !== preguntas.length
+    ) {
+      return null
+    }
+    const respuestas = datos.respuestas.map((valor, i) =>
+      typeof valor === 'number' &&
+      Number.isInteger(valor) &&
+      valor >= 0 &&
+      valor < preguntas[i].opciones.length
+        ? valor
+        : null
+    )
+    const marcadas = datos.marcadas.map((valor) => valor === true)
+    const indice =
+      typeof datos.indice === 'number' &&
+      Number.isInteger(datos.indice) &&
+      datos.indice >= 0 &&
+      datos.indice < preguntas.length
+        ? datos.indice
+        : 0
     const deadlineAt =
       typeof datos.deadlineAt === 'number'
         ? datos.deadlineAt
         : Date.now() + (typeof datos.restante === 'number' ? datos.restante * 1000 : 0)
+    if (!Number.isFinite(deadlineAt) || deadlineAt <= 0) return null
     return {
-      preguntas: datos.preguntas,
-      respuestas: datos.respuestas,
-      marcadas: datos.marcadas,
-      indice: datos.indice,
+      preguntas,
+      respuestas,
+      marcadas,
+      indice,
       deadlineAt,
     }
   } catch {
@@ -103,6 +148,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
   const [confirmar, setConfirmar] = useState(false)
   const [resultado, setResultado] = useState<ReturnType<typeof corregirExamen> | null>(null)
   const [guardado, setGuardado] = useState<Guardado | null>(() => leerGuardado(examen.id))
+  const terminado = useRef(false)
   const destino = examen.titulacionId === 'per-reducido' ? 'per' : examen.titulacionId
 
   const total = examen.bloques.reduce((suma, bloque) => suma + bloque.preguntas, 0)
@@ -129,6 +175,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
     setConfirmar(false)
     setGuardado(null)
     borrarGuardado(examen.id)
+    terminado.current = false
     setEstado('examen')
     window.scrollTo(0, 0)
   }
@@ -144,12 +191,15 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
     setResultado(null)
     setConfirmar(false)
     setGuardado(null)
+    terminado.current = false
     setEstado('examen')
     window.scrollTo(0, 0)
   }
 
   function terminar() {
-    if (estado !== 'examen' || preguntas.length === 0) return
+    if (estado !== 'examen' || preguntas.length === 0 || terminado.current) return
+    // El botón y el vencimiento del reloj pueden coincidir: solo se registra una vez.
+    terminado.current = true
     const corregido = corregirExamen(examen, preguntas, respuestas)
     setResultado(corregido)
     registrarIntento({
@@ -184,7 +234,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
       setRestante(segundosRestantes)
     }
     actualizar()
-    const intervalo = setInterval(actualizar, 250)
+    const intervalo = setInterval(actualizar, 1000)
     return () => clearInterval(intervalo)
   }, [estado, deadlineAt])
 

@@ -1,4 +1,4 @@
-const CACHE = 'nautema-v5'
+const CACHE = 'nautema-v6'
 const SHELL = [
   '/',
   '/index.html',

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "rd-875-2014",
+    "titulo": "RD 875/2014, titulaciones náuticas de recreo",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+    "unidades": ["legislacion", "seguridad"]
+  },
+  {
+    "id": "rd-339-2021",
+    "titulo": "RD 339/2021, equipo de seguridad de las embarcaciones de recreo",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+    "unidades": ["seguridad"]
+  },
+  {
+    "id": "ripa",
+    "titulo": "RIPA, Reglamento Internacional para Prevenir los Abordajes",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+    "unidades": ["ripa"]
+  },
+  {
+    "id": "orden-trm-844-2026",
+    "titulo": "Orden TRM/844/2026, tarifas de Salvamento Marítimo",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2026-17364",
+    "unidades": ["legislacion", "emergencias"]
+  },
+  {
+    "id": "convocatorias-andalucia",
+    "titulo": "Junta de Andalucía, cuestionarios y plantillas de exámenes",
+    "url": "https://www.juntadeandalucia.es/organismos/culturapatrimoniohistoricoydeporte/areas/deporte/formacion-investigacion-innovacion/titulaciones-nauticas/paginas/cuestionarios-examenes.html",
+    "unidades": []
+  }
+]

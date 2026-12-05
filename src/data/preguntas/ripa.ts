@@ -25,23 +25,23 @@ export const preguntasRipa: Pregunta[] = [
   {
     id: 'r6-2',
     enunciado:
-      'Dos veleros navegan de vuelta encontrada, con el viento por bandas contrarias. ¿Quién se aparta?',
+      'Dos veleros se aproximan con riesgo de abordaje, cada uno con el viento por una banda distinta. ¿Quién se aparta?',
     opciones: [
       'Los dos caen a estribor',
       'Los dos caen a babor',
-      'El que recibe el viento por estribor se mantiene apartado',
-      'El que recibe el viento por babor se mantiene apartado',
+      'El que lleva el viento por babor se aparta',
+      'El que lleva el viento por estribor se aparta',
     ],
     correcta: 2,
     explicaciones: [
-      'Incorrecto. Eso se hace entre buques a motor en vuelta encontrada.',
+      'Incorrecto. Caer a estribor los dos es la maniobra de los buques a motor en vuelta encontrada.',
       'Incorrecto. Caer a babor puede llevar al otro buque justo a tu proa.',
-      'Correcto. El que lleva el viento por estribor cede el paso al que lo lleva por babor.',
-      'Incorrecto. Es al contrario: el de estribor es el que cede.',
+      'Correcto. Con el viento por bandas contrarias, la regla 12 hace ceder al velero que lo recibe por su costado de babor.',
+      'Incorrecto. El que lleva el viento por estribor sigue a rumbo y velocidad: el que cede es el de babor.',
     ],
     explicacion:
-      'Entre veleros, la banda del viento manda: estribor cede ante babor. Si van por la misma banda, cede el que está a barlovento.',
-    fuente: 'Examen oficial PER, Andalucía 2026 · UT6',
+      'Regla 12: con el viento por bandas contrarias cede el velero que lo lleva por babor. Si los dos lo llevan por la misma banda, cede el que está a barlovento.',
+    fuente: 'RIPA, regla 12 · RD 875/2014, UT6',
   },
   {
     id: 'r6-3',
@@ -66,23 +66,23 @@ export const preguntasRipa: Pregunta[] = [
   {
     id: 'r6-4',
     enunciado:
-      'Un buque de eslora inferior a 7 metros está dedicado a operaciones de buceo. De noche:',
+      'Un buque de eslora inferior a 7 metros está dedicado a operaciones de buceo y conserva capacidad de maniobra. De noche:',
     opciones: [
-      'No tiene ninguna obligación',
+      'No tiene ninguna obligación por su eslora',
       'Debe exhibir tres luces todo horizonte en línea vertical: roja, blanca y roja',
-      'Puede usar una linterna blanca si no puede exhibir las luces reglamentarias',
+      'Puede usar una linterna blanca en lugar de las luces reglamentarias',
       'Debe exhibir dos luces de tope',
     ],
-    correcta: 2,
+    correcta: 1,
     explicaciones: [
-      'Incorrecto. Tiene obligaciones, aunque sean reducidas por su tamaño.',
-      'Incorrecto. Las tres luces roja-blanca-roja son para buques de buceo de más eslora.',
-      'Correcto. Los buques pequeños que no pueden exhibir las luces reglamentarias usan una linterna o farol blanco a mano, mostrándolo con tiempo.',
+      'Incorrecto. La eslora reducida no le exime: la excepción de los buques pequeños de la regla 27 no se aplica a los dedicados a operaciones de buceo.',
+      'Correcto. Es un buque con capacidad de maniobra restringida: tres luces todo horizonte en vertical, roja la superior y la inferior y blanca la central.',
+      'Incorrecto. La linterna blanca es el recurso de los buques pequeños que no pueden exhibir sus luces, pero no cubre a los dedicados al buceo.',
       'Incorrecto. Las luces de tope son de los buques a motor en navegación.',
     ],
     explicacion:
-      'Un buque de buceo tiene la consideración de buque sin gobierno y hay que dejarle espacio. Su marca diurna es una bandera roja con franja diagonal blanca.',
-    fuente: 'Examen oficial PER, Andalucía 2026 · UT6',
+      'Las operaciones de buceo con capacidad de maniobra restringida se señalizan como buque de maniobra restringida (regla 27): tres luces roja-blanca-roja y, de día, la bandera internacional A, que avisa de que hay buzos en el agua y hay que pasar despacio y lejos.',
+    fuente: 'RIPA, regla 27 · RD 875/2014, UT6',
   },
   {
     id: 'r6-5',
@@ -154,7 +154,7 @@ export const preguntasRipa: Pregunta[] = [
       'Correcto. Fondeado se exhibe una bola negra en el sitio más visible.',
       'Incorrecto. Dos bolas es la marca de un buque sin gobierno.',
       'Incorrecto. El cono hacia abajo es de un velero con motor en marcha.',
-      'Incorrecto. La bandera roja es de los buques de buceo o de peligro.',
+      'Incorrecto. Los buques de buceo izan la bandera internacional A, azul y blanca, no una bandera roja.',
     ],
     explicacion:
       'De noche, un buque fondeado muestra una luz blanca todo horizonte. El tamaño de la bola depende de la eslora.',

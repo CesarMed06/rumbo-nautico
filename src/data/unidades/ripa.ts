@@ -41,22 +41,25 @@ export const unidadRipa: UnidadContenido = {
           cabecera: ['Situación', 'Quién cede el paso'],
           filas: [
             ['Vuelta encontrada (de proa)', 'Los dos caen a estribor y pasan de babor a babor'],
-            ['Cruce', 'El que ve al otro por su costado de estribor. Si el otro está por tu babor, pasas tú primero'],
+            ['Cruce', 'El que tiene al otro por su propio costado de estribor. Si el otro está por tu babor, pasas tú primero'],
             ['Alcance', 'El que alcanza, sea cual sea su tipo. El alcanzado mantiene rumbo y velocidad'],
             ['Motor y vela', 'El de motor cede, salvo que el velero lo alcance'],
-            ['Dos veleros', 'Cede el que está a barlovento; si van en el mismo lado, cede el de babor'],
+            ['Dos veleros, viento por bandas contrarias', 'Cede el que lleva el viento por babor'],
+            ['Dos veleros, viento por la misma banda', 'Cede el que está a barlovento'],
             ['Moto náutica y barco', 'La moto náutica cede, salvo reglas especiales de su normativa'],
           ],
         },
         {
           tipo: 'texto',
           texto:
-            'La regla del cruce se recuerda así: «si le ves la banda de estribor, te apartas». Y en la vuelta encontrada, los dos caen a estribor para dejar el otro a babor. El que alcanza siempre cede: da igual que sea más grande, más rápido o que vaya a vela.',
+            'En el cruce no decide el color de la luz, sino la demora: si el otro buque está por delante de tu través de estribor y las demoras se mantienen, cedes tú; si está por tu babor, sigues a rumbo y velocidad. En la vuelta encontrada, los dos caen a estribor para dejar el otro a babor. El que alcanza siempre cede: da igual que sea más grande, más rápido o que vaya a vela.',
         },
         {
           tipo: 'lista',
           items: [
             'Nunca se tiene preferencia frente a un buque sin gobierno, con capacidad de maniobra restringida, dedicado a la pesca o restringido por su calado.',
+            '«Dedicado a la pesca» es el buque que pesca con redes, líneas, arrastre u otro arte que limita su maniobra. Un barco con una caña o pescando al curricán no tiene esa consideración.',
+            '«Restringido por su calado» es el buque que, por la profundidad o la anchura del agua navegable, no puede desviarse de su rumbo sin peligro.',
             'Los canales estrechos se navegan por el lado de estribor y sin cruzarlos si se puede.',
             'En una zona de separación de tráfico se circula por el carril correspondiente y se cruza en ángulo recto.',
             'Ceder el paso no es solo cambiar de rumbo: también vale reducir o parar.',
@@ -84,7 +87,8 @@ export const unidadRipa: UnidadContenido = {
             ['Sin gobierno', 'Dos luces rojas todo horizonte, una encima de otra'],
             ['Restringido por calado', 'Tres luces rojas todo horizonte, una encima de otra'],
             ['Remolcando', 'Dos luces de tope, una encima de otra, y las de costado y popa'],
-            ['Pesca de arrastre', 'Dos luces todo horizonte: roja arriba, blanca abajo'],
+            ['Pesca de arrastre', 'Dos luces todo horizonte: verde arriba, blanca abajo'],
+            ['Pesca distinta del arrastre', 'Roja arriba y blanca abajo; si el arte se extiende más de 150 m, blanca sobre roja'],
           ],
         },
         {
@@ -99,9 +103,9 @@ export const unidadRipa: UnidadContenido = {
         },
         {
           tipo: 'destacado',
-          titulo: 'Si ves las dos luces de costado',
+          titulo: 'El color no decide: decide la demora',
           texto:
-            'Cuando ves a la vez la roja y la verde, el barco viene hacia ti de proa: eres tú el que debe caer a estribor. Si solo ves la roja, te está enseñando su babor y pasas tú. Si solo ves la verde, te enseña su estribor y te apartas.',
+            'Ver a la vez la roja y la verde significa que el otro buque viene de proa: es una vuelta encontrada y los dos caen a estribor. Ver una sola luz de costado dice por qué lado te está viendo el otro, pero no basta para saber quién cede. Lo que manda es la demora: si el otro está por delante de tu través de estribor y se acerca, cedes tú; si está por tu babor, sigues a rumbo y velocidad. Antes de aplicar nada, descarta que sea un alcance o una vuelta encontrada.',
         },
       ],
     },
@@ -150,8 +154,8 @@ export const unidadRipa: UnidadContenido = {
   ],
   resumen: [
     'Vigilancia, velocidad de seguridad y maniobrar pronto: la base de todo el RIPA.',
-    'Vuelta encontrada: los dos caen a estribor. Cruce: cede el que ve al otro por estribor. Alcance: cede siempre el que alcanza.',
-    'Veleros: cede el de barlovento; si van en el mismo lado, cede el de babor.',
+    'Vuelta encontrada: los dos caen a estribor. Cruce: cede el que tiene al otro por su estribor. Alcance: cede siempre el que alcanza.',
+    'Veleros: con el viento por bandas contrarias cede el que lo lleva por babor; con el viento por la misma banda cede el de barlovento.',
     'De noche: rojo a babor, verde a estribor, blanco en popa; el fondeado, una blanca todo horizonte y una bola de día.',
     'Pitidos: 1 corto estribor, 2 babor, 3 marcha atrás, 5 duda.',
     'Nunca tienes preferencia ante un barco sin gobierno, restringido por calado o dedicado a la pesca.',

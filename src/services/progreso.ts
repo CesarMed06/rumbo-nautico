@@ -33,6 +33,18 @@ const HISTORIAL_ANTIGUO = 'nautema:historial:v1'
 const ARCHIVO = 'nautema:historial:archivo:v1'
 const MAXIMO = 1000
 const MAXIMO_ARCHIVO = 3000
+const VERSION_COPIA = 3
+const MAXIMO_CLAVE = 200_000
+
+// Claves que forman parte de la copia de seguridad: mejores marcas, tests y
+// simulacros a medias y preguntas recientes. Todo lo demás no se toca.
+const PREFIJOS_COPIA = [
+  'nautema:test:',
+  'nautema:simulacro:',
+  'nautema:sesion:',
+  'nautema:recientes:',
+  'rumbo:test:',
+]
 
 function leer(clave: string): string | null {
   try {
@@ -56,6 +68,19 @@ function borrarClave(clave: string) {
     localStorage.removeItem(clave)
   } catch {
     return
+  }
+}
+
+function clavesAlmacen(): string[] {
+  try {
+    const claves: string[] = []
+    for (let i = 0; i < localStorage.length; i += 1) {
+      const clave = localStorage.key(i)
+      if (typeof clave === 'string') claves.push(clave)
+    }
+    return claves
+  } catch {
+    return []
   }
 }
 
@@ -145,19 +170,7 @@ export function guardarResultado(clave: string, resultado: Resultado) {
 
 function archivar(intentos: Intento[]) {
   if (intentos.length === 0) return
-  const bruto = leer(ARCHIVO)
-  let anteriores: Intento[] = []
-  if (bruto) {
-    try {
-      const lista = JSON.parse(bruto)
-      if (Array.isArray(lista)) {
-        anteriores = lista.map(normalizarIntento).filter((item): item is Intento => item !== null)
-      }
-    } catch {
-      anteriores = []
-    }
-  }
-  const combinado = [...intentos, ...anteriores].slice(0, MAXIMO_ARCHIVO)
+  const combinado = [...intentos, ...leerArchivo()].slice(0, MAXIMO_ARCHIVO)
   escribir(ARCHIVO, JSON.stringify(combinado))
 }
 
@@ -174,6 +187,29 @@ export function leerHistorial(): Intento[] {
   } catch {
     return []
   }
+}
+
+export function leerArchivo(): Intento[] {
+  const bruto = leer(ARCHIVO)
+  if (!bruto) return []
+  try {
+    const lista = JSON.parse(bruto)
+    if (!Array.isArray(lista)) return []
+    return lista
+      .map(normalizarIntento)
+      .filter((item): item is Intento => item !== null)
+      .sort((a, b) => b.fecha.localeCompare(a.fecha))
+  } catch {
+    return []
+  }
+}
+
+export function leerHistorialCompleto(): Intento[] {
+  const mapa = new Map<string, Intento>()
+  for (const intento of [...leerHistorial(), ...leerArchivo()]) {
+    if (!mapa.has(intento.id)) mapa.set(intento.id, intento)
+  }
+  return Array.from(mapa.values()).sort((a, b) => b.fecha.localeCompare(a.fecha))
 }
 
 export function registrarIntento(datos: Omit<Intento, 'id' | 'fecha'>): Intento {
@@ -204,63 +240,134 @@ export function borrarTodoProgreso() {
   borrarClave(HISTORIAL)
   borrarClave(HISTORIAL_ANTIGUO)
   borrarClave(ARCHIVO)
-  const prefijos = [
-    'nautema:test:',
-    'nautema:simulacro:',
-    'nautema:sesion:',
-    'nautema:recientes:',
-    'rumbo:test:',
-  ]
-  try {
-    for (const clave of Object.keys(localStorage)) {
-      if (prefijos.some((prefijo) => clave.startsWith(prefijo))) {
-        localStorage.removeItem(clave)
-      }
+  for (const clave of clavesAlmacen()) {
+    if (PREFIJOS_COPIA.some((prefijo) => clave.startsWith(prefijo))) {
+      borrarClave(clave)
     }
-  } catch {
-    return
   }
+}
+
+function leerAlmacen(): Record<string, string> {
+  const datos: Record<string, string> = {}
+  for (const clave of clavesAlmacen()) {
+    if (!PREFIJOS_COPIA.some((prefijo) => clave.startsWith(prefijo))) continue
+    const valor = leer(clave)
+    if (typeof valor === 'string' && valor.length <= MAXIMO_CLAVE) {
+      datos[clave] = valor
+    }
+  }
+  return datos
 }
 
 export function exportarHistorial(): string {
   return JSON.stringify(
     {
-      version: 2,
+      version: VERSION_COPIA,
       exportado: new Date().toISOString(),
       intentos: leerHistorial(),
+      archivados: leerArchivo(),
+      almacen: leerAlmacen(),
     },
     null,
     2
   )
 }
 
-export function importarHistorial(texto: string): { importados: number; total: number } {
+type ResultadoImportacion = {
+  importados: number
+  total: number
+  archivados: number
+  claves: number
+}
+
+function listaDeIntentos(valor: unknown): Intento[] {
+  if (!Array.isArray(valor)) return []
+  return valor.map(normalizarIntento).filter((item): item is Intento => item !== null)
+}
+
+function combinar(actuales: Intento[], nuevos: Intento[], maximo: number): Intento[] {
+  const mapa = new Map(actuales.map((intento) => [intento.id, intento]))
+  for (const intento of nuevos) {
+    if (!mapa.has(intento.id)) mapa.set(intento.id, intento)
+  }
+  return Array.from(mapa.values())
+    .sort((a, b) => b.fecha.localeCompare(a.fecha))
+    .slice(0, maximo)
+}
+
+export function importarHistorial(texto: string): ResultadoImportacion {
   let datos: unknown
   try {
     datos = JSON.parse(texto)
   } catch {
     throw new Error('El archivo no es un JSON válido.')
   }
-  const lista =
-    Array.isArray(datos) ? datos : (datos as { intentos?: unknown })?.intentos
-  if (!Array.isArray(lista)) {
-    throw new Error('El archivo no contiene un historial de NAUTEMA.')
+
+  if (Array.isArray(datos)) {
+    const validos = listaDeIntentos(datos)
+    if (validos.length === 0) throw new Error('El archivo no tiene intentos válidos.')
+    const combinado = combinar(leerHistorial(), validos, MAXIMO)
+    if (!escribir(HISTORIAL, JSON.stringify(combinado))) {
+      throw new Error('No se pudo guardar el historial importado en este dispositivo.')
+    }
+    return { importados: validos.length, total: combinado.length, archivados: 0, claves: 0 }
   }
-  const validos = lista
-    .map(normalizarIntento)
-    .filter((item): item is Intento => item !== null)
-  if (validos.length === 0) {
-    throw new Error('El archivo no tiene intentos válidos.')
+
+  if (!datos || typeof datos !== 'object') {
+    throw new Error('El archivo no contiene una copia de seguridad de NAUTEMA.')
   }
-  const mapa = new Map(leerHistorial().map((intento) => [intento.id, intento]))
-  for (const intento of validos) {
-    if (!mapa.has(intento.id)) mapa.set(intento.id, intento)
+
+  const copia = datos as {
+    version?: unknown
+    intentos?: unknown
+    archivados?: unknown
+    almacen?: unknown
   }
-  const combinado = Array.from(mapa.values())
-    .sort((a, b) => b.fecha.localeCompare(a.fecha))
-    .slice(0, MAXIMO)
-  if (!escribir(HISTORIAL, JSON.stringify(combinado))) {
+
+  const intentos = listaDeIntentos(copia.intentos)
+  const archivados = listaDeIntentos(copia.archivados)
+  const almacen =
+    copia.almacen && typeof copia.almacen === 'object'
+      ? (copia.almacen as Record<string, unknown>)
+      : {}
+
+  if (intentos.length === 0 && archivados.length === 0 && Object.keys(almacen).length === 0) {
+    throw new Error('El archivo no contiene datos de NAUTEMA que se puedan restaurar.')
+  }
+
+  const combinado = combinar(leerHistorial(), intentos, MAXIMO)
+  if (intentos.length > 0 && !escribir(HISTORIAL, JSON.stringify(combinado))) {
     throw new Error('No se pudo guardar el historial importado en este dispositivo.')
   }
-  return { importados: validos.length, total: combinado.length }
+
+  let archivadosRestaurados = 0
+  if (archivados.length > 0) {
+    const combinadoArchivo = combinar(leerArchivo(), archivados, MAXIMO_ARCHIVO)
+    if (!escribir(ARCHIVO, JSON.stringify(combinadoArchivo))) {
+      throw new Error('No se pudo guardar el historial archivado en este dispositivo.')
+    }
+    archivadosRestaurados = archivados.length
+  }
+
+  // Las marcas y sesiones se restauran solo si esa clave no existe ya en este
+  // dispositivo: una copia antigua nunca debe pisar datos más recientes.
+  let claves = 0
+  for (const [clave, valor] of Object.entries(almacen)) {
+    if (!PREFIJOS_COPIA.some((prefijo) => clave.startsWith(prefijo))) continue
+    if (typeof valor !== 'string' || valor.length > MAXIMO_CLAVE) continue
+    try {
+      JSON.parse(valor)
+    } catch {
+      continue
+    }
+    if (leer(clave) !== null) continue
+    if (escribir(clave, valor)) claves += 1
+  }
+
+  return {
+    importados: intentos.length,
+    total: combinado.length,
+    archivados: archivadosRestaurados,
+    claves,
+  }
 }

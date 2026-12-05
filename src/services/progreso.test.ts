@@ -4,6 +4,7 @@ import {
   exportarHistorial,
   guardarResultado,
   importarHistorial,
+  leerArchivo,
   leerHistorial,
   leerResultado,
   registrarIntento,
@@ -91,5 +92,44 @@ describe('historial', () => {
 
   it('rechaza un archivo que no es un historial', () => {
     expect(() => importarHistorial('{"foo": 1}')).toThrow()
+  })
+})
+
+describe('copia de seguridad completa', () => {
+  it('guarda y restaura el archivo antiguo, las mejores marcas y las sesiones', () => {
+    localStorage.setItem(
+      'nautema:historial:archivo:v1',
+      JSON.stringify([{ ...intento, id: 'viejo', fecha: '2024-01-01T00:00:00.000Z' }])
+    )
+    guardarResultado('per:seguridad', { aciertos: 9, total: 10, fecha: '2026-01-01' })
+    localStorage.setItem('nautema:sesion:practica', JSON.stringify({ activas: [], indice: 0 }))
+
+    const copia = exportarHistorial()
+    borrarTodoProgreso()
+    expect(leerArchivo()).toEqual([])
+    expect(leerResultado('per:seguridad')).toBeNull()
+    expect(localStorage.getItem('nautema:sesion:practica')).toBeNull()
+
+    const resultado = importarHistorial(copia)
+    expect(resultado.archivados).toBe(1)
+    expect(resultado.claves).toBe(2)
+    expect(leerArchivo()).toHaveLength(1)
+    expect(leerResultado('per:seguridad')?.aciertos).toBe(9)
+    expect(localStorage.getItem('nautema:sesion:practica')).not.toBeNull()
+  })
+
+  it('no pisa una marca más reciente al restaurar una copia antigua', () => {
+    localStorage.setItem(
+      'nautema:test:per:seguridad',
+      JSON.stringify({ aciertos: 5, total: 10, fecha: '2026-01-01' })
+    )
+    const copia = exportarHistorial()
+    localStorage.setItem(
+      'nautema:test:per:seguridad',
+      JSON.stringify({ aciertos: 9, total: 10, fecha: '2026-02-01' })
+    )
+
+    importarHistorial(copia)
+    expect(leerResultado('per:seguridad')?.aciertos).toBe(9)
   })
 })

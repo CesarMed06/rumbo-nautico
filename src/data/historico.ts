@@ -125,6 +125,8 @@ export const examenesHistoricos: ExamenHistorico[] = [
   }),
 ]
 
+export const ULTIMA_COMPROBACION = '5 de diciembre de 2026'
+
 export const incidenciasOficiales = [
   {
     anio: 2026,
@@ -132,6 +134,13 @@ export const incidenciasOficiales = [
     texto:
       'El tribunal anuló la pregunta 17 del módulo de navegación de Patrón de Yate. La plantilla revisada ya está publicada.',
     url: `${JUNTA}/sites/default/files/inline-files/2026/06/2026_2_Tribunal_IAD_Anulacion_Pregunta_PY_MN_17.pdf`,
+  },
+  {
+    anio: 2025,
+    convocatoria: '3.ª convocatoria',
+    texto:
+      'El tribunal anuló la pregunta 20 del módulo de navegación de Patrón de Yate. En la misma convocatoria se publicaron rectificaciones de las plantillas de PNB y PER. Comprueba siempre la plantilla revisada antes de corregir.',
+    url: `${PAGINAS}/pruebas-nauticas-cuestionarios-soluciones-3-2025.html`,
   },
 ]
 

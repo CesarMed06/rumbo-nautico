@@ -62,7 +62,7 @@ export const unidadEmergencias: UnidadContenido = {
           items: [
             'En el MAYDAY se dice: MAYDAY tres veces, el nombre del barco tres veces, la posición, la naturaleza del peligro, las personas a bordo y lo que necesitas.',
             'Con DSC se pulsa el botón de socorro y el equipo envía la alerta con la posición; después se habla por el canal 16.',
-            'Si el barco se hunde, la radiobaliza EPIRB se activa sola al flotar o a mano, y emite la posición por satélite.',
+            'Si el barco se hunde, la radiobaliza EPIRB emite la posición por satélite. Se activa sola al flotar solo si lleva soporte de liberación automática; si no, hay que accionarla a mano.',
             'El teléfono 112 y el canal 16 de Salvamento Marítimo son las dos vías principales.',
           ],
         },
@@ -124,7 +124,7 @@ export const unidadEmergencias: UnidadContenido = {
           tipo: 'destacado',
           titulo: 'La balsa no es un bote de paseo',
           texto:
-            'Se abandona el barco solo cuando se hunde o el fuego es incontrolable. Una balsa es pequeña, incómoda y fría: úsala como último recurso, pero tenla localizada y lista para lanzarla al agua.',
+            'Se abandona el barco cuando permanecer a bordo deja de ser seguro: un hundimiento, un fuego fuera de control, una vía de agua que no se puede achicar o una amenaza equivalente. La decisión se toma con las circunstancias y con las instrucciones de Salvamento Marítimo, no con una lista cerrada. Una balsa es pequeña, incómoda y fría: úsala como último recurso, pero tenla localizada y lista para lanzarla al agua.',
         },
       ],
     },

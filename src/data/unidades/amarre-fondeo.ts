@@ -142,7 +142,7 @@ export const unidadAmarreFondeo: UnidadContenido = {
         {
           tipo: 'texto',
           texto:
-            'La longitud de la línea de fondeo no se calcula con el calado del barco, sino con la profundidad de fondeo. Esa profundidad es la sonda bajo el ancla más la altura del punto por donde sale la línea sobre el agua (el escandallo). A partir de ahí se fila una longitud de línea suficiente para que el ancla trabaje con un ángulo bajo y no se desgarre.',
+            'La longitud de la línea de fondeo no se calcula con el calado del barco, sino con la profundidad de fondeo. Esa profundidad es la sonda bajo el ancla más la altura del punto por donde sale la línea sobre la superficie del agua. A partir de ahí se fila una longitud de línea suficiente para que el ancla trabaje con un ángulo bajo y no se desgarre. El escandallo es otra cosa: la plomada que sirve para medir la profundidad.',
         },
         {
           tipo: 'tabla',

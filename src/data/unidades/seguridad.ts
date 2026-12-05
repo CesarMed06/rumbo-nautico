@@ -13,7 +13,7 @@ export const unidadSeguridad: UnidadContenido = {
         {
           tipo: 'texto',
           texto:
-            'La mayoría de los incidentes en la náutica de recreo ocurren por cosas que se podían haber revisado en el pantalán: combustible, batería, pronóstico, tapones de desagüe o el tiempo que va a hacer. Antes de soltar amarras conviene seguir siempre el mismo orden, para no olvidar nada.',
+            'Muchos incidentes en la náutica de recreo se pueden evitar con una revisión previa: combustible, batería, pronóstico, tapones de desagüe o el tiempo que va a hacer. Antes de soltar amarras conviene seguir siempre el mismo orden, para no olvidar nada.',
         },
         {
           tipo: 'lista',
@@ -60,7 +60,8 @@ export const unidadSeguridad: UnidadContenido = {
         {
           tipo: 'lista',
           items: [
-            'Un chaleco salvavidas por persona, homologado y del tamaño adecuado, incluidos los niños. En mar adentro se piden de 150 N; en aguas abrigadas bastan los de 100 N.',
+            'Un chaleco salvavidas por persona a bordo, homologado y adecuado a su peso y talla, también para niños y bebés. La flotabilidad mínima depende de la zona: 275 N en zona 1, 150 N en las zonas 2, 3 y 4, y 100 N en las zonas 5, 6 y 7.',
+            'Cada chaleco lleva una luz, salvo en las zonas 4, 5, 6 y 7 cuando la navegación es exclusivamente diurna. En zona 1 hay que llevar además un chaleco salvavidas adicional.',
             'Un aro salvavidas con cabo, para lanzarlo a quien caiga al agua.',
             'Extintor o extintores de polvo polivalente ABC, en buen estado y revisados.',
             'Bengalas y señales pirotécnicas: de mano, de paracaídas y de humo, según la zona. Todas llevan fecha de caducidad y caducadas no cuentan.',
@@ -84,24 +85,24 @@ export const unidadSeguridad: UnidadContenido = {
         {
           tipo: 'texto',
           texto:
-            'Cuando hay un peligro real, pedir ayuda rápido es parte de la seguridad. Las señales pirotécnicas se lanzan al aire o al agua, nunca hacia una persona, y siempre a favor del viento. La radiobaliza, si se activa, manda sola la posición a los servicios de salvamento.',
+            'Cuando hay un peligro real, pedir ayuda rápido es parte de la seguridad. Las señales pirotécnicas se manejan siempre siguiendo las instrucciones del fabricante y de Salvamento Marítimo: el cohete se lanza a sotavento, con el brazo extendido fuera de cubierta y apuntando prácticamente en vertical; la bengala de mano se enciende por sotavento, lejos de otras personas y de material inflamable; el bote de humo se enciende y se deja flotar. Nunca se apuntan hacia una persona ni se lanzan contra el viento.',
         },
         {
           tipo: 'tabla',
           titulo: 'Señales pirotécnicas',
           cabecera: ['Señal', 'Cómo se usa', 'Para qué sirve'],
           filas: [
-            ['Cohete con paracaídas', 'Se lanza al aire, a favor del viento', 'Señala tu posición a mucha distancia; es la más visible de noche'],
-            ['Bengala de mano', 'Se sujeta encendida, por sotavento', 'Ilumina y señala cerca; dura un minuto o dos'],
-            ['Bengala de humo', 'Se enciende y se deja flotar', 'Señala tu posición de día, sobre todo desde el aire'],
+            ['Cohete con paracaídas', 'Se lanza a sotavento, con el brazo extendido fuera de cubierta y prácticamente vertical', 'Señala tu posición a mucha distancia; es la más visible de noche'],
+            ['Bengala de mano', 'Se enciende a sotavento, lejos de personas y de material inflamable, y se sujeta fuera de la borda', 'Ilumina y señala cerca; dura un minuto o dos'],
+            ['Bengala de humo', 'Se enciende por sotavento y se deja flotar', 'Señala tu posición de día, sobre todo desde el aire'],
           ],
         },
         {
           tipo: 'lista',
           items: [
-            'Radiobaliza EPIRB: la alerta de socorro se transmite por satélite en 406 MHz, con la identidad y la posición del barco. La señal de 121,5 MHz (y en algunos modelos el AIS) sirve para que el equipo de rescate te localice. Se registra a nombre del barco y solo se activa en una emergencia real.',
+            'Radiobaliza EPIRB: la alerta de socorro se transmite por satélite en 406 MHz, con la identidad y la posición del barco. La señal de 121,5 MHz (y en algunos modelos el AIS) sirve para que el equipo de rescate te localice. Se registra a nombre del barco y solo se activa en una emergencia real. Se activa sola al caer al agua únicamente si el modelo lleva soporte de liberación automática; si no, hay que accionarla a mano.',
             'SART (transpondedor de radar): responde a los radares de los barcos de salvamento señalando tu posición en su pantalla.',
-            'Radio VHF: el canal 16 es el de socorro y llamada. Con DSC, la alerta se envía pulsando el botón de socorro.',
+            'Radio VHF: el canal 16 es el de socorro y llamada, y se mantiene a la escucha según el equipo y la obligación que corresponda a la zona. Con DSC, la alerta se envía pulsando el botón de socorro y la escucha se complementa con el canal 70.',
             'El teléfono móvil sirve de apoyo, pero en el mar no hay cobertura en todas partes: la radio es el equipo principal.',
           ],
         },
@@ -166,9 +167,9 @@ export const unidadSeguridad: UnidadContenido = {
         },
         {
           tipo: 'destacado',
-          titulo: 'Rescate y salvamento son gratis',
+          titulo: 'El salvamento de vidas no se cobra',
           texto:
-            'En España, pedir ayuda a Salvamento Marítimo no cuesta dinero al navegante. Nunca dudes en llamar por miedo a la factura: el canal 16 y el 112 están para eso.',
+            'El servicio público de salvamento de la vida humana en la mar está excluido de las tarifas: si hay riesgo para las personas, llama sin pensar en la factura. Otra cosa son determinadas asistencias o remolques que se solicitan y no responden a ese salvamento de vidas, que pueden facturarse conforme a la Orden TRM/844/2026, en vigor desde el 1 de septiembre de 2026. Ante la duda, la regla es clara: nunca retrases una llamada de socorro por miedo al coste.',
         },
       ],
     },
@@ -176,7 +177,7 @@ export const unidadSeguridad: UnidadContenido = {
   resumen: [
     'Antes de salir: pronóstico, barco revisado, material completo y aviso a alguien en tierra.',
     'El material obligatorio crece con la zona de navegación: de la 7 (aguas protegidas) a la 1 (sin límite).',
-    'Un chaleco por persona, puesto y ajustado en cuanto el tiempo empeora.',
+    'Un chaleco por persona, con la flotabilidad de su zona (275 N en la 1; 150 N en 2, 3 y 4; 100 N en 5, 6 y 7), puesto y ajustado en cuanto el tiempo empeora.',
     'Bengalas y extintores caducan: revisa fechas antes de cada temporada.',
     'Fuego a bordo: cortar combustible y corriente, extintor en la base de las llamas y, si no se controla, MAYDAY y abandono.',
     'La radiobaliza transmite la alerta en 406 MHz y facilita la localización en 121,5 MHz; el canal 16 es la llamada de socorro por radio.',

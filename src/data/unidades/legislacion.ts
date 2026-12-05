@@ -63,7 +63,7 @@ export const unidadLegislacion: UnidadContenido = {
         {
           tipo: 'lista',
           items: [
-            'El seguro de responsabilidad civil es obligatorio para navegar con embarcaciones de recreo, aunque el barco esté parado en el puerto.',
+            'El seguro de responsabilidad civil es obligatorio para navegar con embarcaciones de recreo. La norma se refiere a los períodos en que la embarcación está expuesta a las situaciones de riesgo previstas, incluida la estancia atracada, así que la póliza debe mantenerse en vigor, no solo los días de salida.',
             'La matrícula va pintada o adherida en ambos costados de proa, bien visible.',
             'Si cambias de dueño, de motor o de nombre, hay que comunicarlo a la Capitanía Marítima y actualizar los papeles.',
             'La licencia de estación de barco se tramita ante la Secretaría de Estado de Telecomunicaciones; sin ella no se puede usar la VHF.',
@@ -84,7 +84,7 @@ export const unidadLegislacion: UnidadContenido = {
           tipo: 'lista',
           items: [
             'Mantener una vigilancia permanente y navegar a una velocidad segura para las circunstancias.',
-            'No navegar bajo los efectos del alcohol o de las drogas: además de ser peligroso, es una infracción grave.',
+            'No navegar bajo los efectos del alcohol o de las drogas: además de ser peligroso, puede constituir una infracción, y la tasa y la reincidencia pueden agravarla.',
             'Auxiliar a cualquier persona en peligro en la mar, siempre que no se ponga en riesgo el propio barco.',
             'Respetar las zonas de baño, las boyas y los límites de velocidad en puerto y en aguas interiores.',
             'No verter residuos, aceites ni basura al mar: está prohibido y se sanciona.',
@@ -111,11 +111,11 @@ export const unidadLegislacion: UnidadContenido = {
         {
           tipo: 'lista',
           items: [
-            'PNB: prácticas básicas de seguridad y navegación (normalmente 8 horas).',
-            'PER: prácticas de navegación y seguridad, más un curso de radiofonía de 12 horas si se quiere usar la VHF.',
+            'PNB: prácticas básicas de seguridad y navegación (normalmente 8 horas) y un curso de formación en radiocomunicaciones. Si ya has superado el curso de radiooperador de corto alcance, no hace falta repetir esa formación específica.',
+            'PER: prácticas de navegación y seguridad, más el curso de radiooperador de corto alcance (12 horas), que es obligatorio para obtener el título, no solo para usar la VHF. Lo mismo vale para PY y CY con atribuciones básicas.',
             'Patrón de Yate y Capitán de Yate: prácticas de navegación y, en su caso, de astronomía.',
-            'Las prácticas caducan: si tardas demasiado en presentar el título, pueden pedirte repetirlas.',
-            'El título se renueva o se actualiza según la normativa de cada comunidad; si cambias de residencia, se comunica.',
+            'No es que las prácticas caduquen por sí solas: el plazo máximo para solicitar la expedición del título es de 24 meses desde que se publican las notas definitivas, se superan las prácticas o se hace el curso de radiocomunicaciones (lo que ocurra primero). Si se pasa ese plazo, decaen los derechos y hay que repetir el examen teórico, las prácticas y el curso.',
+            'El título no caduca: lo que caduca es la tarjeta que lo acredita, con una validez de 10 años. A partir de los 70 años se renueva cada 5 años. La renovación se solicita ante la Administración que expidió el título, y hay que distinguirla de la pérdida, el deterioro, el robo o el cambio de datos personales, que se tramitan como duplicado o actualización.',
           ],
         },
         {
@@ -174,8 +174,8 @@ export const unidadLegislacion: UnidadContenido = {
     'PER: hasta 15 m y 12 millas; PNB: hasta 8 m y 5 millas; Capitán de Yate: sin límite geográfico.',
     'A bordo: título, DNI, certificado del barco, seguro de responsabilidad civil y licencia de radio si hay VHF.',
     'El patrón responde de la seguridad de la tripulación y de los daños a terceros.',
-    'Alcohol, vertidos y exceso de velocidad son infracciones graves, no simples descuidos.',
-    'El título se expide después de acreditar las prácticas, no solo con aprobar el examen.',
+    'El alcohol, los vertidos y la velocidad inadecuada pueden ser infracciones; su gravedad depende del caso y de la norma aplicable.',
+    'El título se expide después de acreditar las prácticas y el curso de radiocomunicaciones, y hay que solicitarlo en un plazo máximo de 24 meses.',
     'Desde el 1 de octubre de 2026, el alquiler de embarcaciones de recreo exige licencia o titulación (RD 1188/2025).',
   ],
 }

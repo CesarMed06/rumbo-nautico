@@ -5,6 +5,7 @@ import {
   borrarTodoProgreso,
   exportarHistorial,
   importarHistorial,
+  leerArchivo,
   leerHistorial,
 } from '../services/progreso'
 import type { Intento } from '../services/progreso'
@@ -47,7 +48,8 @@ export default function Progreso() {
   const [titulacion, setTitulacion] = useState<Titulacion>('per')
   const [confirmar, setConfirmar] = useState(false)
   const [mensaje, setMensaje] = useState('')
-  const archivo = useRef<HTMLInputElement>(null)
+  const [archivados, setArchivados] = useState<Intento[]>(() => leerArchivo())
+  const entradaArchivo = useRef<HTMLInputElement>(null)
 
   const deTitulacion = historial.filter((intento) => intento.titulacion === titulacion)
   const intentos = deTitulacion.length
@@ -69,10 +71,12 @@ export default function Progreso() {
         )
       : 0
   const unidades = unidadesDe(titulacion)
+  const archivadosFiltrados = archivados.filter((intento) => intento.titulacion === titulacion)
 
   function borrar() {
     borrarTodoProgreso()
     setHistorial([])
+    setArchivados([])
     setConfirmar(false)
     setMensaje('Se han borrado el historial y las marcas guardadas en este dispositivo.')
   }
@@ -85,7 +89,9 @@ export default function Progreso() {
     enlace.download = `nautema-progreso-${new Date().toISOString().slice(0, 10)}.json`
     enlace.click()
     setTimeout(() => URL.revokeObjectURL(url), 1000)
-    setMensaje('Historial descargado. Guárdalo donde no se borre con los datos del navegador.')
+    setMensaje(
+      'Copia de seguridad descargada: historial, archivo antiguo, mejores marcas y sesiones a medias. Guárdala donde no se borre con los datos del navegador.'
+    )
   }
 
   async function importar(evento: React.ChangeEvent<HTMLInputElement>) {
@@ -94,8 +100,9 @@ export default function Progreso() {
     try {
       const resultado = importarHistorial(await fichero.text())
       setHistorial(leerHistorial())
+      setArchivados(leerArchivo())
       setMensaje(
-        `Historial importado: ${resultado.importados} intentos leídos, ${resultado.total} guardados en total.`
+        `Copia restaurada: ${resultado.importados} intentos, ${resultado.archivados} archivados y ${resultado.claves} marcas o sesiones. ${resultado.total} intentos activos en total.`
       )
     } catch (error) {
       setMensaje(error instanceof Error ? error.message : 'No se ha podido importar el archivo.')
@@ -109,9 +116,9 @@ export default function Progreso() {
       <Miga pasos={[{ texto: 'Inicio', to: '/' }, { texto: 'Mi progreso' }]} />
       <h1>📈 Mi progreso</h1>
       <p className="entrada">
-        Todo lo que haces se guarda solo en este dispositivo, sin cuenta y sin enviar nada a
-        ninguna parte. Elige la titulación para no mezclar nunca los resultados del PER con los del
-        PNB.
+        Tu progreso se guarda solo en este navegador, sin cuenta y sin sincronizarse con NAUTEMA.
+        Elige la titulación para no mezclar nunca los resultados del PER con los del PNB. Como en
+        cualquier web, el alojamiento puede registrar metadatos técnicos de las peticiones.
       </p>
 
       <div className="chips" role="group" aria-label="Titulación del progreso">
@@ -254,13 +261,13 @@ export default function Progreso() {
               Seguir practicando
             </Link>
             <button className="boton-secundario" onClick={descargar}>
-              Descargar mi historial
+              Descargar copia de seguridad
             </button>
-            <button className="boton-secundario" onClick={() => archivo.current?.click()}>
-              Importar historial
+            <button className="boton-secundario" onClick={() => entradaArchivo.current?.click()}>
+              Restaurar una copia
             </button>
             <input
-              ref={archivo}
+              ref={entradaArchivo}
               type="file"
               accept="application/json,.json"
               onChange={importar}
@@ -286,10 +293,54 @@ export default function Progreso() {
           </div>
           <p className="nota">
             Borrar todo elimina el historial, las mejores marcas y los tests a medias de este
-            dispositivo. Descarga antes una copia si quieres conservarlos. El historial guarda hasta
-            1.000 intentos; los más antiguos pasan a un archivo interno en vez de perderse en
-            silencio.
+            dispositivo. Descarga antes una copia si quieres conservarlos: la copia incluye también
+            los intentos archivados.
           </p>
+          {archivadosFiltrados.length > 0 && (
+            <>
+              <h2>Intentos archivados</h2>
+              <p className="nota">
+                Cuando el historial supera los 1.000 intentos, los más antiguos pasan a este
+                archivo para no ocupar el almacenamiento del navegador. Siguen contando como
+                historial: se descargan con la copia de seguridad y se restauran al importarla.
+                Aquí tienes los {archivadosFiltrados.length} de {titulacion.toUpperCase()}.
+              </p>
+              <div className="tabla-scroll">
+                <table className="tabla-examen">
+                  <thead>
+                    <tr>
+                      <th scope="col">Fecha</th>
+                      <th scope="col">Qué hiciste</th>
+                      <th scope="col">Resultado</th>
+                      <th scope="col">Tiempo</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {archivadosFiltrados.slice(0, 50).map((intento) => (
+                      <tr key={intento.id}>
+                        <td>{fecha(intento.fecha)}</td>
+                        <th scope="row">
+                          {intento.nombre}
+                          <small className="etiqueta-ambito">{etiquetaAmbito(intento.ambito)}</small>
+                        </th>
+                        <td>
+                          {intento.aciertos} de {intento.total} (
+                          {porcentaje(intento.aciertos, intento.total)} %)
+                        </td>
+                        <td>{duracion(intento.segundos)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {archivadosFiltrados.length > 50 && (
+                <p className="nota">
+                  Se muestran los 50 más recientes. La copia de seguridad incluye los{' '}
+                  {archivadosFiltrados.length}.
+                </p>
+              )}
+            </>
+          )}
         </>
       )}
     </>

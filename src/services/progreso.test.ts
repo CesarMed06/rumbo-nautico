@@ -118,6 +118,37 @@ describe('copia de seguridad completa', () => {
     expect(localStorage.getItem('nautema:sesion:practica')).not.toBeNull()
   })
 
+  it('rechaza una copia de un formato más nuevo en lugar de restaurarla a medias', () => {
+    const copia = JSON.parse(exportarHistorial()) as { version: number }
+    copia.version = 99
+    expect(() => importarHistorial(JSON.stringify(copia))).toThrow(/más nuevo/)
+  })
+
+  it('rechaza una versión que no es un número entero válido', () => {
+    const copia = JSON.parse(exportarHistorial()) as { version: unknown }
+    copia.version = 'tres'
+    expect(() => importarHistorial(JSON.stringify(copia))).toThrow(/versión de formato/)
+  })
+
+  it('completa las respuestas que falten en vez de dejar longitudes distintas', () => {
+    registrarIntento({ ...intento, preguntas: ['a', 'b', 'c'], respuestas: [1] })
+    expect(leerHistorial()[0].respuestas).toEqual([1, null, null])
+    expect(leerHistorial()[0].preguntas).toHaveLength(3)
+  })
+
+  it('descarta intentos con fechas o totales imposibles', () => {
+    localStorage.setItem(
+      'nautema:historial:v2',
+      JSON.stringify([
+        { ...intento, id: 'malo', fecha: 'no es una fecha' },
+        { ...intento, id: 'cero', total: 0, aciertos: 0 },
+        { ...intento, id: 'infinito', total: Infinity },
+        { ...intento, id: 'bueno', fecha: '2026-01-01T00:00:00.000Z' },
+      ])
+    )
+    expect(leerHistorial().map((item) => item.id)).toEqual(['bueno'])
+  })
+
   it('no pisa una marca más reciente al restaurar una copia antigua', () => {
     localStorage.setItem(
       'nautema:test:per:seguridad',

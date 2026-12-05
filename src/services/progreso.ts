@@ -101,16 +101,25 @@ function normalizarIntento(item: unknown): Intento | null {
   const datos = item as Record<string, unknown>
   if (
     typeof datos.aciertos !== 'number' ||
+    !Number.isFinite(datos.aciertos) ||
     typeof datos.total !== 'number' ||
+    !Number.isFinite(datos.total) ||
     datos.total <= 0 ||
     typeof datos.fecha !== 'string' ||
+    Number.isNaN(Date.parse(datos.fecha)) ||
     !Array.isArray(datos.preguntas)
   ) {
     return null
   }
-  const respuestas = Array.isArray(datos.respuestas)
-    ? datos.respuestas.map((valor) => (typeof valor === 'number' ? valor : null))
+  const preguntas = datos.preguntas.filter((id): id is string => typeof id === 'string')
+  const respuestasValidas = Array.isArray(datos.respuestas)
+    ? datos.respuestas
+        .slice(0, preguntas.length)
+        .map((valor) => (typeof valor === 'number' && valor >= 0 ? Math.floor(valor) : null))
     : []
+  // Si la copia trae menos respuestas que preguntas, se completan con null en
+  // lugar de dejar una sesión con longitudes distintas.
+  while (respuestasValidas.length < preguntas.length) respuestasValidas.push(null)
   return {
     id:
       typeof datos.id === 'string' && datos.id.length > 0
@@ -125,8 +134,8 @@ function normalizarIntento(item: unknown): Intento | null {
     total: datos.total,
     segundos: typeof datos.segundos === 'number' && datos.segundos >= 0 ? datos.segundos : 0,
     aprobado: typeof datos.aprobado === 'boolean' ? datos.aprobado : undefined,
-    preguntas: datos.preguntas.filter((id): id is string => typeof id === 'string'),
-    respuestas,
+    preguntas,
+    respuestas: respuestasValidas,
     condiciones:
       datos.condiciones && typeof datos.condiciones === 'object'
         ? (datos.condiciones as CondicionesExamen)
@@ -322,6 +331,18 @@ export function importarHistorial(texto: string): ResultadoImportacion {
     intentos?: unknown
     archivados?: unknown
     almacen?: unknown
+  }
+
+  const version = copia.version
+  if (version !== undefined) {
+    if (typeof version !== 'number' || !Number.isInteger(version) || version < 1) {
+      throw new Error('La copia no indica una versión de formato válida.')
+    }
+    if (version > VERSION_COPIA) {
+      throw new Error(
+        `La copia es de un formato más nuevo (versión ${version}) que esta versión de NAUTEMA (versión ${VERSION_COPIA}). Actualiza la web antes de restaurarla.`
+      )
+    }
   }
 
   const intentos = listaDeIntentos(copia.intentos)

@@ -13,7 +13,7 @@ export const preguntasManiobra: Pregunta[] = [
     ],
     correcta: 1,
     explicaciones: [
-      'Incorrecto. Al invertir el giro, la hélice trabaja como levógira y empuja la popa a babor.',
+      'Incorrecto. A estribor no: al dar atrás, la corriente de expulsión y la presión lateral de las palas llevan la popa a babor.',
       'Correcto. Con hélice dextrógira y marcha atrás, la popa cae a babor por la presión lateral de las palas y la corriente de expulsión.',
       'Incorrecto. El timón a la vía no anula el efecto de la hélice.',
       'Incorrecto. El efecto es constante mientras se da atrás.',

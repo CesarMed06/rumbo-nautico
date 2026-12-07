@@ -479,20 +479,20 @@ export const ampliacionManiobra: Pregunta[] = [
     id: 'm7-x05',
     enunciado: 'En marcha atrás, el timón:',
     opciones: [
-      'Actúa invertido: con el timón a babor, la popa cae a estribor',
+      'Actúa invertido: con el timón a babor, la popa cae a babor',
       'Actúa igual que en marcha avante',
       'No actúa: el barco no gobierna',
       'Solo actúa si el motor está a tope',
     ],
     correcta: 0,
     explicaciones: [
-      'Correcto. En marcha atrás el flujo de agua va al revés y el timón actúa invertido.',
-      'Incorrecto. Justo al revés: el efecto cambia.',
+      'Correcto. Con arrancada atrás el agua llega a la pala por el lado contrario y la popa cae hacia la misma banda a la que se mete el timón.',
+      'Incorrecto. Avante la popa cae a la banda contraria del timón; atrás, a la misma banda.',
       'Incorrecto. Sí gobierna, pero invertido y con menos eficacia.',
       'Incorrecto. No hace falta ir a tope; de hecho, en puerto se va despacio.',
     ],
     explicacion:
-      'Por eso, al dar atrás para atracar, hay que pensar el movimiento de la popa al revés de lo que parece.',
+      'Avante, el timón hace caer la popa al lado contrario de donde se mete; con arrancada atrás la hace caer a ese mismo lado. Por eso, al dar atrás para atracar, hay que pensar la popa al revés de lo que dicta la costumbre.',
     fuente: 'Material propio basado en el RD 875/2014 · UT7',
   },
   {

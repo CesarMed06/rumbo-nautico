@@ -52,26 +52,6 @@ export const preguntasNomenclatura: Pregunta[] = [
     fuente: 'RD 875/2014, UT1.1',
   },
   {
-    id: 'n4',
-    enunciado: 'La obra viva es...',
-    opciones: [
-      'La parte del casco que queda sumergida',
-      'La parte del casco que queda fuera del agua',
-      'La cubierta',
-      'El interior del barco',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. La obra viva o carena es toda la parte del casco que queda por debajo de la línea de flotación.',
-      'Incorrecto. La parte que queda fuera del agua es la obra muerta.',
-      'Incorrecto. La cubierta es la superficie superior que cierra el casco.',
-      'Incorrecto. El interior no es una parte del casco: es el espacio de dentro.',
-    ],
-    explicacion:
-      'La línea de flotación es la frontera. Lo que se moja es obra viva; lo que no, obra muerta.',
-    fuente: 'RD 875/2014, UT1.1',
-  },
-  {
     id: 'n5',
     enunciado: 'La eslora mide...',
     opciones: [
@@ -109,66 +89,6 @@ export const preguntasNomenclatura: Pregunta[] = [
     ],
     explicacion:
       'La manga se mide en el punto más ancho. En un barco con balcones o defensas, la manga máxima puede incluir esos elementos.',
-    fuente: 'RD 875/2014, UT1.6',
-  },
-  {
-    id: 'n7',
-    enunciado: 'El puntal es...',
-    opciones: [
-      'La altura desde la quilla hasta la cubierta',
-      'La parte sumergida',
-      'La anchura del casco',
-      'La diferencia entre calados',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. El puntal es la altura desde la quilla hasta la cubierta.',
-      'Incorrecto. La parte sumergida es la obra viva.',
-      'Incorrecto. La anchura es la manga.',
-      'Incorrecto. La diferencia entre calados es el asiento.',
-    ],
-    explicacion:
-      'El puntal mide la altura interior del casco. No hay que confundirlo con el franco bordo, que se mide desde el agua.',
-    fuente: 'RD 875/2014, UT1.6',
-  },
-  {
-    id: 'n8',
-    enunciado: 'El calado es...',
-    opciones: [
-      'La altura desde la flotación hasta la quilla',
-      'La longitud de proa a popa',
-      'La altura desde la quilla hasta la cubierta',
-      'La anchura máxima',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. El calado es la distancia vertical desde la línea de flotación hasta la quilla.',
-      'Incorrecto. La longitud es la eslora.',
-      'Incorrecto. La distancia de quilla a cubierta es el puntal.',
-      'Incorrecto. La anchura es la manga.',
-    ],
-    explicacion:
-      'El calado indica cuánta agua necesita el barco. Si el calado es 1,8 m, con menos profundidad se toca el fondo.',
-    fuente: 'RD 875/2014, UT1.6',
-  },
-  {
-    id: 'n9',
-    enunciado: 'El franco bordo es...',
-    opciones: [
-      'La distancia entre la flotación y la cubierta',
-      'La distancia entre proa y popa',
-      'La parte sumergida',
-      'La altura de la quilla',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. El franco bordo es la altura entre la línea de flotación y la cubierta.',
-      'Incorrecto. La distancia de proa a popa es la eslora.',
-      'Incorrecto. La parte sumergida es la obra viva.',
-      'Incorrecto. La altura de la quilla a la cubierta es el puntal.',
-    ],
-    explicacion:
-      'Cuanto mayor es el franco bordo, más difícil es que entre agua en cubierta. Es una medida de seguridad.',
     fuente: 'RD 875/2014, UT1.6',
   },
   {
@@ -250,26 +170,6 @@ export const preguntasNomenclatura: Pregunta[] = [
     explicacion:
       'La mecha pasa por la limera. Al girar la caña o la rueda, la mecha mueve la pala y el agua empuja la popa.',
     fuente: 'RD 875/2014, UT1.4',
-  },
-  {
-    id: 'n14',
-    enunciado: 'Una hélice dextrógira gira...',
-    opciones: [
-      'A derechas vista desde popa',
-      'A izquierdas vista desde popa',
-      'Siempre hacia proa',
-      'Solo en marcha atrás',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Dextrógira gira a derechas vista desde popa, en el sentido de las agujas del reloj.',
-      'Incorrecto. Ese es el giro de una hélice levógira.',
-      'Incorrecto. El giro es circular; no va hacia proa.',
-      'Incorrecto. El sentido de giro no depende de si vas avante o atrás.',
-    ],
-    explicacion:
-      'Dextrógira viene de diestro, derecha. Levógira, de izquierda. Mirando desde popa hacia proa, dextrógira es el sentido de las agujas del reloj.',
-    fuente: 'RD 875/2014, UT1.5',
   },
   {
     id: 'n15',
@@ -567,26 +467,6 @@ export const preguntasNomenclatura: Pregunta[] = [
     fuente: 'RD 875/2014, UT1.5',
   },
   {
-    id: 'n30',
-    enunciado: 'El asiento es...',
-    opciones: [
-      'La diferencia entre el calado de popa y el de proa',
-      'La altura de la cubierta',
-      'La anchura máxima',
-      'El peso máximo que puede llevar el barco',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. El asiento es la diferencia entre el calado de popa y el de proa.',
-      'Incorrecto. La altura de la cubierta se mide con el puntal.',
-      'Incorrecto. La anchura máxima es la manga.',
-      'Incorrecto. El peso máximo es el desplazamiento máximo.',
-    ],
-    explicacion:
-      'Si el calado de popa es mayor, el barco está apopado. Si es mayor el de proa, está aproado.',
-    fuente: 'RD 875/2014, UT1.6',
-  },
-  {
     id: 'n31',
     enunciado: 'Sotavento es...',
     opciones: [
@@ -624,21 +504,6 @@ export const preguntasNomenclatura: Pregunta[] = [
     ],
     explicacion:
       'Los manguerotes se orientan a favor del viento para ventilar la cámara y evitar acumulación de gases y humedad.',
-    fuente: 'Examen oficial PER, Andalucía 2026 · UT1',
-  },
-  {
-    id: 'n33',
-    enunciado: 'El eje alrededor del cual gira la pala del timón se denomina:',
-    opciones: ['Eje de pala', 'Limera', 'Mecha', 'Rueda'],
-    correcta: 2,
-    explicaciones: [
-      'Incorrecto. No es el nombre náutico de esa pieza.',
-      'Incorrecto. La limera es el orificio por donde pasa la mecha.',
-      'Correcto. La mecha es el eje vertical que une la caña o la rueda con la pala del timón.',
-      'Incorrecto. La rueda es el elemento con el que se gobierna.',
-    ],
-    explicacion:
-      'Timón: rueda o caña, mecha, limera y pala. La mecha transmite el giro a la pala.',
     fuente: 'Examen oficial PER, Andalucía 2026 · UT1',
   },
   {
@@ -802,46 +667,6 @@ export const preguntasNomenclatura: Pregunta[] = [
     fuente: 'RD 875/2014, UT1.5',
   },
   {
-    id: 'n42',
-    enunciado: 'La sentina es:',
-    opciones: [
-      'El espacio inferior del casco donde se acumula el agua',
-      'La parte exterior del casco',
-      'La cubierta de proa',
-      'El hueco del ancla',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. La sentina es el fondo interior, donde acaba el agua que entra y donde van las bombas de achique.',
-      'Incorrecto. El exterior es el casco y la obra viva.',
-      'Incorrecto. La cubierta de proa es el castillo o la proa.',
-      'Incorrecto. El alojamiento del ancla es el pozo o la caja de cadenas.',
-    ],
-    explicacion:
-      'Revisar la sentina antes de salir permite detectar fugas antes de que sean un problema.',
-    fuente: 'RD 875/2014, UT1.2',
-  },
-  {
-    id: 'n43',
-    enunciado: 'Los imbornales son:',
-    opciones: [
-      'Los agujeros que desaguan el agua de la cubierta',
-      'Las ventanas del casco',
-      'Los refuerzos del fondo',
-      'Los tubos de ventilación',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Los imbornales dejan salir el agua que se acumula en la cubierta o en la bañera.',
-      'Incorrecto. Las ventanas del casco son los portillos.',
-      'Incorrecto. Los refuerzos del fondo son las vagras y cuadernas.',
-      'Incorrecto. Los tubos de ventilación son los manguerotes.',
-    ],
-    explicacion:
-      'Si un imbornal se atasca, la cubierta se llena de agua y el barco se vuelve pesado y peligroso.',
-    fuente: 'RD 875/2014, UT1.1',
-  },
-  {
     id: 'n44',
     enunciado: 'El codaste es:',
     opciones: [
@@ -860,25 +685,5 @@ export const preguntasNomenclatura: Pregunta[] = [
     explicacion:
       'Roda a proa, codaste a popa, quilla en el centro: las tres piezas longitudinales del casco.',
     fuente: 'RD 875/2014, UT1.2',
-  },
-  {
-    id: 'n45',
-    enunciado: 'La bañera de un velero es:',
-    opciones: [
-      'El espacio abierto de cubierta donde se maneja el barco',
-      'El camarote de proa',
-      'La zona del ancla',
-      'El depósito de agua',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. La bañera es el hueco abierto en cubierta, a popa, donde va la tripulación y se gobierna.',
-      'Incorrecto. El camarote de proa es un espacio interior.',
-      'Incorrecto. La zona del ancla está en proa.',
-      'Incorrecto. El depósito de agua va en el interior del casco.',
-    ],
-    explicacion:
-      'La bañera debe desaguar bien por los imbornales: es donde más agua se acumula navegando.',
-    fuente: 'RD 875/2014, UT1.1',
   },
 ]

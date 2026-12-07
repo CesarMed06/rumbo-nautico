@@ -168,7 +168,7 @@ export const preguntasMeteorologia: Pregunta[] = [
       'Incorrecto. En el Mediterráneo son muy habituales.',
     ],
     explicacion:
-      'La virazón refresca la costa a media mañana y puede llegar a 15-20 nudos en verano. Por la noche se invierte.',
+      'La virazón suele empezar al final de la mañana, alcanza su máxima intensidad al comienzo de la tarde y se debilita al anochecer, según la costa y el día; en verano puede llegar a 15-20 nudos. Por la noche se invierte: es el terral.',
     fuente: 'RD 875/2014, UT9',
   },
   {

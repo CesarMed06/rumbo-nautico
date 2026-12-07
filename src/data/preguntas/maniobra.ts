@@ -65,7 +65,7 @@ export const preguntasManiobra: Pregunta[] = [
       'Incorrecto. Con el timón a la vía el efecto sigue notándose.',
     ],
     explicacion:
-      'Este efecto se nota más al arrancar desde parado y en marcha atrás. Es la razón por la que cada barco «cae» hacia un lado al maniobrar.',
+      'Es el efecto de la hélice o «walk»: se nota sobre todo al arrancar desde parado, cuando el timón aún no tiene flujo de agua. Con hélice dextrógira la popa cae a estribor avante y a babor atrás, así que conviene comprobarlo en el propio barco antes de maniobrar en puerto.',
     fuente: 'RD 875/2014, UT7',
   },
   {

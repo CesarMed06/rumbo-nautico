@@ -145,26 +145,6 @@ export const ampliacionEmergencias: Pregunta[] = [
 
 export const ampliacionMeteorologia: Pregunta[] = [
   {
-    id: 'me9-x01',
-    enunciado: 'En un mapa del tiempo, ¿qué indica que las isobaras estén muy juntas?',
-    opciones: [
-      'Viento fuerte, porque la presión cambia mucho en poca distancia',
-      'Calma total',
-      'Que va a llover poco',
-      'Que no hay nubes',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Cuanto más juntas las isobaras, mayor es el gradiente de presión y más fuerte sopla el viento.',
-      'Incorrecto. Las isobaras separadas indican poco viento.',
-      'Incorrecto. La lluvia depende de las nubes y los frentes, no solo de las isobaras.',
-      'Incorrecto. Las isobaras no dicen si hay nubes.',
-    ],
-    explicacion:
-      'Isobaras juntas = viento. Es la lectura más rápida y más útil de un parte meteorológico.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT9',
-  },
-  {
     id: 'me9-x02',
     enunciado: '¿Qué tiempo suele traer un anticiclón?',
     opciones: [
@@ -202,66 +182,6 @@ export const ampliacionMeteorologia: Pregunta[] = [
     ],
     explicacion:
       'De 0 a 12: a partir de fuerza 6 el mar se pone serio para una embarcación pequeña. Fuerza 8 ya es temporal.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT9',
-  },
-  {
-    id: 'me9-x04',
-    enunciado: '¿Qué nube anuncia tormenta?',
-    opciones: [
-      'El cumulonimbo, con forma de torre y yunque',
-      'El cirro, alto y fino',
-      'El estrato, bajo y uniforme',
-      'El cúmulo pequeño y disperso',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. El cumulonimbo es la nube de tormenta: torre alta, base oscura y yunque arriba.',
-      'Incorrecto. Los cirros anuncian buen tiempo hoy y cambio en uno o dos días.',
-      'Incorrecto. Los estratos traen llovizna y niebla.',
-      'Incorrecto. Los cúmulos pequeños son de buen tiempo.',
-    ],
-    explicacion:
-      'Un cumulonimbo trae rachas fuertes, granizo y rayos. En el mar se rodea, no se atraviesa.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT9',
-  },
-  {
-    id: 'me9-x05',
-    enunciado: 'El barómetro baja 3 hPa en tres horas. ¿Qué indica?',
-    opciones: [
-      'Que el viento va a arreciar y llega mal tiempo',
-      'Que va a hacer calma',
-      'Que mejora el tiempo',
-      'Que no cambia nada',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Un descenso rápido anuncia viento y mal tiempo; una subida lenta, mejoría.',
-      'Incorrecto. La calma es de presión alta y estable.',
-      'Incorrecto. La mejoría se nota cuando el barómetro sube.',
-      'Incorrecto. Un descenso rápido es la señal de alarma clásica.',
-    ],
-    explicacion:
-      'El barómetro es el instrumento más barato y el que más avisa. Anota la presión al salir y compárala cada pocas horas.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT9',
-  },
-  {
-    id: 'me9-x06',
-    enunciado: 'La brisa marina, de día:',
-    opciones: [
-      'Sopla del mar hacia la tierra',
-      'Sopla de la tierra hacia el mar',
-      'Sopla siempre del norte',
-      'No existe en el Mediterráneo',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. De día la tierra se calienta antes y el aire sube: la brisa entra del mar hacia la costa.',
-      'Incorrecto. De la tierra al mar es la brisa terrestre, que sopla de noche.',
-      'Incorrecto. La brisa cambia con el calentamiento, no con el norte.',
-      'Incorrecto. En el Mediterráneo es muy típica en verano.',
-    ],
-    explicacion:
-      'La brisa marina refresca la costa por la tarde y puede llegar a fuerza 4 o 5 en verano. Se retira al atardecer.',
     fuente: 'Material propio basado en el RD 875/2014 · UT9',
   },
 ]

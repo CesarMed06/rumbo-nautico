@@ -154,7 +154,7 @@ export const preguntasCartaNavegacion: Pregunta[] = [
       'Incorrecto. Los centelleos se abrevian Q.',
     ],
     explicacion:
-      'Fl destella sobre fondo oscuro; Oc se oculta sobre fondo iluminado. La diferencia parece pequeña y es muy preguntada.',
+      'Oc son ocultaciones: la luz está encendida la mayor parte del tiempo y se apaga brevemente en cada periodo. Fl son destellos: la luz está apagada la mayor parte del tiempo y brilla un instante. Para recordarlo: el destello se ve como un fogonazo sobre fondo oscuro y la ocultación, como un apagón sobre fondo iluminado.',
     fuente: 'RD 875/2014, UT11',
   },
   {

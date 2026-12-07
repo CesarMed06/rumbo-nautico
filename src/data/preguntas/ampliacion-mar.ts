@@ -400,21 +400,6 @@ export const ampliacionRipa: Pregunta[] = [
 
 export const ampliacionManiobra: Pregunta[] = [
   {
-    id: 'm7-x01',
-    enunciado: 'En un barco con hélice dextrógira, al arrancar avante la popa tiende a:',
-    opciones: ['Irse a estribor', 'Irse a babor', 'Quedarse quieta', 'Levantarse'],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Con la hélice girando a la derecha, al arrancar avante la popa se va a estribor.',
-      'Incorrecto. A babor se va al dar marcha atrás.',
-      'Incorrecto. El barco nunca arranca en línea recta perfecta.',
-      'Incorrecto. La hélice no levanta la popa.',
-    ],
-    explicacion:
-      'Ese desplazamiento de la popa es el efecto de la hélice o «walk», y se usa a favor al atracar.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT7',
-  },
-  {
     id: 'm7-x02',
     enunciado: 'Para atracar, ¿qué viento es el más cómodo?',
     opciones: [
@@ -431,7 +416,7 @@ export const ampliacionManiobra: Pregunta[] = [
       'Incorrecto. Sin viento, la corriente puede ser el problema, y no siempre hay calma.',
     ],
     explicacion:
-      'Con viento de proa se entra más despacio y con control. Con viento de través, se entra rápido y se abarloa.',
+      'Con viento de proa se entra más despacio y con control. Con viento de través el barco deriva de costado: hay que aproximarse con ángulo, corregir con la máquina y contar con que el viento lo pegará al muelle o lo separará de él; esa deriva no tiene nada que ver con la velocidad.',
     fuente: 'Material propio basado en el RD 875/2014 · UT7',
   },
   {

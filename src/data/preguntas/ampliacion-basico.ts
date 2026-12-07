@@ -60,21 +60,6 @@ export const ampliacionAmarre: Pregunta[] = [
     fuente: 'Material propio basado en el RD 875/2014 · UT2',
   },
   {
-    id: 'a2-x03',
-    enunciado: '¿Qué cabo impide que el barco se desplace hacia proa cuando está atracado?',
-    opciones: ['Largo de proa', 'Esprín de proa', 'Través de popa', 'Largo de popa'],
-    correcta: 1,
-    explicaciones: [
-      'Incorrecto. El largo de proa va hacia proa en el muelle y sujeta la proa, pero no impide que avance.',
-      'Correcto. El esprín de proa sale de la proa hacia popa en el muelle y frena el movimiento del barco hacia proa.',
-      'Incorrecto. El través de popa impide que el barco se separe del muelle.',
-      'Incorrecto. El largo de popa sujeta la popa y evita que la proa se abra.',
-    ],
-    explicacion:
-      'Los esprines trabajan en diagonal: el de proa frena el avance, el de popa frena el retroceso.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT2',
-  },
-  {
     id: 'a2-x04',
     enunciado: 'Al fondear, ¿qué longitud de cabo o cadena se debe largar?',
     opciones: [
@@ -132,26 +117,6 @@ export const ampliacionAmarre: Pregunta[] = [
     ],
     explicacion:
       'La vuelta cruzada en ocho reparte la tensión y evita que el cabo se corra. Siempre se deja un chicote suficiente para trabajar.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT2',
-  },
-  {
-    id: 'a2-x07',
-    enunciado: '¿Para qué sirven las defensas de un barco?',
-    opciones: [
-      'Para proteger el casco de los golpes contra el muelle o contra otro barco',
-      'Para frenar el barco en el atraque',
-      'Para sujetar los cabos al noray',
-      'Para tapar los desagües de la cubierta',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Las defensas son almohadillas que se cuelgan del costado para que el casco no roce ni golpee.',
-      'Incorrecto. El barco se frena con el motor y los cabos; las defensas no frenan nada.',
-      'Incorrecto. Los cabos se dan al noray o a la bita.',
-      'Incorrecto. Los desagües se llaman imbornales y no se tapan.',
-    ],
-    explicacion:
-      'Se ponen antes de llegar al muelle, a la altura del roce y bien sujetas, y se recogen al salir para que no arrastren.',
     fuente: 'Material propio basado en el RD 875/2014 · UT2',
   },
   {
@@ -218,26 +183,6 @@ export const ampliacionSeguridad: Pregunta[] = [
     fuente: 'Material propio basado en el RD 875/2014 · UT3',
   },
   {
-    id: 's3-x03',
-    enunciado: 'Una bengala de mano con la fecha de caducidad pasada:',
-    opciones: [
-      'Se puede usar igual, porque solo es una recomendación',
-      'No cuenta como material de seguridad y hay que sustituirla',
-      'Se puede usar si se lanza de día',
-      'Sirve como señal de socorro pero no como material obligatorio',
-    ],
-    correcta: 1,
-    explicaciones: [
-      'Incorrecto. Las fechas no son una recomendación: el material caducado no es válido.',
-      'Correcto. Una bengala caducada no está garantizada y no cuenta como material de seguridad; hay que reponerla.',
-      'Incorrecto. La caducidad no depende de la hora a la que se use.',
-      'Incorrecto. El material caducado no se considera material de seguridad en una inspección.',
-    ],
-    explicacion:
-      'Las bengalas se revisan al empezar la temporada y se sustituyen antes de que caduquen, no el día que hacen falta.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT3',
-  },
-  {
     id: 's3-x04',
     enunciado: 'Se declara un incendio en la zona del motor, con gasóleo ardiendo. ¿Qué se usa?',
     opciones: [
@@ -255,46 +200,6 @@ export const ampliacionSeguridad: Pregunta[] = [
     ],
     explicacion:
       'Primero se corta el combustible y la corriente, y después se ataca el fuego con polvo ABC apuntando a la base de las llamas.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT3',
-  },
-  {
-    id: 's3-x05',
-    enunciado: '¿Qué es una radiobaliza EPIRB?',
-    opciones: [
-      'Un aparato que emite una alerta de socorro por satélite con la posición del barco',
-      'Una radio portátil para hablar con el puerto',
-      'Una boya que marca el lugar del fondeo',
-      'Un reflector de radar para que te vean',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. La EPIRB emite en 406 MHz y avisa por satélite a los servicios de salvamento, con la posición del barco.',
-      'Incorrecto. Para hablar se usa la VHF.',
-      'Incorrecto. Esa boya es el orinque o boyarín del ancla.',
-      'Incorrecto. El reflector de radar es otra cosa y no emite alertas.',
-    ],
-    explicacion:
-      'La radiobaliza se registra a nombre del barco y se activa sola al flotar o a mano. Se prueba solo siguiendo las instrucciones del fabricante.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT3',
-  },
-  {
-    id: 's3-x06',
-    enunciado: 'El aro salvavidas debe llevarse con:',
-    opciones: [
-      'Un cabo para poder lanzarlo y recuperarlo',
-      'Una bengala atada',
-      'Un ancla pequeña',
-      'Nada: se lanza solo',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. El aro se lanza con un cabo, para que la persona lo alcance y para poder recuperarlo.',
-      'Incorrecto. Atar una bengala al aro es peligroso y no es lo reglamentario.',
-      'Incorrecto. El aro no lleva ancla.',
-      'Incorrecto. Sin cabo, el aro se pierde y la persona no puede agarrarse a él desde el barco.',
-    ],
-    explicacion:
-      'Además del cabo, muchos aros llevan luz y silbato, que ayudan de noche y con mar.',
     fuente: 'Material propio basado en el RD 875/2014 · UT3',
   },
   {
@@ -341,46 +246,6 @@ export const ampliacionSeguridad: Pregunta[] = [
 
 export const ampliacionLegislacion: Pregunta[] = [
   {
-    id: 'l4-x01',
-    enunciado: '¿Qué atribuciones tiene el título de Patrón de Embarcaciones de Recreo (PER)?',
-    opciones: [
-      'Hasta 8 metros y 5 millas de la costa',
-      'Hasta 15 metros y 12 millas de la costa',
-      'Hasta 24 metros y 150 millas de la costa',
-      'Sin límite de eslora ni de distancia',
-    ],
-    correcta: 1,
-    explicaciones: [
-      'Incorrecto. Esas son las atribuciones del PNB.',
-      'Correcto. El PER permite mandar embarcaciones de hasta 15 metros y navegar hasta 12 millas de la costa.',
-      'Incorrecto. Esas son las del Patrón de Yate.',
-      'Incorrecto. Sin límite geográfico es el Capitán de Yate.',
-    ],
-    explicacion:
-      'Las tres cifras del PER son 15 metros, 12 millas y navegación nocturna, además de motos náuticas sin límite de potencia.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT4',
-  },
-  {
-    id: 'l4-x02',
-    enunciado: 'El título de Patrón de Navegación Básica (PNB) permite:',
-    opciones: [
-      'Hasta 8 metros de eslora y 5 millas de puerto o abrigo',
-      'Hasta 6 metros y 2 millas de puerto',
-      'Hasta 15 metros y 12 millas de costa',
-      'Navegar de noche sin límite',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. El PNB llega a 8 metros de eslora y 5 millas de puerto o abrigo.',
-      'Incorrecto. Esos límites son de la Licencia de Navegación.',
-      'Incorrecto. Esos son del PER.',
-      'Incorrecto. El PNB no habilita la navegación nocturna.',
-    ],
-    explicacion:
-      'El PNB es el primer título con examen oficial. La Licencia de Navegación se obtiene con un curso, sin examen, y es más limitada.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT4',
-  },
-  {
     id: 'l4-x03',
     enunciado: '¿Qué título permite navegar sin límite geográfico?',
     opciones: ['Patrón de Yate', 'Capitán de Yate', 'PER', 'PNB'],
@@ -393,26 +258,6 @@ export const ampliacionLegislacion: Pregunta[] = [
     ],
     explicacion:
       'Capitán de Yate es el nivel más alto de la náutica de recreo. No confundas «sin límite geográfico» con «sin límite de eslora»: la eslora máxima son 24 metros.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT4',
-  },
-  {
-    id: 'l4-x04',
-    enunciado: '¿Es obligatorio el seguro de responsabilidad civil para un barco de recreo?',
-    opciones: [
-      'Solo si se navega fuera de puerto',
-      'Sí, es obligatorio para navegar',
-      'Solo para barcos de más de 10 metros',
-      'No, es una recomendación',
-    ],
-    correcta: 1,
-    explicaciones: [
-      'Incorrecto. También es obligatorio dentro de puerto y en aguas interiores.',
-      'Correcto. El seguro de responsabilidad civil es obligatorio para las embarcaciones de recreo.',
-      'Incorrecto. No depende de la eslora.',
-      'Incorrecto. No es una recomendación: es una obligación legal.',
-    ],
-    explicacion:
-      'El seguro cubre los daños que causes a terceros: otro barco, el muelle, una persona. Sin él, la sanción y el problema económico son dobles.',
     fuente: 'Material propio basado en el RD 875/2014 · UT4',
   },
   {
@@ -448,26 +293,6 @@ export const ampliacionLegislacion: Pregunta[] = [
     ],
     explicacion:
       'La edad se acredita con el DNI y se comprueba al presentar la documentación del título, no solo en el examen.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT4',
-  },
-  {
-    id: 'l4-x07',
-    enunciado: 'Si un tripulante resulta herido por una maniobra, ¿quién responde?',
-    opciones: [
-      'El patrón, que es el responsable de la seguridad a bordo',
-      'El tripulante herido, siempre',
-      'El fabricante del barco',
-      'Nadie, si fue un accidente',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. El patrón responde de la seguridad de la tripulación y del barco.',
-      'Incorrecto. La culpa no se atribuye automáticamente al herido.',
-      'Incorrecto. El fabricante no responde de una maniobra mal hecha.',
-      'Incorrecto. Un accidente no exime de responsabilidad si hubo negligencia.',
-    ],
-    explicacion:
-      'El patrón decide, organiza y responde. Por eso debe dar instrucciones claras antes de cada maniobra y comprobar que se cumplen.',
     fuente: 'Material propio basado en el RD 875/2014 · UT4',
   },
 ]

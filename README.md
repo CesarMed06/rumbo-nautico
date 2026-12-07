@@ -7,7 +7,7 @@ Web gratuita, sin cuentas y sin anuncios para preparar las titulaciones náutica
 ## Qué incluye
 
 - Teoría completa de las 11 unidades del PER, reutilizada internamente por el PNB.
-- Banco de 203 preguntas con cuatro explicaciones por pregunta.
+- Banco de 179 preguntas con cuatro explicaciones por pregunta.
 - Tests por unidad con progreso independiente para PER y PNB.
 - Simulacros con la distribución y los criterios oficiales del PER, PNB y PER reducido.
 - Archivo de exámenes oficiales de Andalucía (2026 y enlaces a convocatorias anteriores).

@@ -84,26 +84,6 @@ export const preguntasAmarreFondeo: Pregunta[] = [
     fuente: 'Examen oficial PER, Andalucía 2026 · UT2',
   },
   {
-    id: 'a2-5',
-    enunciado: '¿Para qué se usa el nudo de as de guía?',
-    opciones: [
-      'Para unir dos cabos del mismo grosor',
-      'Para hacer una gaza firme en el extremo de un cabo, que no se corre',
-      'Para amarrar un cabo a un poste con dos cotes',
-      'Para sujetar el ancla al molinete',
-    ],
-    correcta: 1,
-    explicaciones: [
-      'Incorrecto. Para unir cabos del mismo grosor está el nudo llano.',
-      'Correcto. El as de guía forma una gaza que aguanta la tensión y se deshace con facilidad.',
-      'Incorrecto. Eso es el ballestrinque.',
-      'Incorrecto. El ancla se une con un grillete, no con un as de guía.',
-    ],
-    explicacion:
-      'El as de guía es el nudo más útil a bordo: sirve para pasar un cabo por una anilla, para izar a una persona o para hacer firme un cabo en un noray.',
-    fuente: 'RD 875/2014, UT2',
-  },
-  {
     id: 'a2-6',
     enunciado: 'El nudo que se hace con dos cotes cruzados y sirve para amarrar un cabo a un poste es el:',
     opciones: ['As de guía', 'Ballestrinque', 'Nudo de escota', 'Nudo llano'],
@@ -132,27 +112,6 @@ export const preguntasAmarreFondeo: Pregunta[] = [
     explicacion:
       'Si los cabos son muy distintos, mejor unir por seno con dos medios nudos o usar un grillete. El nudo de escota es el recurso rápido.',
     fuente: 'RD 875/2014, UT2',
-  },
-  {
-    id: 'a2-8',
-    enunciado:
-      'Fondeas con cabo en un fondo de arena, con buen tiempo. ¿Cuánta línea conviene filar, como referencia?',
-    opciones: [
-      'La misma longitud que la profundidad de fondeo',
-      'El doble de la profundidad de fondeo',
-      'Entre cinco y siete veces la profundidad de fondeo',
-      'Cien metros, sea cual sea la profundidad',
-    ],
-    correcta: 2,
-    explicaciones: [
-      'Incorrecto. Con esa longitud el ancla trabajaría en vertical y garrearía.',
-      'Incorrecto. Es poco para un cabo, que no tiene el peso de la cadena.',
-      'Correcto. Con cabo se fila del orden de cinco a siete veces la profundidad de fondeo; con cadena, de tres a cinco. Con mal tiempo, más.',
-      'Incorrecto. La cantidad depende de la profundidad y de las condiciones, no de una cifra fija.',
-    ],
-    explicacion:
-      'La profundidad de fondeo es la sonda más la altura del punto de salida de la línea sobre el agua. La línea debe quedar tumbada para que el ancla trabaje horizontalmente. Cuanto más viento, más línea y más espacio para girar.',
-    fuente: 'Examen oficial PER, Andalucía 2026 · UT2',
   },
   {
     id: 'a2-9',

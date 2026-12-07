@@ -2,21 +2,6 @@ import type { Pregunta } from './tipos'
 
 export const preguntasBalizamiento: Pregunta[] = [
   {
-    id: 'b5-1',
-    enunciado: 'En la Región de Balizamiento A, una marca lateral de canal principal a babor es de color:',
-    opciones: ['Verde', 'Blanca', 'Roja', 'Amarilla'],
-    correcta: 2,
-    explicaciones: [
-      'Incorrecto. El verde corresponde a estribor en la Región A.',
-      'Incorrecto. El blanco es de las marcas de aguas navegables y de peligro aislado.',
-      'Correcto. En la Región A las marcas de babor son rojas, con forma de cilindro o boya y luz roja.',
-      'Incorrecto. El amarillo identifica las marcas especiales.',
-    ],
-    explicacion:
-      'En la Región A, entrando a puerto: rojo a babor, verde a estribor. Si vienes de vuelta, la interpretación se invierte.',
-    fuente: 'Examen oficial PER, Andalucía 2026 · UT5',
-  },
-  {
     id: 'b5-2',
     enunciado: 'La marca de tope de una marca cardinal Sur es:',
     opciones: [

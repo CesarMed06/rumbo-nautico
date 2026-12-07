@@ -2,66 +2,6 @@ import type { Pregunta } from './tipos'
 
 export const ampliacionBalizamiento: Pregunta[] = [
   {
-    id: 'b5-x01',
-    enunciado: 'Una marca cardinal Norte se reconoce porque:',
-    opciones: [
-      'Sus dos conos negros apuntan hacia arriba',
-      'Sus dos conos negros apuntan hacia abajo',
-      'Los conos están opuestos por las bases',
-      'Los conos están opuestos por los vértices',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. La cardinal Norte lleva dos conos con los vértices hacia arriba y es negra arriba y amarilla abajo.',
-      'Incorrecto. Vértices hacia abajo es la cardinal Sur.',
-      'Incorrecto. Opuestos por las bases es la cardinal Este.',
-      'Incorrecto. Opuestos por los vértices es la cardinal Oeste.',
-    ],
-    explicacion:
-      'Los conos apuntan al agua navegable: arriba, el agua está al norte de la marca. Su luz es blanca y centellea sin parar.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT5',
-  },
-  {
-    id: 'b5-x02',
-    enunciado: 'La marca cardinal Oeste emite:',
-    opciones: [
-      'Nueve centelleos cada 10 o 15 segundos',
-      'Tres centelleos cada 5 o 10 segundos',
-      'Seis centelleos y un destello largo',
-      'Dos destellos cada 5 segundos',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. La Oeste emite grupos de nueve centelleos, como las 9 del reloj.',
-      'Incorrecto. Tres centelleos son de la cardinal Este.',
-      'Incorrecto. Seis más uno largo es la cardinal Sur.',
-      'Incorrecto. Dos destellos son de la marca de peligro aislado.',
-    ],
-    explicacion:
-      'Truco del reloj: 3 en el Este, 6 en el Sur, 9 en el Oeste. La Norte no tiene grupo: centellea sin parar.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT5',
-  },
-  {
-    id: 'b5-x03',
-    enunciado: '¿Cómo es la marca de peligro aislado?',
-    opciones: [
-      'Negra con franjas rojas, dos esferas negras de tope y dos destellos blancos',
-      'Amarilla con aspa amarilla y luz amarilla',
-      'Roja y blanca a franjas verticales, con una esfera roja',
-      'Verde con cono verde y luz verde',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Es negra con franjas rojas, lleva dos esferas negras y emite dos destellos blancos cada 5 segundos.',
-      'Incorrecto. Eso es la marca especial.',
-      'Incorrecto. Eso es la marca de aguas seguras.',
-      'Incorrecto. Eso es una marca lateral de estribor.',
-    ],
-    explicacion:
-      'Se coloca justo encima del peligro: el agua navegable está alrededor de la marca, no de un lado concreto.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT5',
-  },
-  {
     id: 'b5-x04',
     enunciado: 'La marca de aguas seguras tiene:',
     opciones: [
@@ -79,26 +19,6 @@ export const ampliacionBalizamiento: Pregunta[] = [
     ],
     explicacion:
       'Es la típica boya de entrada a puerto o de recalada. Se puede pasar por cualquier lado, pero conviene no acercarse sin motivo.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT5',
-  },
-  {
-    id: 'b5-x05',
-    enunciado: 'Una boya amarilla con un aspa amarilla en el tope es:',
-    opciones: [
-      'Una marca especial: zona de baño, fondeo, cañería o instalación',
-      'Una marca cardinal Este',
-      'Una marca de peligro aislado',
-      'Una marca lateral de babor',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Las amarillas son especiales y señalan zonas marcadas en la carta: baños, fondeos, instalaciones o cañerías.',
-      'Incorrecto. La cardinal Este es negra con franja amarilla y conos opuestos por las bases.',
-      'Incorrecto. El peligro aislado es negro con franjas rojas.',
-      'Incorrecto. La lateral de babor es roja.',
-    ],
-    explicacion:
-      'No todas las boyas amarillas delimitan lo mismo, pero todas avisan de algo: hay que mirar la carta antes de pasar cerca.',
     fuente: 'Material propio basado en el RD 875/2014 · UT5',
   },
   {
@@ -141,21 +61,6 @@ export const ampliacionBalizamiento: Pregunta[] = [
       'Las boyas amarillas de baño no son del sistema IALA, pero obligan igual. Cerca de la orilla se reduce la velocidad y se vigila el agua.',
     fuente: 'Material propio basado en el RD 875/2014 · UT5',
   },
-  {
-    id: 'b5-x08',
-    enunciado: 'Saliendo de puerto hacia el mar, una marca lateral roja debe quedar:',
-    opciones: ['A estribor', 'A babor', 'Justo por la proa', 'Da igual mientras se pase cerca'],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Entrando, el rojo queda a babor; saliendo, se invierte y queda a estribor.',
-      'Incorrecto. A babor queda al entrar a puerto.',
-      'Incorrecto. Una marca no se pasa por la proa: se deja a un costado.',
-      'Incorrecto. El lado no es indiferente: marca el canal navegable.',
-    ],
-    explicacion:
-      'El balizamiento se lee en el sentido de la navegación segura. Si dudas, pregúntate si entras o sales antes de elegir el lado.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT5',
-  },
 ]
 
 export const ampliacionRipa: Pregunta[] = [
@@ -194,26 +99,6 @@ export const ampliacionRipa: Pregunta[] = [
     ],
     explicacion:
       'La luz ayuda, pero lo que decide es la demora: si el otro está por delante de tu través de estribor, cedes tú. Y se maniobra pronto y con claridad: caer a estribor o reducir.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT6',
-  },
-  {
-    id: 'r6-x03',
-    enunciado: 'Un barco alcanza a otro por detrás. ¿Qué debe hacer?',
-    opciones: [
-      'Ceder el paso y apartarse, sea cual sea su tipo',
-      'Pitar para que el otro se aparte',
-      'Mantener rumbo y pasar cerca',
-      'Acelerar para adelantar cuanto antes',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. El que alcanza cede siempre, aunque sea más grande, más rápido o vaya a vela.',
-      'Incorrecto. El alcanzado mantiene rumbo y velocidad; no tiene que apartarse.',
-      'Incorrecto. Pasar cerca del alcanzado es peligroso y contrario al RIPA.',
-      'Incorrecto. Acelerar no da preferencia y aumenta el riesgo.',
-    ],
-    explicacion:
-      'El barco alcanzado mantiene rumbo y velocidad para que el otro pueda maniobrar con previsibilidad.',
     fuente: 'Material propio basado en el RD 875/2014 · UT6',
   },
   {
@@ -274,26 +159,6 @@ export const ampliacionRipa: Pregunta[] = [
     ],
     explicacion:
       'Cada luz de costado se ve desde la proa hasta 22,5 grados por detrás del través. Si ves las dos a la vez, el barco viene de proa.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT6',
-  },
-  {
-    id: 'r6-x07',
-    enunciado: 'Un barco fondeado, de día y de noche, debe mostrar:',
-    opciones: [
-      'De día una bola negra y de noche una luz blanca todo horizonte',
-      'De día y de noche las luces de costado',
-      'De noche dos luces rojas',
-      'Ninguna señal si está fuera del canal',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. De día, bola negra en la proa; de noche, una luz blanca visible 360 grados.',
-      'Incorrecto. Las luces de costado son para barcos en navegación.',
-      'Incorrecto. Las dos rojas son de un barco sin gobierno.',
-      'Incorrecto. El fondeado debe señalizarse siempre.',
-    ],
-    explicacion:
-      'La bola negra y la luz blanca avisan a los demás de que el barco no se mueve y hay que rodearlo.',
     fuente: 'Material propio basado en el RD 875/2014 · UT6',
   },
   {

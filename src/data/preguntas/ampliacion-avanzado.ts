@@ -42,26 +42,6 @@ export const ampliacionEmergencias: Pregunta[] = [
     fuente: 'Material propio basado en el RD 875/2014 · UT8',
   },
   {
-    id: 'e8-x03',
-    enunciado: '¿Cuándo se usa la llamada MAYDAY?',
-    opciones: [
-      'Cuando hay peligro grave e inminente para las personas o el barco',
-      'Cuando se avería el motor pero no hay peligro',
-      'Cuando se avisa de un objeto a la deriva',
-      'Cuando se pide una radio de repuesto',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. MAYDAY es socorro: peligro grave e inminente que exige ayuda inmediata.',
-      'Incorrecto. Una avería sin peligro para las personas es urgencia: PAN PAN.',
-      'Incorrecto. Un aviso a los navegantes es SÉCURITÉ.',
-      'Incorrecto. No es una llamada de socorro.',
-    ],
-    explicacion:
-      'En el MAYDAY se repite la palabra tres veces, se dice el nombre del barco tres veces, la posición, el peligro y las personas a bordo.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT8',
-  },
-  {
     id: 'e8-x04',
     enunciado: 'La llamada PAN PAN se usa cuando:',
     opciones: [
@@ -79,46 +59,6 @@ export const ampliacionEmergencias: Pregunta[] = [
     ],
     explicacion:
       'Mayday = me estoy hundiendo. Pan Pan = tengo un problema y necesito ayuda, pero aún no me ahogo. SÉCURITÉ = aviso para los demás.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT8',
-  },
-  {
-    id: 'e8-x05',
-    enunciado: 'Entra agua por una vía de agua. ¿Cuál es el orden correcto?',
-    opciones: [
-      'Localizar la entrada, taponarla y achicar',
-      'Achicar primero y buscar después',
-      'Abrir las válvulas de fondo para que salga el agua',
-      'Esperar a ver si se para sola',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Se localiza, se tapona con lo que haya y se achica; si no se controla, se pide ayuda y se prepara el abandono.',
-      'Incorrecto. Si no taponas, achicas más despacio de lo que entra.',
-      'Incorrecto. Abrir las válvulas deja entrar más agua.',
-      'Incorrecto. Una vía de agua no se para sola: empeora.',
-    ],
-    explicacion:
-      'Taponar con cuñas, trapos o una defensa puede salvar el barco. Se achica con la bomba de sentina y, si no basta, con cubos.',
-    fuente: 'Material propio basado en el RD 875/2014 · UT8',
-  },
-  {
-    id: 'e8-x06',
-    enunciado: 'Se declara un incendio a bordo. ¿Qué se corta primero?',
-    opciones: [
-      'El combustible y la corriente eléctrica',
-      'El agua dulce',
-      'La radio',
-      'Las luces de navegación',
-    ],
-    correcta: 0,
-    explicaciones: [
-      'Correcto. Cortar combustible y corriente quita alimento al fuego y evita una explosión o un cortocircuito.',
-      'Incorrecto. El agua dulce no alimenta el fuego.',
-      'Incorrecto. La radio hay que dejarla encendida para pedir ayuda.',
-      'Incorrecto. Las luces no son el problema.',
-    ],
-    explicacion:
-      'Después se usa el extintor en la base de las llamas y se cierran puertas y escotillas para quitar aire al fuego.',
     fuente: 'Material propio basado en el RD 875/2014 · UT8',
   },
   {

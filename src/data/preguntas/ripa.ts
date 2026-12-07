@@ -85,27 +85,6 @@ export const preguntasRipa: Pregunta[] = [
     fuente: 'RIPA, regla 27 · RD 875/2014, UT6',
   },
   {
-    id: 'r6-5',
-    enunciado:
-      'En una situación de cruce entre dos buques de propulsión mecánica, con riesgo de abordaje:',
-    opciones: [
-      'El que alcanza se aparta',
-      'Los dos caen a estribor',
-      'El que tiene al otro por su costado de babor se aparta',
-      'El que tiene al otro por su costado de estribor se aparta',
-    ],
-    correcta: 3,
-    explicaciones: [
-      'Incorrecto. Eso es un alcance, no un cruce.',
-      'Incorrecto. Caer a estribor los dos es para la vuelta encontrada.',
-      'Incorrecto. Si el otro está por tu babor, sigues a rumbo y velocidad.',
-      'Correcto. El buque que ve al otro por su estribor cede el paso y, si es posible, pasa por la popa del otro.',
-    ],
-    explicacion:
-      'Antes de aplicar la regla del cruce hay que descartar alcance y vuelta encontrada: son situaciones distintas con reglas distintas.',
-    fuente: 'Examen oficial PER, Andalucía 2026 · UT6',
-  },
-  {
     id: 'r6-6',
     enunciado: 'Un velero navega a vela y además con el motor en marcha. A efectos del RIPA:',
     opciones: [
@@ -200,27 +179,6 @@ export const preguntasRipa: Pregunta[] = [
     explicacion:
       'El cruce perpendicular reduce el tiempo dentro de la vía y hace tu rumbo previsible para los buques que circulan por ella.',
     fuente: 'Examen oficial PER, Andalucía 2026 · UT6',
-  },
-  {
-    id: 'r6-11',
-    enunciado:
-      'Dos buques de vela navegan por la misma banda, con el viento por el mismo costado. ¿Quién se aparta?',
-    opciones: [
-      'El que está a sotavento',
-      'El que está a barlovento',
-      'El que va más rápido',
-      'El que lleva más eslora',
-    ],
-    correcta: 1,
-    explicaciones: [
-      'Incorrecto. El de sotavento sigue a rumbo.',
-      'Correcto. Cuando van por la misma banda, el buque que está a barlovento se mantiene apartado del que está a sotavento.',
-      'Incorrecto. La velocidad no decide la preferencia.',
-      'Incorrecto. La eslora no decide la preferencia entre veleros.',
-    ],
-    explicacion:
-      'Barlovento es el lado de donde viene el viento. El de barlovento tiene más facilidad para maniobrar y por eso cede.',
-    fuente: 'RD 875/2014, UT6',
   },
   {
     id: 'r6-12',

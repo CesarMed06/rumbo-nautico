@@ -115,7 +115,7 @@ export const preguntasEmergencias: Pregunta[] = [
       'Incorrecto. Se abandona solo si el barco se va a perder; antes hay que intentar controlarlo y pedir ayuda.',
     ],
     explicacion:
-      'Una vía de agua se combate achicando y tapando. Mientras se trabaja, se avisa por radio y se prepara el material de salvamento.',
+      'Una vía de agua se combate achicando sin parar y taponando la entrada en cuanto se localiza: por un agujero pequeño pueden entrar más litros por minuto de los que la bomba alcanza a sacar. Mientras se trabaja, se avisa por radio y se prepara el material de salvamento.',
     fuente: 'RD 875/2014, UT8',
   },
   {

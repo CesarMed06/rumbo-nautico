@@ -76,7 +76,7 @@ export const preguntasRipa: Pregunta[] = [
     correcta: 1,
     explicaciones: [
       'Incorrecto. La eslora reducida no le exime: la excepción de los buques pequeños de la regla 27 no se aplica a los dedicados a operaciones de buceo.',
-      'Correcto. Es un buque con capacidad de maniobra restringida: tres luces todo horizonte en vertical, roja la superior y la inferior y blanca la central.',
+      'Correcto. Las operaciones de buceo lo convierten en buque con capacidad de maniobra restringida: la naturaleza del trabajo limita su maniobra aunque el barco funcione bien. Lleva tres luces todo horizonte en vertical, roja la superior y la inferior y blanca la central.',
       'Incorrecto. La linterna blanca es el recurso de los buques pequeños que no pueden exhibir sus luces, pero no cubre a los dedicados al buceo.',
       'Incorrecto. Las luces de tope son de los buques a motor en navegación.',
     ],

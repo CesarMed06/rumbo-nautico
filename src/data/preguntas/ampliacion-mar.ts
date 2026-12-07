@@ -271,14 +271,14 @@ export const ampliacionManiobra: Pregunta[] = [
       'El viento de proa, que frena el barco',
       'El viento de través',
       'El viento de popa',
-      'El viento en calma',
+      'El viento racheado y fuerte, de cualquier dirección',
     ],
     correcta: 0,
     explicaciones: [
       'Correcto. El viento de proa frena el barco y ayuda a mantener el rumbo al acercarse al muelle.',
       'Incorrecto. El de través empuja el barco contra o lejos del muelle y complica la maniobra.',
       'Incorrecto. El de popa acelera el barco y cuesta frenar.',
-      'Incorrecto. Sin viento, la corriente puede ser el problema, y no siempre hay calma.',
+      'Incorrecto. Las rachas fuertes descontrolan el barco justo al tocar el muelle, vengan de donde vengan.',
     ],
     explicacion:
       'Con viento de proa se entra más despacio y con control. Con viento de través el barco deriva de costado: hay que aproximarse con ángulo, corregir con la máquina y contar con que el viento lo pegará al muelle o lo separará de él; esa deriva no tiene nada que ver con la velocidad.',

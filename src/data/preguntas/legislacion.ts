@@ -13,8 +13,8 @@ export const preguntasLegislacion: Pregunta[] = [
     correcta: 1,
     explicaciones: [
       'Incorrecto. Esas son las atribuciones del PNB.',
-      'Correcto. El PER habilita para gobernar embarcaciones de hasta 15 metros de eslora y navegar hasta 12 millas de la costa.',
-      'Incorrecto. Esas son las del Patrón de Yate.',
+      'Correcto. Son las atribuciones básicas del PER: hasta 15 metros de eslora y 12 millas de la costa. Con las complementarias se amplía a 24 metros a motor.',
+      'Incorrecto. Esas son las del Capitán de Yate: 24 metros sin límite geográfico. El Patrón de Yate también llega a 24 metros, pero solo hasta 150 millas.',
       'Incorrecto. Eso no existe en la náutica de recreo: el Capitán de Yate está limitado a 24 metros.',
     ],
     explicacion:

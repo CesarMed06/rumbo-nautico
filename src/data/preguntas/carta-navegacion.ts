@@ -134,7 +134,7 @@ export const preguntasCartaNavegacion: Pregunta[] = [
     correcta: 1,
     explicaciones: [
       'Incorrecto. Sumar te aleja del rumbo verdadero.',
-      'Correcto. Ra = Rv − Ct = 90 − 6 = 84º.',
+      'Correcto. Ra = Rv − Ct = 90 − 6 = 84º: al rumbo verdadero se le resta la corrección total.',
       'Incorrecto. Hay que corregir la aguja.',
       'Incorrecto. 6º es la corrección, no el rumbo.',
     ],

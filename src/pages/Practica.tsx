@@ -53,7 +53,7 @@ export default function Practica() {
         volverTo={`/titulacion/${titulacion}`}
         volverTexto="Ver el temario"
         descripcion={`Preguntas al azar del temario del ${titulacion.toUpperCase()}, sin decirte de qué unidad vienen. Elige cuántas quieres, cómo corregirlas y si prefieres evitar las que ya has visto. Hay ${total} preguntas en este banco.`}
-        guardarComo="practica"
+        guardarComo={`practica-${titulacion}`}
         cantidades={[10, 20, 30, 50]}
         titulacion={titulacion}
         ambito="practica"

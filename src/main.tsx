@@ -32,19 +32,38 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         document.body.appendChild(aviso)
       }
 
-      if (registro.waiting && navigator.serviceWorker.controller) {
-        mostrarAviso(registro.waiting)
+      const vigilar = (trabajador: ServiceWorker | null) => {
+        if (!trabajador) return
+        const avisar = () => {
+          if (trabajador.state === 'installed' && navigator.serviceWorker.controller) {
+            mostrarAviso(trabajador)
+          }
+        }
+        avisar()
+        trabajador.addEventListener('statechange', avisar)
       }
 
-      registro.addEventListener('updatefound', () => {
-        const nuevo = registro.installing
-        if (!nuevo) return
-        nuevo.addEventListener('statechange', () => {
-          if (nuevo.state === 'installed' && navigator.serviceWorker.controller) {
-            mostrarAviso(nuevo)
-          }
-        })
-      })
+      const comprobarEspera = () => {
+        if (registro.waiting && navigator.serviceWorker.controller) mostrarAviso(registro.waiting)
+      }
+
+      vigilar(registro.installing)
+      vigilar(registro.waiting)
+      registro.addEventListener('updatefound', () => vigilar(registro.installing))
+      setTimeout(comprobarEspera, 2500)
+      setTimeout(comprobarEspera, 6000)
+
+      const comprobarActualizacion = () => {
+        if (document.visibilityState !== 'visible') return
+        registro
+          .update()
+          .then(() => {
+            vigilar(registro.installing)
+            vigilar(registro.waiting)
+          })
+          .catch(() => {})
+      }
+      document.addEventListener('visibilitychange', comprobarActualizacion)
 
       let recargando = false
       navigator.serviceWorker.addEventListener('controllerchange', () => {

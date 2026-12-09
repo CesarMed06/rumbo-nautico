@@ -205,16 +205,13 @@ export function leerResultado(clave: string): Resultado | null {
     leer(`nautema:test:${clave}`) ?? (clave.startsWith('per:') ? leer(`rumbo:test:${clave.slice(4)}`) : null)
   if (!guardado) return null
   try {
-    const resultado = JSON.parse(guardado) as Resultado
-    if (
-      !resultado ||
-      typeof resultado.aciertos !== 'number' ||
-      typeof resultado.total !== 'number' ||
-      resultado.total <= 0
-    ) {
-      return null
-    }
-    return resultado
+    const resultado = JSON.parse(guardado) as Record<string, unknown>
+    const total = enteroEnRango(resultado.total, 1, MAXIMO_POR_INTENTO)
+    if (total === null) return null
+    const aciertos = enteroEnRango(resultado.aciertos, 0, total)
+    if (aciertos === null) return null
+    if (typeof resultado.fecha !== 'string' || resultado.fecha.length === 0) return null
+    return { aciertos, total, fecha: resultado.fecha }
   } catch {
     return null
   }

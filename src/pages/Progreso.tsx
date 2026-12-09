@@ -165,7 +165,9 @@ export default function Progreso() {
           <div className="panel-progreso">
             <div>
               <strong>{intentos}</strong>
-              <span>intentos de {titulacion.toUpperCase()}</span>
+              <span>
+                {intentos === 1 ? 'intento' : 'intentos'} de {titulacion.toUpperCase()}
+              </span>
             </div>
             <div>
               <strong>{media} %</strong>

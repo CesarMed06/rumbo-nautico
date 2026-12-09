@@ -118,7 +118,7 @@ export default function Layout() {
         </div>
       </nav>
 
-      <main id="contenido" className="contenedor principal">
+      <main id="contenido" className="contenedor principal" tabIndex={-1}>
         <Outlet />
       </main>
 

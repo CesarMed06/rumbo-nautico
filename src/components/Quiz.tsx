@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Pregunta } from '../data/preguntas/tipos'
 import { guardarResultado, leerResultado, registrarIntento } from '../services/progreso'
-import { leerRecientes, prepararPreguntas, recordarVistas } from '../services/tests'
+import { esPreguntaValida, leerRecientes, prepararPreguntas, recordarVistas } from '../services/tests'
 import Miga from './Miga'
 
 type Modo = 'inmediato' | 'final'
@@ -48,7 +48,7 @@ function duracion(segundos: number) {
   return resto === 0 ? `${minutos} min` : `${minutos} min ${resto} s`
 }
 
-function leerSesion(clave: string): Sesion | null {
+function leerSesion(clave: string, banco: Pregunta[]): Sesion | null {
   try {
     const bruto = localStorage.getItem(clave)
     if (!bruto) return null
@@ -60,6 +60,42 @@ function leerSesion(clave: string): Sesion | null {
       !Array.isArray(datos.respuestas) ||
       !Array.isArray(datos.comprobadas) ||
       !Array.isArray(datos.marcadas)
+    ) {
+      return null
+    }
+    const total = datos.activas.length
+    if (new Set(datos.activas.map((pregunta) => pregunta.id)).size !== total) return null
+    const ids = new Set(banco.map((pregunta) => pregunta.id))
+    if (!datos.activas.every((pregunta) => esPreguntaValida(pregunta) && ids.has(pregunta.id))) {
+      return null
+    }
+    if (
+      datos.respuestas.length !== total ||
+      datos.comprobadas.length !== total ||
+      datos.marcadas.length !== total
+    ) {
+      return null
+    }
+    if (
+      !datos.respuestas.every(
+        (valor) =>
+          valor === null ||
+          (typeof valor === 'number' && Number.isInteger(valor) && valor >= 0 && valor < 4)
+      ) ||
+      !datos.comprobadas.every((valor) => typeof valor === 'boolean') ||
+      !datos.marcadas.every((valor) => typeof valor === 'boolean')
+    ) {
+      return null
+    }
+    if (
+      !Number.isInteger(datos.indice) ||
+      datos.indice < 0 ||
+      datos.indice >= total ||
+      (datos.modo !== 'inmediato' && datos.modo !== 'final') ||
+      typeof datos.cuenta !== 'boolean' ||
+      typeof datos.inicioMs !== 'number' ||
+      !Number.isFinite(datos.inicioMs) ||
+      datos.inicioMs <= 0
     ) {
       return null
     }
@@ -120,7 +156,7 @@ export default function Quiz({
   const [inicioMs, setInicioMs] = useState(0)
   const [segundos, setSegundos] = useState(0)
   const [sesionGuardada, setSesionGuardada] = useState<Sesion | null>(() =>
-    guardarComo ? leerSesion(`nautema:sesion:${guardarComo}`) : null
+    guardarComo ? leerSesion(`nautema:sesion:${guardarComo}`, preguntas) : null
   )
   const registrado = useRef(false)
   const mejor = guardarComo ? leerResultado(guardarComo) : null
@@ -140,6 +176,33 @@ export default function Quiz({
     0
   )
   const falladas = activas.filter((p, i) => respuestas[i] !== p.correcta)
+
+  useEffect(() => {
+    if (!confirmarFin) return
+    const dialogo = document.querySelector<HTMLElement>('.dialogo')
+    if (!dialogo) return
+    const enfocables = Array.from(
+      dialogo.querySelectorAll<HTMLElement>('button:not(:disabled), [href], input, select, textarea')
+    )
+    const primero = enfocables[0]
+    const ultimo = enfocables[enfocables.length - 1]
+    const manejar = (evento: KeyboardEvent) => {
+      if (evento.key === 'Escape') {
+        setConfirmarFin(false)
+        return
+      }
+      if (evento.key !== 'Tab' || !primero || !ultimo) return
+      if (evento.shiftKey && document.activeElement === primero) {
+        evento.preventDefault()
+        ultimo.focus()
+      } else if (!evento.shiftKey && document.activeElement === ultimo) {
+        evento.preventDefault()
+        primero.focus()
+      }
+    }
+    document.addEventListener('keydown', manejar)
+    return () => document.removeEventListener('keydown', manejar)
+  }, [confirmarFin])
 
   useEffect(() => {
     if (!claveSesion || !empezado || terminado || activas.length === 0) return
@@ -663,7 +726,11 @@ export default function Quiz({
               <button className="boton" onClick={finalizar}>
                 Sí, ver el resultado
               </button>
-              <button className="boton-secundario" onClick={() => setConfirmarFin(false)}>
+              <button
+                className="boton-secundario"
+                autoFocus
+                onClick={() => setConfirmarFin(false)}
+              >
                 Seguir contestando
               </button>
             </div>

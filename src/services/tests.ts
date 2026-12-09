@@ -21,6 +21,28 @@ export function mezclarOpciones(pregunta: Pregunta): Pregunta {
   }
 }
 
+export function esPreguntaValida(valor: unknown): valor is Pregunta {
+  if (!valor || typeof valor !== 'object') return false
+  const pregunta = valor as Record<string, unknown>
+  return (
+    typeof pregunta.id === 'string' &&
+    pregunta.id.length > 0 &&
+    typeof pregunta.enunciado === 'string' &&
+    Array.isArray(pregunta.opciones) &&
+    pregunta.opciones.length === 4 &&
+    pregunta.opciones.every((opcion) => typeof opcion === 'string') &&
+    Array.isArray(pregunta.explicaciones) &&
+    pregunta.explicaciones.length === 4 &&
+    pregunta.explicaciones.every((explicacion) => typeof explicacion === 'string') &&
+    typeof pregunta.correcta === 'number' &&
+    Number.isInteger(pregunta.correcta) &&
+    pregunta.correcta >= 0 &&
+    pregunta.correcta < pregunta.opciones.length &&
+    typeof pregunta.explicacion === 'string' &&
+    typeof pregunta.fuente === 'string'
+  )
+}
+
 export function prepararPreguntas(base: Pregunta[], cuantas: number, mezclar: boolean): Pregunta[] {
   if (!mezclar) return base.slice(0, cuantas)
   return barajar(base).slice(0, cuantas).map(mezclarOpciones)

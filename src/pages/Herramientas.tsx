@@ -213,6 +213,7 @@ function CorreccionTotal() {
               placeholder="3"
             />
             <select
+              aria-label="Signo de la declinación"
               value={signoDeclinacion}
               onChange={(evento) => setSignoDeclinacion(evento.target.value as Signo)}
             >
@@ -231,6 +232,7 @@ function CorreccionTotal() {
               placeholder="1"
             />
             <select
+              aria-label="Signo del desvío"
               value={signoDesvio}
               onChange={(evento) => setSignoDesvio(evento.target.value as Signo)}
             >

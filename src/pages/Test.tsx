@@ -16,6 +16,7 @@ export default function Test({ titulacionId = 'per' }: { titulacionId?: string }
 
   return (
     <Quiz
+      key={id}
       preguntas={preguntas}
       nombre={unidad.nombre}
       emoji={unidad.emoji}

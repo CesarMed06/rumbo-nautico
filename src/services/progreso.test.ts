@@ -66,6 +66,23 @@ describe('mejores marcas', () => {
     localStorage.setItem('nautema:historial:v2', '{esto tampoco')
     expect(leerHistorial()).toEqual([])
   })
+
+  it('descarta marcas con aciertos o totales imposibles', () => {
+    localStorage.setItem(
+      'nautema:test:per:seguridad',
+      JSON.stringify({ aciertos: 99, total: 10, fecha: '2026-01-01' })
+    )
+    expect(leerResultado('per:seguridad')).toBeNull()
+
+    localStorage.setItem(
+      'nautema:test:per:seguridad',
+      JSON.stringify({ aciertos: 0, total: 0, fecha: '2026-01-01' })
+    )
+    expect(leerResultado('per:seguridad')).toBeNull()
+
+    localStorage.setItem('nautema:test:per:seguridad', JSON.stringify({ aciertos: 8, total: 10 }))
+    expect(leerResultado('per:seguridad')).toBeNull()
+  })
 })
 
 describe('historial', () => {

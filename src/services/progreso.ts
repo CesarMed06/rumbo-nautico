@@ -49,6 +49,9 @@ const PREFIJOS_COPIA = [
   'nautema:simulacro:',
   'nautema:sesion:',
   'nautema:recientes:',
+  'nautema:favoritos:',
+  'nautema:repaso:',
+  'nautema:plan:',
   'rumbo:test:',
 ]
 

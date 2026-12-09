@@ -146,6 +146,14 @@ export default function Home() {
             </p>
             <span className="tarjeta-accion">Ver mi progreso →</span>
           </Link>
+          <Link className="tarjeta" to="/repaso">
+            <h3>🔁 Repaso y favoritas</h3>
+            <p>
+              Vuelve a las preguntas que fallaste y guarda las que quieras repasar. Con un plan
+              sencillo según la fecha de tu examen.
+            </p>
+            <span className="tarjeta-accion">Abrir el repaso →</span>
+          </Link>
           <Link className="tarjeta" to="/glosario">
             <h3>📖 Glosario</h3>
             <p>Definiciones claras de los términos que más se repiten en el temario y los exámenes.</p>

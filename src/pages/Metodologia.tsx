@@ -64,7 +64,7 @@ export default function Metodologia() {
         <ul className="lista-teoria">
           <li>No hay cuentas, registro obligatorio ni inicio de sesión.</li>
           <li>No hay publicidad ni analítica de terceros dentro de la aplicación.</li>
-          <li>El progreso, las mejores marcas y las sesiones se guardan en el localStorage de tu navegador.</li>
+          <li>El progreso, las mejores marcas, las sesiones, las favoritas y el plan de estudio se guardan en el localStorage de tu navegador.</li>
           <li>Puedes descargar una copia y restaurarla en otro navegador cuando quieras.</li>
           <li>Borrar los datos del navegador borra el progreso si no tienes copia.</li>
           <li>El alojamiento puede registrar metadatos técnicos de las peticiones, como cualquier web.</li>
@@ -78,10 +78,10 @@ export default function Metodologia() {
       <section className="teoria">
         <h2>Licencias</h2>
         <p>
-          Propuesta: <strong>MIT</strong> para el código y <strong>CC BY-NC-SA 4.0</strong> para el
-          contenido original (teoría, preguntas y explicaciones). La licencia MIT permite reutilizar
-          el código con atribución. La licencia CC BY-NC-SA permite compartir y adaptar el contenido
-          sin uso comercial, con atribución y con la misma licencia.
+          El código usa <strong>MIT</strong> y el contenido original (teoría, preguntas y
+          explicaciones) usa <strong>CC BY-NC-SA 4.0</strong>. La licencia MIT permite reutilizar el
+          código con atribución. La licencia CC BY-NC-SA permite compartir y adaptar el contenido sin
+          uso comercial, con atribución y con la misma licencia.
         </p>
         <p>
           Los documentos oficiales enlazados no están cubiertos por estas licencias: pertenecen a sus

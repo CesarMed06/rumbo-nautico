@@ -154,6 +154,9 @@ export default function Progreso() {
             <Link className="boton-secundario" to="/practica">
               Práctica libre
             </Link>
+            <Link className="boton-secundario" to="/repaso">
+              Repaso y favoritas
+            </Link>
           </div>
         </div>
       ) : (
@@ -257,6 +260,9 @@ export default function Progreso() {
           <div className="acciones">
             <Link className="boton" to="/practica">
               Seguir practicando
+            </Link>
+            <Link className="boton-secundario" to="/repaso">
+              Repaso y favoritas
             </Link>
           </div>
         </>

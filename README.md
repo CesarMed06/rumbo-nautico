@@ -12,12 +12,13 @@ Web gratuita, sin cuentas y sin anuncios para preparar las titulaciones náutica
 - Tests por unidad con progreso independiente para cada titulación.
 - Simulacros con la distribución y los criterios del RD 875/2014: PER, PNB, prueba complementaria del PER, y los módulos genérico y de navegación de PY y CY.
 - Archivo nacional de exámenes: 19 territorios, con enlace al archivo oficial, cobertura y estado de cada comunidad.
-- Documentos detallados de Andalucía 2026, con cuestionario, plantilla y plantillas rectificadas.
+- Documentos detallados de Andalucía, Galicia, Canarias y Ceuta, con cuestionario, plantilla y correcciones cuando la administración las publica.
 - Guía de atribuciones: vela, ampliación a 24 metros, radio, habilitaciones anejas y PPER.
 - Directorio de registros oficiales de escuelas y federaciones, sin inventar centros.
 - Glosario náutico y buscador global de teoría, preguntas y términos.
+- Preguntas favoritas, repaso espaciado de fallos y plan de estudio según la fecha del examen.
 - Práctica libre configurable, historial de intentos y estadísticas locales.
-- Historial separado por titulación y copia de seguridad completa.
+- Historial separado por titulación y copia de seguridad completa, incluidas las favoritas y el plan.
 - Tests con navegación entre preguntas, marcado para revisar y sesión recuperable.
 - Simulacros con reloj por fecha límite real, aunque se cierre la pestaña.
 - Calculadoras de navegación y corrección total, con validación y tests de signos E/W.

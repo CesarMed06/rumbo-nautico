@@ -8,6 +8,7 @@ const fijos: Record<string, string> = {
   '/': BASE,
   '/practica': `Práctica libre · ${BASE}`,
   '/progreso': `Mi progreso · ${BASE}`,
+  '/repaso': `Repaso y favoritas · ${BASE}`,
   '/herramientas': `Herramientas de navegación · ${BASE}`,
   '/historico': `Exámenes oficiales · ${BASE}`,
   '/atribuciones': `Atribuciones y formación adicional · ${BASE}`,

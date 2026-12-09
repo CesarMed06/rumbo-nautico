@@ -137,6 +137,7 @@ export default function Layout() {
           </p>
           <p className="pie-enlaces">
             <Link to="/buscar">Buscar</Link> · <Link to="/glosario">Glosario</Link> ·{' '}
+            <Link to="/repaso">Repaso y favoritas</Link> ·{' '}
             <Link to="/metodologia">Metodología, fuentes y privacidad</Link>
           </p>
         </div>

@@ -13,6 +13,7 @@ const rutas = [
   '/metodologia',
   '/herramientas',
   '/progreso',
+  '/repaso',
   '/titulacion/py',
   '/simulacro/py-generico',
 ]

@@ -34,6 +34,15 @@ test('el simulacro de PY usa el módulo genérico y su reloj', async ({ page }) 
   await expect(page.getByText(/Pregunta 1 de 20/)).toBeVisible()
 })
 
+test('guarda una pregunta favorita y la recupera en repaso', async ({ page }) => {
+  await page.goto('/per/unidad/nomenclatura/test')
+  await page.getByRole('button', { name: 'Empezar el test' }).click()
+  await page.getByRole('button', { name: /Guardar favorita/ }).click()
+  await expect(page.getByRole('button', { name: /En favoritas/ })).toBeVisible()
+  await page.goto('/repaso')
+  await expect(page.getByRole('button', { name: /Practicar las 1 favoritas/ })).toBeVisible()
+})
+
 test('el archivo nacional filtra por comunidad y muestra su estado', async ({ page }) => {
   await page.goto('/historico')
   await expect(page.getByRole('heading', { name: /Archivo por comunidad/ })).toBeVisible()

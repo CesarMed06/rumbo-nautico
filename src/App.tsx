@@ -17,6 +17,7 @@ const Escuelas = lazy(() => import('./pages/Escuelas'))
 const Glosario = lazy(() => import('./pages/Glosario'))
 const Buscar = lazy(() => import('./pages/Buscar'))
 const Metodologia = lazy(() => import('./pages/Metodologia'))
+const Repaso = lazy(() => import('./pages/Repaso'))
 const NoEncontrada = lazy(() => import('./pages/NoEncontrada'))
 
 export default function App() {
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/metodologia" element={<Metodologia />} />
           <Route path="/herramientas" element={<Herramientas />} />
           <Route path="/progreso" element={<Progreso />} />
+          <Route path="/repaso" element={<Repaso />} />
           <Route path="*" element={<NoEncontrada />} />
         </Route>
       </Routes>

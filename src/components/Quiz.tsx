@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import type { Pregunta } from '../data/preguntas/tipos'
+import { alternarFavorito, esFavorito } from '../services/favoritos'
 import { guardarResultado, leerResultado, registrarIntento } from '../services/progreso'
+import { anotarResultado } from '../services/repaso'
 import { esPreguntaValida, leerRecientes, prepararPreguntas, recordarVistas } from '../services/tests'
 import Miga from './Miga'
 
 type Modo = 'inmediato' | 'final'
 type Paso = { texto: string; to?: string }
-type Ambito = 'test' | 'practica'
+type Ambito = 'test' | 'practica' | 'repaso'
 
 type Sesion = {
   activas: Pregunta[]
@@ -39,6 +41,7 @@ type Props = {
   ambito?: Ambito
   unidadId?: string
   evitarRecientes?: boolean
+  onSalir?: () => void
 }
 
 function duracion(segundos: number) {
@@ -137,6 +140,7 @@ export default function Quiz({
   ambito = 'test',
   unidadId,
   evitarRecientes = true,
+  onSalir,
 }: Props) {
   const [activas, setActivas] = useState(preguntas)
   const [empezado, setEmpezado] = useState(false)
@@ -153,6 +157,7 @@ export default function Quiz({
   const [marcadas, setMarcadas] = useState<boolean[]>([])
   const [terminado, setTerminado] = useState(false)
   const [confirmarFin, setConfirmarFin] = useState(false)
+  const [favorita, setFavorita] = useState(false)
   const [inicioMs, setInicioMs] = useState(0)
   const [segundos, setSegundos] = useState(0)
   const [sesionGuardada, setSesionGuardada] = useState<Sesion | null>(() =>
@@ -177,6 +182,10 @@ export default function Quiz({
     0
   )
   const falladas = activas.filter((p, i) => respuestas[i] !== p.correcta)
+
+  useEffect(() => {
+    setFavorita(pregunta ? esFavorito(pregunta.id) : false)
+  }, [indice, pregunta?.id])
 
   useEffect(() => {
     if (!confirmarFin) return
@@ -326,6 +335,10 @@ export default function Quiz({
       preguntas: activas.map((p) => p.id),
       respuestas: [...respuestas],
     })
+    anotarResultado(
+      falladas.map((p) => p.id),
+      activas.filter((p, i) => respuestas[i] === p.correcta).map((p) => p.id)
+    )
     if (claveSesion) borrarSesion(claveSesion)
     setConfirmarFin(false)
     setTerminado(true)
@@ -356,6 +369,11 @@ export default function Quiz({
     const copia = [...marcadas]
     copia[indice] = !copia[indice]
     setMarcadas(copia)
+  }
+
+  function alternarGuardada() {
+    if (!pregunta) return
+    setFavorita(alternarFavorito(pregunta.id))
   }
 
   function irA(posicion: number) {
@@ -688,7 +706,10 @@ export default function Quiz({
         <button className="boton-secundario" aria-pressed={marcadas[indice]} onClick={marcar}>
           {marcadas[indice] ? '★ Marcada' : '☆ Marcar para revisar'}
         </button>
-        <Link className="boton-secundario" to={volverTo}>
+        <button className="boton-secundario" aria-pressed={favorita} onClick={alternarGuardada}>
+          {favorita ? '★ En favoritas' : '☆ Guardar favorita'}
+        </button>
+        <Link className="boton-secundario" to={volverTo} onClick={onSalir}>
           {volverTexto}
         </Link>
       </div>

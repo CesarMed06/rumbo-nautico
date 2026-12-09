@@ -379,12 +379,12 @@ export const preguntasNomenclatura: Pregunta[] = [
     explicaciones: [
       'Correcto. El arganeo es la anilla del ancla donde se une la línea de fondeo.',
       'Incorrecto. Las puntas que agarran el fondo son las uñas o patas.',
-      'Incorrecto. El brazo del ancla es la caña.',
+      'Incorrecto. Los brazos salen de la cruz hacia las uñas; la caña va del arganeo a la cruz.',
       'Incorrecto. La cadena es la línea de fondeo, no una parte del ancla.',
     ],
     explicacion:
-      'El ancla sin cepo tiene tres partes: arganeo, caña y uñas. Entre el arganeo y la cadena va el grillete de unión.',
-    fuente: 'RD 875/2014, UT1.3',
+      'En un ancla sin cepo, la caña va del arganeo a la cruz y los brazos salen de la cruz hasta las uñas. Entre el arganeo y la cadena va el grillete de unión.',
+    fuente: 'RD 875/2014, UT1.3; Junta de Andalucía, Marinero Pescador (2020), 1.7.1',
   },
   {
     id: 'n26',

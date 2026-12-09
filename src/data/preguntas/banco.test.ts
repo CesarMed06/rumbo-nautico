@@ -39,6 +39,16 @@ describe('banco de preguntas', () => {
     expect(pregunta?.explicaciones[pregunta.correcta]).toContain('sopla desde tierra')
   })
 
+  it('n25 distingue la caña de los brazos del ancla', () => {
+    const ancla = todasLasPreguntas.find((item) => item.id === 'n25')
+    expect(ancla).toBeDefined()
+    const brazos = ancla!.opciones.findIndex((opcion) => opcion.startsWith('El brazo'))
+    expect(brazos).toBeGreaterThanOrEqual(0)
+    expect(ancla!.explicaciones[brazos]).toContain('brazos salen de la cruz')
+    expect(ancla!.explicaciones[brazos]).not.toContain('brazo del ancla es la caña')
+    expect(ancla!.explicacion).toContain('la caña va del arganeo a la cruz')
+  })
+
   it('mantiene corregidas la sentina y la longitud de fondeo', () => {
     const sentina = todasLasPreguntas.find((item) => item.id === 'n24')
     expect(sentina?.explicacion).toContain('bombas de achique')

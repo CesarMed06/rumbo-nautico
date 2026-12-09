@@ -40,6 +40,7 @@ export default defineConfig({
   server: opcionesHost,
   preview: opcionesHost,
   test: {
+    exclude: ['**/node_modules/**', '**/dist/**', 'e2e/**'],
     alias: {
       // Vitest corre en Node, donde react-dom/server no expone renderToReadableStream.
       'react-dom/server': 'react-dom/server.browser',

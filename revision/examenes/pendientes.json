@@ -1,5 +1,638 @@
 {
   "version": 1,
   "actualizado": "2026-12-09",
-  "documentos": []
+  "documentos": [
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://www.transportes.gob.es/recursos_mfom/paginabasica/recursos/solicitud_revision_examen_titulos_de_recreo_8.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/fechas_convocatorias_examenes_recreo_2026_y_plazos_de_matricula.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados-examenes-recreo_noviembre-2026.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas-respuestas-examenes_noviembre-2026.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_junio_2026.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuestas_examenes_junio_2026.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_abril_2026.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/plantillas_respuestas_abril_2026.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/modificacion_plantilla_respuestas_examenes_per_-_pnb_02_y_04_abril_2026_vi.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_noviembre_2025.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilla_respuestas_noviembre_2025.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/enunciados_examenes_junio_2025.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/plantilla_respuestas_examenes_junio_2025.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_abril_2025.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas-examenes_abril-2025_(rev-1).pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion-plantilla-respuestas-examenes-per---pnb-02-y-04_abril-2025_vi.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/enunciados_examenes_recreo_noviembre_2024.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/plantillas_examenes_noviembre_2024.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/enunciados_examenes_titulos_recreo_junio_2024.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/plantillas_respuestas_examenes_titulos_recreo_junio_2024.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_titulos_recreo_abril_2024.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuestas_examenes_titulos_recreo_abril_2024.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_noviembre_2023.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuesta_examenes_recreo_noviembre_2023.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_junio_2023_1.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examen_junio_2023.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_abril_2023.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes_abril_2023_rev_2_0.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion_plantilla_respuestas_examenes_abril_2023_0.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_convocatoria_de_diciembre_2022.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilla_de_respuestas_examenes_convocatoria_de_diciembre_2022.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion_plantilla_respuestas_examen_py_y_cy_diciembre_2022.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_octubre_2022.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_octubre_2022.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_junio_2022.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes_recreo_junio_2022_rev2.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_abril_2022.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes_abril_2022_v1.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_diciembre_2021.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/1._plantillas_examenes_diciembre_2021_v1.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion_plantilla_respuestas_examen_py_diciembre_2021.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_octubre_2021.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuestas_examenes_octubre_2021.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_titulos_recreo_julio_2021.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuesta_julio_2021.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_correccion_dgmm_25_abril_2021_rev.2_0.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_dgmm_25_abril_2021.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_correccion_dgmm_25_abril_2021_rev.1.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_febrero_2021.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuesta_febrero_2021.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_diciembre_2020_v1.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/respuestas_examenes_recreo_diciembre_2020.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/2020_01_24_plantillas_definitivas_diciembre_2019.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_050719.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_corregidas_050719.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesderecreoabril2019.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillasperypnb.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_de_examenes_convocatoria_diciembre_2018.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilla_de_respuestas_convocatoria_diciembre_2018.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_convocatoria_de_octubre_de_2018.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_de_respuestas_convocatoria_octubre_2018.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriajunio2018.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillasderespuestasconvocatoriajunio2018.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriaabril2018.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriaabril2018.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriadiciembre2017_0.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriadiciembre2017_0.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriaoctubre2017_0_0.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriaoctubre2017_0_0.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriajunio2017.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriajunio2017.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriamarzo2017.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriamarzo2017.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/EnunciadosyplantillasderespuestasMadridjuniode2016.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes_junio_2016.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/Enunciadosexamenesabril2016.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    },
+    {
+      "fuenteId": "dgmm",
+      "fuenteNombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillasrecreoabril2016.pdf",
+      "detectado": "2026-12-09",
+      "estado": "pendiente",
+      "nota": "Documento nuevo detectado. Revisar antes de proponer preguntas."
+    }
+  ]
 }

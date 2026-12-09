@@ -7,35 +7,35 @@
       "url": "https://www.juntadeandalucia.es/organismos/culturaydeporte/areas/deporte/formacion-investigacion-innovacion/titulaciones-nauticas/paginas/cuestionarios-examenes.html",
       "hash": "b3d0fbd42698502b",
       "pdfs": [],
-      "comprobado": "2026-12-09T16:59:56.662Z"
+      "comprobado": "2026-12-09T18:28:06.193Z"
     },
     "murcia": {
       "nombre": "Murcia · histórico de exámenes",
       "url": "https://www.carm.es/web/pagina?IDCONTENIDO=74737&IDTIPO=100&RASTRO=c394$m8859,12137,9503",
-      "hash": "ba8c33e24fc305b2",
+      "hash": "2f374e8cc2b923d8",
       "pdfs": [],
-      "comprobado": "2026-12-09T16:59:57.701Z"
+      "comprobado": "2026-12-09T18:28:06.532Z"
     },
     "cataluna": {
       "nombre": "Cataluña · exámenes y soluciones",
       "url": "https://agricultura.gencat.cat/ca/ambits/nautica-busseig/nautica-esbarjo/consultar-notes-examens/examens-solucions/index.html",
       "hash": "59becf764cf8c01e",
       "pdfs": [],
-      "comprobado": "2026-12-09T16:59:58.006Z"
+      "comprobado": "2026-12-09T18:28:06.667Z"
     },
     "baleares": {
       "nombre": "Illes Balears · exámenes resueltos",
       "url": "https://www.caib.es/sites/transportmaritim/es/material_examenes/",
       "hash": "360bc98b1fdf9705",
       "pdfs": [],
-      "comprobado": "2026-12-09T16:59:58.833Z"
+      "comprobado": "2026-12-09T18:28:07.813Z"
     },
     "valencia": {
       "nombre": "Comunitat Valenciana · plantillas",
       "url": "https://mediambient.gva.es/es/web/actividades-nauticas/titulos-de-embarcaciones/examenes/convocatorias-y-resultados/plantillas-de-examenes",
       "hash": "d79d1c9bb60ab69e",
       "pdfs": [],
-      "comprobado": "2026-12-09T16:59:59.955Z"
+      "comprobado": "2026-12-09T18:28:08.864Z"
     },
     "asturias": {
       "nombre": "Asturias · modelos de exámenes",
@@ -85,7 +85,7 @@
         "https://mar.xunta.gal/sites/default/files/informacion_alumnado/2026-09/08-09-26-PEL-Exame-e-folla-de-respostas-Ribeira.pdf",
         "https://mar.xunta.gal/sites/default/files/informacion_alumnado/2026-09/09-09-26-P-Iate-Exame-e-folla-de-respostas-Ribeira.pdf"
       ],
-      "comprobado": "2026-12-09T17:00:11.178Z"
+      "comprobado": "2026-12-09T18:28:20.080Z"
     },
     "cantabria": {
       "nombre": "Cantabria · trámite de exámenes",
@@ -99,7 +99,7 @@
       "url": "https://www.euskadi.eus/titulaciones-nauticas-deportivas-2026/web01-tramite/es",
       "hash": "f25e88501f7fd158",
       "pdfs": [],
-      "comprobado": "2026-12-09T17:00:23.081Z"
+      "comprobado": "2026-12-09T18:28:31.853Z"
     },
     "canarias": {
       "nombre": "Canarias · titulaciones náuticas",
@@ -174,14 +174,94 @@
         "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Lista-de-calificaciones-provisionales-examen-PER-GC.pdf",
         "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Lista-de-calificaciones-provisionales-examen-PNB-GC.pdf"
       ],
-      "comprobado": "2026-12-09T17:00:24.315Z"
+      "comprobado": "2026-12-09T18:28:33.310Z"
     },
     "dgmm": {
       "nombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
       "url": "https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo",
-      "hash": null,
-      "pdfs": [],
-      "comprobado": null
+      "hash": "394cc2ae969a8a80",
+      "pdfs": [
+        "https://www.transportes.gob.es/recursos_mfom/paginabasica/recursos/solicitud_revision_examen_titulos_de_recreo_8.pdf",
+        "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/fechas_convocatorias_examenes_recreo_2026_y_plazos_de_matricula.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados-examenes-recreo_noviembre-2026.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas-respuestas-examenes_noviembre-2026.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_junio_2026.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuestas_examenes_junio_2026.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_abril_2026.pdf",
+        "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/plantillas_respuestas_abril_2026.pdf",
+        "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/modificacion_plantilla_respuestas_examenes_per_-_pnb_02_y_04_abril_2026_vi.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_noviembre_2025.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilla_respuestas_noviembre_2025.pdf",
+        "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/enunciados_examenes_junio_2025.pdf",
+        "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/plantilla_respuestas_examenes_junio_2025.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_abril_2025.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas-examenes_abril-2025_(rev-1).pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion-plantilla-respuestas-examenes-per---pnb-02-y-04_abril-2025_vi.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/enunciados_examenes_recreo_noviembre_2024.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/plantillas_examenes_noviembre_2024.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/enunciados_examenes_titulos_recreo_junio_2024.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/plantillas_respuestas_examenes_titulos_recreo_junio_2024.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_titulos_recreo_abril_2024.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuestas_examenes_titulos_recreo_abril_2024.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_noviembre_2023.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuesta_examenes_recreo_noviembre_2023.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_junio_2023_1.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examen_junio_2023.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_abril_2023.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes_abril_2023_rev_2_0.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion_plantilla_respuestas_examenes_abril_2023_0.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_convocatoria_de_diciembre_2022.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilla_de_respuestas_examenes_convocatoria_de_diciembre_2022.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion_plantilla_respuestas_examen_py_y_cy_diciembre_2022.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_octubre_2022.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_octubre_2022.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_junio_2022.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes_recreo_junio_2022_rev2.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_abril_2022.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes_abril_2022_v1.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_diciembre_2021.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/1._plantillas_examenes_diciembre_2021_v1.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion_plantilla_respuestas_examen_py_diciembre_2021.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_octubre_2021.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuestas_examenes_octubre_2021.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_titulos_recreo_julio_2021.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuesta_julio_2021.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_correccion_dgmm_25_abril_2021_rev.2_0.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_dgmm_25_abril_2021.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_correccion_dgmm_25_abril_2021_rev.1.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_febrero_2021.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuesta_febrero_2021.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_diciembre_2020_v1.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/respuestas_examenes_recreo_diciembre_2020.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/2020_01_24_plantillas_definitivas_diciembre_2019.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_050719.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_corregidas_050719.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesderecreoabril2019.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillasperypnb.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_de_examenes_convocatoria_diciembre_2018.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilla_de_respuestas_convocatoria_diciembre_2018.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_convocatoria_de_octubre_de_2018.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_de_respuestas_convocatoria_octubre_2018.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriajunio2018.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillasderespuestasconvocatoriajunio2018.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriaabril2018.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriaabril2018.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriadiciembre2017_0.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriadiciembre2017_0.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriaoctubre2017_0_0.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriaoctubre2017_0_0.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriajunio2017.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriajunio2017.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciadosexamenesconvocatoriamarzo2017.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilladerespuestasconvocatoriamarzo2017.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/EnunciadosyplantillasderespuestasMadridjuniode2016.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_examenes_junio_2016.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/Enunciadosexamenesabril2016.pdf",
+        "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillasrecreoabril2016.pdf"
+      ],
+      "comprobado": "2026-12-09T18:28:33.340Z"
     },
     "ceuta": {
       "nombre": "Ceuta · convocatorias",
@@ -194,7 +274,7 @@
         "https://icdceuta.es/wp-content/uploads/2026/11/SOL_PER_MODELO_B_21_NOVIEMBRE_2026_CEUTA.pdf",
         "https://icdceuta.es/wp-content/uploads/2026/11/SOLUCIONES_PNB_21_NOVIEMBRE_2026_CEUTA.pdf"
       ],
-      "comprobado": "2026-12-09T17:00:26.017Z"
+      "comprobado": "2026-12-09T18:28:35.096Z"
     },
     "melilla": {
       "nombre": "Melilla · titulaciones náuticas",

@@ -23,6 +23,14 @@ import {
   ampliacionTeoriaNavegacion,
   ampliacionCartaNavegacion,
 } from './ampliacion-avanzado'
+import { preguntasPySeguridad } from './py-seguridad'
+import { preguntasPyMeteorologia } from './py-meteorologia'
+import { preguntasPyTeoriaNavegacion } from './py-teoria-navegacion'
+import { preguntasPyCarta } from './py-carta'
+import { preguntasCyMeteorologia } from './cy-meteorologia'
+import { preguntasCyIngles } from './cy-ingles'
+import { preguntasCyTeoriaNavegacion } from './cy-teoria-navegacion'
+import { preguntasCyCalculo } from './cy-calculo'
 
 const porUnidad: Record<string, Pregunta[]> = {
   nomenclatura: [...preguntasNomenclatura, ...ampliacionNomenclatura],
@@ -36,6 +44,14 @@ const porUnidad: Record<string, Pregunta[]> = {
   meteorologia: [...preguntasMeteorologia, ...ampliacionMeteorologia],
   'teoria-navegacion': [...preguntasTeoriaNavegacion, ...ampliacionTeoriaNavegacion],
   'carta-navegacion': [...preguntasCartaNavegacion, ...ampliacionCartaNavegacion],
+  'py-gen-seguridad': preguntasPySeguridad,
+  'py-gen-meteorologia': preguntasPyMeteorologia,
+  'py-nav-teoria': preguntasPyTeoriaNavegacion,
+  'py-nav-carta': preguntasPyCarta,
+  'cy-gen-meteorologia': preguntasCyMeteorologia,
+  'cy-gen-ingles': preguntasCyIngles,
+  'cy-nav-teoria': preguntasCyTeoriaNavegacion,
+  'cy-nav-calculo': preguntasCyCalculo,
 }
 
 export const preguntasPorUnidad: Record<string, Pregunta[]> = porUnidad

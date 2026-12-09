@@ -4,9 +4,9 @@ import { TOTAL_PREGUNTAS } from './contador'
 import { mezclarOpciones } from '../../services/tests'
 
 describe('banco de preguntas', () => {
-  it('tiene al menos 179 preguntas y el contador de la portada coincide', () => {
+  it('tiene al menos 275 preguntas y el contador de la portada coincide', () => {
     expect(totalPreguntas).toBe(todasLasPreguntas.length)
-    expect(totalPreguntas).toBeGreaterThanOrEqual(179)
+    expect(totalPreguntas).toBeGreaterThanOrEqual(275)
     expect(TOTAL_PREGUNTAS).toBe(totalPreguntas)
   })
 

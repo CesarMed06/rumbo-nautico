@@ -1,7 +1,7 @@
 import type { UnidadContenido } from './tipos'
 
 // Cada unidad se carga solo cuando se abre: la portada y el resto de rutas no
-// descargan las once unidades completas.
+// descargan el temario completo.
 export const cargadoresUnidad: Record<string, () => Promise<UnidadContenido>> = {
   nomenclatura: () => import('./nomenclatura').then((modulo) => modulo.unidadNomenclatura),
   'amarre-fondeo': () => import('./amarre-fondeo').then((modulo) => modulo.unidadAmarreFondeo),
@@ -16,4 +16,16 @@ export const cargadoresUnidad: Record<string, () => Promise<UnidadContenido>> = 
     import('./teoria-navegacion').then((modulo) => modulo.unidadTeoriaNavegacion),
   'carta-navegacion': () =>
     import('./carta-navegacion').then((modulo) => modulo.unidadCartaNavegacion),
+  'py-gen-seguridad': () => import('./py-seguridad').then((modulo) => modulo.unidadPySeguridad),
+  'py-gen-meteorologia': () =>
+    import('./py-meteorologia').then((modulo) => modulo.unidadPyMeteorologia),
+  'py-nav-teoria': () =>
+    import('./py-teoria-navegacion').then((modulo) => modulo.unidadPyTeoriaNavegacion),
+  'py-nav-carta': () => import('./py-carta').then((modulo) => modulo.unidadPyCarta),
+  'cy-gen-meteorologia': () =>
+    import('./cy-meteorologia').then((modulo) => modulo.unidadCyMeteorologia),
+  'cy-gen-ingles': () => import('./cy-ingles').then((modulo) => modulo.unidadCyIngles),
+  'cy-nav-teoria': () =>
+    import('./cy-teoria-navegacion').then((modulo) => modulo.unidadCyTeoriaNavegacion),
+  'cy-nav-calculo': () => import('./cy-calculo').then((modulo) => modulo.unidadCyCalculo),
 }

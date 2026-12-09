@@ -1,0 +1,56 @@
+name: Vigilancia de exámenes
+
+on:
+  schedule:
+    - cron: '15 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Recuperar las huellas de la última pasada
+        uses: actions/cache@v4
+        with:
+          path: normativa/examenes-estado.json
+          key: examenes-estado-${{ github.run_id }}
+          restore-keys: |
+            examenes-estado-
+
+      - name: Revisar portales oficiales
+        id: vigilancia
+        run: node scripts/vigilar-examenes.mjs --actualizar
+
+      - name: Abrir una incidencia si hay cambios
+        if: steps.vigilancia.outputs.cambios != '0' || steps.vigilancia.outputs.errores != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Vigilancia de exámenes: revisar cambios del $(date +%F)"
+          if gh issue list --state open --search "$titulo in:title" --json number --jq 'length' | grep -q '^0$'; then
+            gh issue create \
+              --title "$titulo" \
+              --body-file revision/examenes/informe.md || true
+          else
+            echo "Ya hay una incidencia abierta para esta revisión."
+          fi
+
+      - name: Guardar el informe como artefacto
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informe-examenes
+          path: |
+            revision/examenes/informe.md
+            revision/examenes/pendientes.json
+          if-no-files-found: ignore

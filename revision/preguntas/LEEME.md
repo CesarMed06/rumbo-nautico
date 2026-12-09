@@ -15,8 +15,8 @@ Aquí se preparan las preguntas nuevas antes de que lleguen al banco. Nada de es
 | Campo | Contenido |
 | --- | --- |
 | `id` | Único, en minúsculas, números y guiones. No puede coincidir con una pregunta publicada. |
-| `unidadId` | Una de las 11 unidades del temario (`nomenclatura`, `ripa`…). |
-| `titulaciones` | Lista con `per` y/o `pnb`. |
+| `unidadId` | Una unidad de cualquiera de las cinco titulaciones (`nomenclatura`, `ripa`, `py-nav-carta`, `cy-gen-ingles`…). |
+| `titulaciones` | Lista con `per`, `pnb`, `py` y/o `cy`. |
 | `enunciado` | La pregunta, con sus opciones. |
 | `opciones` | Cuatro respuestas distintas. |
 | `correcta` | Índice de 0 a 3 de la opción correcta. |

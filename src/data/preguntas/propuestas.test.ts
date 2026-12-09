@@ -2,10 +2,12 @@ import { describe, expect, it } from 'vitest'
 import propuestas from '../../../revision/preguntas/propuestas.json'
 import { validarPropuestas } from './propuestas'
 import { todasLasPreguntas } from './index'
-import { unidadesPer } from '../per'
+import { titulaciones } from '../titulaciones'
 
 const contexto = {
-  unidades: unidadesPer.map((unidad) => unidad.id),
+  unidades: titulaciones.flatMap((titulo) =>
+    titulo.modulos.flatMap((modulo) => modulo.unidades.map((unidad) => unidad.id))
+  ),
   idsDelBanco: new Set(todasLasPreguntas.map((pregunta) => pregunta.id)),
 }
 

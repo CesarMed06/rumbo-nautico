@@ -211,12 +211,12 @@ export function validarBanco(preguntas: Pregunta[]): InformeBanco {
 
 export function validarCobertura(
   porUnidad: Record<string, Pregunta[]>,
-  unidadesPer: string[],
+  unidadesConocidas: string[],
   unidadesPnb: string[]
 ): Problema[] {
   const problemas: Problema[] = []
 
-  for (const unidad of unidadesPer) {
+  for (const unidad of unidadesConocidas) {
     const total = porUnidad[unidad]?.length ?? 0
     if (total === 0) {
       problemas.push({ id: unidad, regla: 'unidad-vacia', detalle: 'La unidad no tiene preguntas.' })
@@ -224,7 +224,7 @@ export function validarCobertura(
   }
 
   for (const unidad of Object.keys(porUnidad)) {
-    if (!unidadesPer.includes(unidad)) {
+    if (!unidadesConocidas.includes(unidad)) {
       problemas.push({
         id: unidad,
         regla: 'unidad-desconocida',
@@ -234,7 +234,7 @@ export function validarCobertura(
   }
 
   for (const unidad of unidadesPnb) {
-    if (!unidadesPer.includes(unidad)) {
+    if (!unidadesConocidas.includes(unidad)) {
       problemas.push({
         id: unidad,
         regla: 'pnb-desconocida',

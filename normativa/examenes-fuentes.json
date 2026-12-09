@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-09",
+  "fuentes": [
+    {
+      "id": "andalucia",
+      "nombre": "Andalucía · cuestionarios y soluciones",
+      "url": "https://www.juntadeandalucia.es/organismos/culturaydeporte/areas/deporte/formacion-investigacion-innovacion/titulaciones-nauticas/paginas/cuestionarios-examenes.html"
+    },
+    {
+      "id": "murcia",
+      "nombre": "Murcia · histórico de exámenes",
+      "url": "https://www.carm.es/web/pagina?IDCONTENIDO=74737&IDTIPO=100&RASTRO=c394$m8859,12137,9503"
+    },
+    {
+      "id": "cataluna",
+      "nombre": "Cataluña · exámenes y soluciones",
+      "url": "https://agricultura.gencat.cat/ca/ambits/nautica-busseig/nautica-esbarjo/consultar-notes-examens/examens-solucions/index.html"
+    },
+    {
+      "id": "baleares",
+      "nombre": "Illes Balears · exámenes resueltos",
+      "url": "https://www.caib.es/sites/transportmaritim/es/material_examenes/"
+    },
+    {
+      "id": "valencia",
+      "nombre": "Comunitat Valenciana · plantillas",
+      "url": "https://mediambient.gva.es/es/web/actividades-nauticas/titulos-de-embarcaciones/examenes/convocatorias-y-resultados/plantillas-de-examenes"
+    },
+    {
+      "id": "asturias",
+      "nombre": "Asturias · modelos de exámenes",
+      "url": "https://pesca.asturias.es/modelos-de-ex%C3%A1menes"
+    },
+    {
+      "id": "galicia",
+      "nombre": "Galicia · titulaciones de recreo",
+      "url": "https://mar.xunta.gal/es/formacion/informacion-del-alumnado/titulaciones-de-recreo"
+    },
+    {
+      "id": "cantabria",
+      "nombre": "Cantabria · trámite de exámenes",
+      "url": "https://sede.cantabria.es/sede/catalogo-de-tramites/tramite/participacion-en-los-examenes-para-la-obtencion-de-titulaciones-para-el-gobierno-de-embarcaciones-de-recreo/422"
+    },
+    {
+      "id": "euskadi",
+      "nombre": "País Vasco · plantillas 2026",
+      "url": "https://www.euskadi.eus/titulaciones-nauticas-deportivas-2026/web01-tramite/es"
+    },
+    {
+      "id": "canarias",
+      "nombre": "Canarias · titulaciones náuticas",
+      "url": "https://www.gobiernodecanarias.org/pesca/temas/titulaciones-nauticas/"
+    },
+    {
+      "id": "dgmm",
+      "nombre": "Dirección General de la Marina Mercante · exámenes y plantillas",
+      "url": "https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo"
+    },
+    {
+      "id": "ceuta",
+      "nombre": "Ceuta · convocatorias",
+      "url": "https://icdceuta.es/titulaciones-nauticas/titulaciones-nauticas-convocatorias"
+    },
+    {
+      "id": "melilla",
+      "nombre": "Melilla · titulaciones náuticas",
+      "url": "https://melillaciudaddeldeporte.es/titulaciones-nauticas"
+    }
+  ]
+}

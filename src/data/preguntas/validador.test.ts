@@ -3,8 +3,7 @@ import { preguntasPorUnidad, todasLasPreguntas, totalPreguntas } from './index'
 import { TOTAL_PREGUNTAS } from './contador'
 import { validarBanco, validarCobertura } from './validador'
 import type { Pregunta } from './tipos'
-import { unidadesPer } from '../per'
-import { unidadesPnb } from '../titulaciones'
+import { titulaciones, unidadesPnb } from '../titulaciones'
 
 const base: Pregunta = {
   id: 'prueba-1',
@@ -38,12 +37,11 @@ describe('banco publicado', () => {
     expect(informe.errores.map((problema) => `${problema.id}: ${problema.detalle}`)).toEqual([])
   })
 
-  it('cubre las once unidades del PER y las seis del PNB', () => {
-    const problemas = validarCobertura(
-      preguntasPorUnidad,
-      unidadesPer.map((unidad) => unidad.id),
-      unidadesPnb
+  it('cubre todas las unidades de las cinco titulaciones', () => {
+    const unidades = titulaciones.flatMap((titulo) =>
+      titulo.modulos.flatMap((modulo) => modulo.unidades.map((unidad) => unidad.id))
     )
+    const problemas = validarCobertura(preguntasPorUnidad, unidades, unidadesPnb)
     expect(problemas.map((problema) => `${problema.id}: ${problema.detalle}`)).toEqual([])
   })
 

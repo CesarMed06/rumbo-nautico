@@ -13,7 +13,7 @@ export type Propuesta = Pregunta & {
 }
 
 const ESTADOS: EstadoPropuesta[] = ['pendiente', 'revisada', 'aprobada']
-const TITULACIONES = ['per', 'pnb']
+const TITULACIONES = ['per', 'pnb', 'py', 'cy']
 const MAXIMO_PROPUESTAS = 500
 
 export function validarPropuestas(
@@ -80,7 +80,7 @@ export function validarPropuestas(
       problemas.push({
         id,
         regla: 'titulaciones',
-        detalle: 'Indica al menos una titulación: per o pnb.',
+        detalle: 'Indica al menos una titulación: per, pnb, py o cy.',
       })
     }
 

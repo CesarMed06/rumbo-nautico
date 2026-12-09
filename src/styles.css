@@ -1166,10 +1166,43 @@ section[id],
 
   .fila-cabecera {
     padding: 0.7rem 0;
+    gap: 0.5rem;
   }
 
   .controles {
-    gap: 0.5rem;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  .tamano {
+    gap: 0.3rem;
+  }
+
+  .tamano-etiqueta {
+    display: none;
+  }
+
+  .tamano button,
+  .boton-tema {
+    min-height: 2.3rem;
+    padding: 0 0.45rem;
+    font-size: 0.82rem;
+  }
+
+  .nav-principal .nav-fila {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+  }
+
+  .nav-principal .nav-fila::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-principal a {
+    white-space: nowrap;
   }
 }
 
@@ -1311,7 +1344,7 @@ section[id],
   align-items: center;
   justify-content: center;
   padding: 1.2rem;
-  z-index: 50;
+  z-index: 70;
 }
 
 .dialogo {

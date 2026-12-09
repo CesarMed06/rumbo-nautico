@@ -12,7 +12,7 @@ export default function Test({ titulacionId = 'per' }: { titulacionId?: string }
   if (!id || !preguntas || !unidad) return <NoEncontrada />
 
   const titulo = tituloDe(titulacionId)
-  const corto = titulacionId === 'pnb' ? 'PNB' : 'PER'
+  const corto = titulo?.corto ?? titulacionId.toUpperCase()
 
   return (
     <Quiz

@@ -154,6 +154,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
   const [resultado, setResultado] = useState<ReturnType<typeof corregirExamen> | null>(null)
   const [guardado, setGuardado] = useState<Guardado | null>(() => leerGuardado(examen))
   const terminado = useRef(false)
+  const disparadorDialogo = useRef<HTMLElement | null>(null)
   const destino = examen.titulacionId === 'per-reducido' ? 'per' : examen.titulacionId
 
   const total = examen.bloques.reduce((suma, bloque) => suma + bloque.preguntas, 0)
@@ -166,6 +167,16 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
       ]}
     />
   )
+
+  function abrirConfirmacion() {
+    disparadorDialogo.current = document.activeElement as HTMLElement | null
+    setConfirmar(true)
+  }
+
+  function cerrarConfirmacion() {
+    setConfirmar(false)
+    requestAnimationFrame(() => disparadorDialogo.current?.focus())
+  }
 
   function empezar() {
     const lista = generarExamen(examen)
@@ -243,7 +254,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
     const ultimo = enfocables[enfocables.length - 1]
     const manejar = (evento: KeyboardEvent) => {
       if (evento.key === 'Escape') {
-        setConfirmar(false)
+        cerrarConfirmacion()
         return
       }
       if (evento.key !== 'Tab' || !primero || !ultimo) return
@@ -339,7 +350,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
         </div>
 
         <h2>Cómo se reparten las preguntas</h2>
-        <div className="tabla-scroll">
+        <div className="tabla-scroll" tabIndex={0}>
           <table className="tabla-examen">
             <thead>
               <tr>
@@ -425,7 +436,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
         )}
 
         <h2>Fallos por unidad</h2>
-        <div className="tabla-scroll">
+        <div className="tabla-scroll" tabIndex={0}>
           <table className="tabla-examen">
             <thead>
               <tr>
@@ -587,7 +598,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
             Siguiente →
           </button>
         ) : (
-          <button className="boton" onClick={() => setConfirmar(true)}>
+          <button className="boton" onClick={abrirConfirmacion}>
             Entregar el examen
           </button>
         )}
@@ -620,7 +631,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
       </div>
 
       <div className="acciones">
-        <button className="boton-secundario" onClick={() => setConfirmar(true)}>
+        <button className="boton-secundario" onClick={abrirConfirmacion}>
           Entregar ahora
         </button>
       </div>
@@ -655,7 +666,7 @@ function SimulacroExamen({ examen }: { examen: ExamenOficial }) {
               <button
                 className="boton-secundario"
                 autoFocus
-                onClick={() => setConfirmar(false)}
+                onClick={cerrarConfirmacion}
               >
                 Seguir haciendo el examen
               </button>

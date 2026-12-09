@@ -159,6 +159,7 @@ export default function Quiz({
     guardarComo ? leerSesion(`nautema:sesion:${guardarComo}`, preguntas) : null
   )
   const registrado = useRef(false)
+  const disparadorDialogo = useRef<HTMLElement | null>(null)
   const mejor = guardarComo ? leerResultado(guardarComo) : null
   const claveSesion = guardarComo ? `nautema:sesion:${guardarComo}` : null
 
@@ -188,7 +189,7 @@ export default function Quiz({
     const ultimo = enfocables[enfocables.length - 1]
     const manejar = (evento: KeyboardEvent) => {
       if (evento.key === 'Escape') {
-        setConfirmarFin(false)
+        cerrarConfirmacion()
         return
       }
       if (evento.key !== 'Tab' || !primero || !ultimo) return
@@ -277,6 +278,16 @@ export default function Quiz({
     setSesionGuardada(null)
   }
 
+  function abrirConfirmacion() {
+    disparadorDialogo.current = document.activeElement as HTMLElement | null
+    setConfirmarFin(true)
+  }
+
+  function cerrarConfirmacion() {
+    setConfirmarFin(false)
+    requestAnimationFrame(() => disparadorDialogo.current?.focus())
+  }
+
   function elegir(opcion: number) {
     if (comprobada) return
     const copia = [...respuestas]
@@ -324,7 +335,7 @@ export default function Quiz({
   function siguiente() {
     if (indice === activas.length - 1) {
       if (respuestas.some((valor) => valor === null)) {
-        setConfirmarFin(true)
+        abrirConfirmacion()
         return
       }
       finalizar()
@@ -729,7 +740,7 @@ export default function Quiz({
               <button
                 className="boton-secundario"
                 autoFocus
-                onClick={() => setConfirmarFin(false)}
+                onClick={cerrarConfirmacion}
               >
                 Seguir contestando
               </button>

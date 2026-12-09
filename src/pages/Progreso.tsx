@@ -11,7 +11,7 @@ import {
 import type { Intento } from '../services/progreso'
 import { unidadesDe } from '../data/titulaciones'
 
-type Titulacion = 'per' | 'pnb'
+type Titulacion = 'per' | 'pnb' | 'py' | 'cy'
 
 function fecha(iso: string) {
   return new Date(iso).toLocaleString('es-ES', {
@@ -122,20 +122,16 @@ export default function Progreso() {
       </p>
 
       <div className="chips" role="group" aria-label="Titulación del progreso">
-        <button
-          className="chip"
-          aria-pressed={titulacion === 'per'}
-          onClick={() => setTitulacion('per')}
-        >
-          PER
-        </button>
-        <button
-          className="chip"
-          aria-pressed={titulacion === 'pnb'}
-          onClick={() => setTitulacion('pnb')}
-        >
-          PNB
-        </button>
+        {(['per', 'pnb', 'py', 'cy'] as Titulacion[]).map((opcion) => (
+          <button
+            key={opcion}
+            className="chip"
+            aria-pressed={titulacion === opcion}
+            onClick={() => setTitulacion(opcion)}
+          >
+            {opcion.toUpperCase()}
+          </button>
+        ))}
       </div>
 
       {mensaje && (
@@ -229,7 +225,7 @@ export default function Progreso() {
           </ul>
 
           <h2>Últimos intentos</h2>
-          <div className="tabla-scroll">
+          <div className="tabla-scroll" tabIndex={0}>
             <table className="tabla-examen">
               <thead>
                 <tr>
@@ -276,7 +272,7 @@ export default function Progreso() {
             y se restauran al importarla. Aquí tienes los {archivadosFiltrados.length} de{' '}
             {titulacion.toUpperCase()}.
           </p>
-          <div className="tabla-scroll">
+          <div className="tabla-scroll" tabIndex={0}>
             <table className="tabla-examen">
               <thead>
                 <tr>

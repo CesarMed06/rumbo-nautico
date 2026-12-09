@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { titulaciones, titulacionDisponible } from '../data/titulaciones'
+import { estadoTitulacion, titulaciones } from '../data/titulaciones'
 import { TOTAL_PREGUNTAS } from '../data/preguntas/contador'
 
 export default function Home() {
@@ -9,9 +9,9 @@ export default function Home() {
         <p className="etiqueta-portada">NAUTEMA · Academia Náutica Digital</p>
         <h1>Aprende náutica. Navega con criterio.</h1>
         <p className="entrada">
-          Teoría clara, {TOTAL_PREGUNTAS} preguntas con la explicación de cada respuesta, simulacros
-          con formato oficial y exámenes históricos de la Junta de Andalucía. Gratis, sin cuenta y
-          sin anuncios.
+          De la Licencia de Navegación a Capitán de Yate: teoría clara, {TOTAL_PREGUNTAS} preguntas
+          con la explicación de cada respuesta, simulacros con formato oficial y un archivo de
+          exámenes de toda España. Gratis, sin cuenta y sin anuncios.
         </p>
         <div className="acciones">
           <a className="boton" href="#titulos">
@@ -20,43 +20,38 @@ export default function Home() {
           <Link className="boton-secundario" to="/practica">
             Practicar al azar
           </Link>
+          <Link className="boton-secundario" to="/buscar">
+            Buscar en todo el temario
+          </Link>
         </div>
       </section>
 
       <section id="titulos">
         <h2>¿Qué título quieres preparar?</h2>
         <p className="nota">
-          El PER y el PNB están disponibles completos. Los títulos superiores se incorporarán con
-          contenido verificado, no con material inventado.
+          Cinco titulaciones con teoría y progreso propio. El PER y el PNB están completos; PY y CY
+          ya tienen sus dos módulos oficiales y un banco inicial que sigue creciendo.
         </p>
         <div className="rejilla">
-          {titulaciones.map((titulo) => {
-            const disponible = titulacionDisponible(titulo.id)
-            return (
-              <Link
-                key={titulo.id}
-                to={`/titulacion/${titulo.id}`}
-                className={titulo.id === 'per' ? 'tarjeta destacada' : 'tarjeta'}
-              >
-                <div className="tarjeta-cabecera">
-                  <h3>{titulo.nombre}</h3>
-                  <span className={disponible ? 'estado activo' : 'estado'}>
-                    {disponible ? 'Disponible' : 'En preparación'}
-                  </span>
-                </div>
-                <p>{titulo.descripcion}</p>
-                <span className="dato">{titulo.examen}</span>
-                <span className="tarjeta-accion">
-                  {titulo.id === 'per'
-                    ? 'Empezar por el PER'
-                    : disponible
-                      ? `Empezar por el ${titulo.id.toUpperCase()}`
-                      : 'Ver detalles'}{' '}
-                  →
+          {titulaciones.map((titulo) => (
+            <Link
+              key={titulo.id}
+              to={`/titulacion/${titulo.id}`}
+              className={titulo.id === 'per' ? 'tarjeta destacada' : 'tarjeta'}
+            >
+              <div className="tarjeta-cabecera">
+                <h3>{titulo.nombre}</h3>
+                <span className={titulo.estado === 'completa' ? 'estado activo' : 'estado'}>
+                  {estadoTitulacion(titulo.id)}
                 </span>
-              </Link>
-            )
-          })}
+              </div>
+              <p>{titulo.descripcion}</p>
+              <span className="dato">{titulo.examen}</span>
+              <span className="tarjeta-accion">
+                {titulo.estado === 'guia' ? 'Ver la guía' : `Empezar por el ${titulo.corto}`} →
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -67,7 +62,7 @@ export default function Home() {
             <span className="paso-numero">1</span>
             <div>
               <strong>Elige tu título</strong>
-              <p>PNB o PER. Cada uno tiene sus límites, su examen y su progreso por separado.</p>
+              <p>Cada titulación tiene sus límites, su examen y su progreso por separado.</p>
             </div>
           </li>
           <li>
@@ -114,10 +109,26 @@ export default function Home() {
           <Link className="tarjeta" to="/historico">
             <h3>📚 Exámenes oficiales</h3>
             <p>
-              Cuestionarios y plantillas de la Junta de Andalucía, ordenados por año, convocatoria,
-              titulación y modelo.
+              Archivo nacional por comunidad, año, convocatoria, titulación y modelo. Enlaces
+              directos a los documentos originales.
             </p>
             <span className="tarjeta-accion">Ver el archivo →</span>
+          </Link>
+          <Link className="tarjeta" to="/atribuciones">
+            <h3>🧭 Atribuciones y cursos</h3>
+            <p>
+              Qué permite cada título, la habilitación de vela, la ampliación a 24 metros, la radio,
+              las habilitaciones anejas y el PPER.
+            </p>
+            <span className="tarjeta-accion">Consultar la guía →</span>
+          </Link>
+          <Link className="tarjeta" to="/escuelas">
+            <h3>🏫 Centros y prácticas</h3>
+            <p>
+              Registros oficiales de escuelas y federaciones de cada comunidad, con la fecha de
+              comprobación y el estado del listado.
+            </p>
+            <span className="tarjeta-accion">Abrir el directorio →</span>
           </Link>
           <Link className="tarjeta" to="/herramientas">
             <h3>🧰 Herramientas</h3>
@@ -135,6 +146,16 @@ export default function Home() {
             </p>
             <span className="tarjeta-accion">Ver mi progreso →</span>
           </Link>
+          <Link className="tarjeta" to="/glosario">
+            <h3>📖 Glosario</h3>
+            <p>Definiciones claras de los términos que más se repiten en el temario y los exámenes.</p>
+            <span className="tarjeta-accion">Consultar términos →</span>
+          </Link>
+          <Link className="tarjeta" to="/buscar">
+            <h3>🔎 Buscador global</h3>
+            <p>Busca un concepto en la teoría, las preguntas y el glosario a la vez.</p>
+            <span className="tarjeta-accion">Buscar un concepto →</span>
+          </Link>
         </div>
       </section>
 
@@ -149,6 +170,9 @@ export default function Home() {
           </li>
           <li>
             <strong>Sin trampas.</strong> Ni anuncios, ni contenido premium, ni exámenes inventados.
+          </li>
+          <li>
+            <strong>Sin coste.</strong> Sin APIs de pago ni servicios que generen gastos mensuales.
           </li>
         </ul>
       </section>

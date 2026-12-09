@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import { unidadesPer } from '../data/per'
+import { unidadesDe } from '../data/titulaciones'
 
 const BASE = 'NAUTEMA — Academia Náutica Digital'
 
@@ -10,15 +10,23 @@ const fijos: Record<string, string> = {
   '/progreso': `Mi progreso · ${BASE}`,
   '/herramientas': `Herramientas de navegación · ${BASE}`,
   '/historico': `Exámenes oficiales · ${BASE}`,
-  '/titulacion/per': `Temario del PER · ${BASE}`,
+  '/atribuciones': `Atribuciones y formación adicional · ${BASE}`,
+  '/escuelas': `Centros y prácticas · ${BASE}`,
+  '/glosario': `Glosario náutico · ${BASE}`,
+  '/buscar': `Buscar · ${BASE}`,
+  '/metodologia': `Metodología, fuentes y privacidad · ${BASE}`,
+  '/titulacion/licencia': `Licencia de Navegación · ${BASE}`,
   '/titulacion/pnb': `Temario del PNB · ${BASE}`,
+  '/titulacion/per': `Temario del PER · ${BASE}`,
+  '/titulacion/py': `Temario del Patrón de Yate · ${BASE}`,
+  '/titulacion/cy': `Temario de Capitán de Yate · ${BASE}`,
 }
 
 function tituloDe(ruta: string) {
   if (fijos[ruta]) return fijos[ruta]
-  const unidad = ruta.match(/^\/(per|pnb)\/unidad\/([^/]+)(\/test)?$/)
+  const unidad = ruta.match(/^\/(per|pnb|py|cy)\/unidad\/([^/]+)(\/test)?$/)
   if (unidad) {
-    const datos = unidadesPer.find((elemento) => elemento.id === unidad[2])
+    const datos = unidadesDe(unidad[1]).find((elemento) => elemento.id === unidad[2])
     if (datos) {
       return `${datos.nombre}${unidad[3] ? ' · Test' : ''} · ${unidad[1].toUpperCase()} · NAUTEMA`
     }

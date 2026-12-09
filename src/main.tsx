@@ -18,7 +18,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         aviso.className = 'aviso-actualizacion'
         aviso.setAttribute('role', 'status')
         const texto = document.createElement('span')
-        texto.textContent = 'Hay una versión nueva de NAUTEMA. Puedes terminar lo que estás haciendo.'
+        texto.textContent = 'Hay una versión nueva de NAUTEMA.'
         const boton = document.createElement('button')
         boton.type = 'button'
         boton.className = 'boton-lectura'
@@ -28,7 +28,16 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
           boton.textContent = 'Actualizando…'
           trabajador.postMessage({ type: 'SKIP_WAITING' })
         })
-        aviso.append(texto, boton)
+        const cerrar = document.createElement('button')
+        cerrar.type = 'button'
+        cerrar.className = 'boton-lectura'
+        cerrar.textContent = 'Ahora no'
+        cerrar.setAttribute('aria-label', 'Cerrar el aviso de actualización')
+        cerrar.addEventListener('click', () => aviso.remove())
+        const acciones = document.createElement('div')
+        acciones.className = 'acciones-aviso'
+        acciones.append(boton, cerrar)
+        aviso.append(texto, acciones)
         document.body.appendChild(aviso)
       }
 

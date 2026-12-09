@@ -32,7 +32,7 @@ export default function Unidad({ titulacionId = 'per' }: { titulacionId?: string
   const unidades = unidadesDe(titulacionId)
   const unidad = unidades.find((u) => u.id === id)
   const titulo = tituloDe(titulacionId)
-  const corto = titulacionId === 'pnb' ? 'PNB' : 'PER'
+  const corto = titulo?.corto ?? titulacionId.toUpperCase()
   const [contenido, setContenido] = useState<UnidadContenido | null>(null)
   const [cargando, setCargando] = useState(true)
 
@@ -133,7 +133,7 @@ export default function Unidad({ titulacionId = 'per' }: { titulacionId?: string
                   return (
                     <figure key={indice} className="tabla-teoria">
                       {bloque.titulo && <figcaption>{bloque.titulo}</figcaption>}
-                      <div className="tabla-scroll">
+                      <div className="tabla-scroll" tabIndex={0}>
                         <table>
                           <thead>
                             <tr>

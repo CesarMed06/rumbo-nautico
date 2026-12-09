@@ -27,10 +27,204 @@
   border-radius: 0.8rem;
   padding: 0.8rem 1rem;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  max-width: 48rem;
+  margin-inline: auto;
+  gap: 0.75rem;
+  flex-wrap: nowrap;
+}
+
+.aviso-actualizacion > span {
+  flex: 1;
+}
+
+.acciones-aviso {
+  display: flex;
+  gap: 0.5rem;
+  flex: none;
 }
 
 .aviso-actualizacion .boton-lectura {
   background: #ffffff;
   color: var(--azul);
   border-color: #ffffff;
+}
+
+/* Quinta etapa: módulos, archivo nacional, guías y buscador. */
+.modulo-titulo {
+  margin-top: 2rem;
+  padding-top: 0.4rem;
+  border-top: 2px solid var(--borde);
+}
+
+.modulo-titulo > h2 {
+  margin-bottom: 0.2rem;
+}
+
+.ficha-atribuciones {
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  border-radius: 0.9rem;
+  padding: 1rem 1.1rem;
+  margin: 1rem 0;
+}
+
+.ficha-atribuciones h3 {
+  margin-top: 0;
+}
+
+.ficha-atribuciones h4 {
+  margin: 0.6rem 0 0.3rem;
+}
+
+.rejilla-dos {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+}
+
+.lista-territorios {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  margin: 1rem 0;
+}
+
+.tarjeta-territorio {
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  border-radius: 0.8rem;
+  padding: 0.9rem 1rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tarjeta-territorio p {
+  margin: 0.35rem 0;
+}
+
+.estado-archivo {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--arena);
+  color: var(--azul);
+  white-space: nowrap;
+}
+
+.estado-archivo.publicado {
+  background: #d9f2e2;
+  color: #14532d;
+}
+
+.estado-archivo.parcial {
+  background: #fdf0c8;
+  color: #713f12;
+}
+
+.estado-archivo.sin-archivo {
+  background: #fde2e1;
+  color: #7f1d1d;
+}
+
+.estado-archivo.estatal {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+.lista-glosario {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+
+.entrada-glosario {
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  border-radius: 0.7rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.entrada-glosario dt {
+  font-weight: 800;
+  color: var(--azul-claro);
+  font-size: 1.05rem;
+}
+
+.entrada-glosario dd {
+  margin: 0.3rem 0 0;
+}
+
+.enlace-unidad {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-weight: 700;
+  color: var(--azul-claro);
+}
+
+.lista-resultados {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.lista-resultados a {
+  display: block;
+  background: var(--superficie);
+  border: 2px solid var(--borde);
+  border-radius: 0.7rem;
+  padding: 0.7rem 0.9rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.lista-resultados a:hover,
+.lista-resultados a:focus-visible {
+  border-color: var(--azul-claro);
+}
+
+.lista-resultados strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.lista-resultados small {
+  display: block;
+  color: var(--gris);
+}
+
+.lista-resultados .etiqueta {
+  margin-left: 0.4rem;
+}
+
+.pie-enlaces {
+  margin-top: 0.5rem;
+}
+
+.pie-enlaces a {
+  color: inherit;
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .tarjeta-territorio .acciones,
+  .ficha-atribuciones .acciones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .aviso-actualizacion {
+    font-size: 0.8rem;
+    padding: 0.6rem 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .acciones-aviso {
+    width: 100%;
+    justify-content: flex-end;
+  }
 }

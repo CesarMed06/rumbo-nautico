@@ -12,6 +12,11 @@ const Simulacro = lazy(() => import('./pages/Simulacro'))
 const Progreso = lazy(() => import('./pages/Progreso'))
 const Historico = lazy(() => import('./pages/Historico'))
 const Herramientas = lazy(() => import('./pages/Herramientas'))
+const Atribuciones = lazy(() => import('./pages/Atribuciones'))
+const Escuelas = lazy(() => import('./pages/Escuelas'))
+const Glosario = lazy(() => import('./pages/Glosario'))
+const Buscar = lazy(() => import('./pages/Buscar'))
+const Metodologia = lazy(() => import('./pages/Metodologia'))
 const NoEncontrada = lazy(() => import('./pages/NoEncontrada'))
 
 export default function App() {
@@ -32,9 +37,18 @@ export default function App() {
           <Route path="/per/unidad/:id/test" element={<Test titulacionId="per" />} />
           <Route path="/pnb/unidad/:id" element={<Unidad titulacionId="pnb" />} />
           <Route path="/pnb/unidad/:id/test" element={<Test titulacionId="pnb" />} />
+          <Route path="/py/unidad/:id" element={<Unidad titulacionId="py" />} />
+          <Route path="/py/unidad/:id/test" element={<Test titulacionId="py" />} />
+          <Route path="/cy/unidad/:id" element={<Unidad titulacionId="cy" />} />
+          <Route path="/cy/unidad/:id/test" element={<Test titulacionId="cy" />} />
           <Route path="/practica" element={<Practica />} />
           <Route path="/simulacro/:id" element={<Simulacro />} />
           <Route path="/historico" element={<Historico />} />
+          <Route path="/atribuciones" element={<Atribuciones />} />
+          <Route path="/escuelas" element={<Escuelas />} />
+          <Route path="/glosario" element={<Glosario />} />
+          <Route path="/buscar" element={<Buscar />} />
+          <Route path="/metodologia" element={<Metodologia />} />
           <Route path="/herramientas" element={<Herramientas />} />
           <Route path="/progreso" element={<Progreso />} />
           <Route path="*" element={<NoEncontrada />} />

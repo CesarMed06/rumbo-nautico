@@ -30,6 +30,8 @@ const secciones = [
   { to: '/titulacion/per', texto: 'Aprender' },
   { to: '/practica', texto: 'Practicar' },
   { to: '/historico', texto: 'Exámenes oficiales' },
+  { to: '/atribuciones', texto: 'Atribuciones' },
+  { to: '/escuelas', texto: 'Centros' },
   { to: '/herramientas', texto: 'Herramientas' },
   { to: '/progreso', texto: 'Mi progreso' },
 ]
@@ -132,6 +134,10 @@ export default function Layout() {
           <p>
             Material de estudio no oficial. Prevalece siempre la normativa vigente y el criterio de
             la Administración competente.
+          </p>
+          <p className="pie-enlaces">
+            <Link to="/buscar">Buscar</Link> · <Link to="/glosario">Glosario</Link> ·{' '}
+            <Link to="/metodologia">Metodología, fuentes y privacidad</Link>
           </p>
         </div>
       </footer>

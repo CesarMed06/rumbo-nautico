@@ -207,12 +207,23 @@ export function generarDesdeHechos(hechos, {
   ahora = new Date().toISOString(),
   maximo = 10,
   existentes = [],
-  maxPorHecho = 2,
+  maxPorHecho = 1,
 } = {}) {
   const comprobados = hechosComprobados(hechos)
   const generadas = []
   const descartadas = []
   const enunciados = existentes.map((pregunta) => pregunta.enunciado ?? '')
+  const delLote = []
+  // Dentro del mismo lote, cambiar las cifras sí es una pregunta distinta.
+  // La estructura sin números debe ser igual para considerarla repetida.
+  const estructura = (texto) =>
+    String(texto)
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/\d+(?:[.,]\d+)?/g, '#')
+      .replace(/[^a-z0-9#]+/g, ' ')
+      .trim()
 
   for (const hecho of comprobados) {
     const plantilla = PLANTILLAS[hecho.id]
@@ -245,6 +256,18 @@ export function generarDesdeHechos(hechos, {
         })
         continue
       }
+      const repetidaDelLote = delLote.find(
+        (anterior) =>
+          estructura(anterior.enunciado) === estructura(generado.enunciado) &&
+          JSON.stringify(numeros(anterior.enunciado)) === JSON.stringify(numeros(generado.enunciado))
+      )
+      if (repetidaDelLote) {
+        descartadas.push({
+          hechoId: hecho.id,
+          motivo: `Misma pregunta con las mismas cifras que «${repetidaDelLote.enunciado.slice(0, 60)}».`,
+        })
+        continue
+      }
       const id = `gen2-${hecho.id}-${semillaHecho.toString(36)}`
       generadas.push({
         id,
@@ -271,7 +294,7 @@ export function generarDesdeHechos(hechos, {
         procedencia: 'conocimiento-verificado',
         estado: 'pendiente',
       })
-      enunciados.push(generado.enunciado)
+      delLote.push(generado)
     }
   }
 

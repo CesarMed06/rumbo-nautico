@@ -1,7 +1,11 @@
 # Motor autónomo de NAUTEMA
 
-Documentación de la séptima tanda. El motor investiga fuentes oficiales, mantiene el archivo,
+Documentación de la octava tanda. El motor investiga fuentes oficiales, mantiene el archivo,
 analiza exámenes, genera preguntas originales y publica solo lo que supera un auditor.
+
+El comando principal es `npm run motor`: ejecuta el pipeline completo sin publicar. La
+publicación sigue siendo manual (`npm run motor:publicar`) y exige auditoría dentro de la
+propia operación. El estado se escribe de forma atómica, con copia de seguridad y bloqueo.
 
 ## Principios
 
@@ -60,17 +64,22 @@ panel /inteligencia y práctica adaptativa
 ## Comandos
 
 ```bash
-node scripts/motor.mjs fuentes       # valida el registro
-node scripts/motor.mjs investigar    # recorre las fuentes
-node scripts/motor.mjs archivo       # reconstruye el catálogo
-node scripts/motor.mjs analizar      # analiza exámenes permitidos
-node scripts/motor.mjs generar       # crea candidatas y las audita
-node scripts/motor.mjs auditar       # repite la auditoría
-node scripts/motor.mjs publicar      # simulación
+npm run motor                        # pipeline completo: investigar, archivo, analizar, generar, auditar y panel
+npm run motor:publicar               # publica lo aprobado, con auditoría interna y --confirmar
+npm run motor:estado                 # resumen sin escribir nada
+```
+
+Para una fase suelta se puede llamar al CLI; `motor:todo` se conserva como alias:
+
+```bash
+node scripts/motor.mjs investigar --fuente dgmm-examenes --max 2
+node scripts/motor.mjs archivo
+node scripts/motor.mjs analizar
+node scripts/motor.mjs generar
+node scripts/motor.mjs auditar
 node scripts/motor.mjs publicar --confirmar
 node scripts/motor.mjs revertir --confirmar
-node scripts/motor.mjs panel         # resumen para /inteligencia
-node scripts/motor.mjs todo          # investigar + archivo + analizar + generar + auditar + panel
+node scripts/motor.mjs panel
 ```
 
 Opciones: `--fuente id` (repetible), `--max N` y `--sin-descargas`.

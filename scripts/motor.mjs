@@ -25,12 +25,21 @@ import {
 } from '../engine/fuentes.mjs'
 import { generarLote } from '../engine/generador.mjs'
 import { ejecutarInvestigacion, estadoVacio, resumenEstado } from '../engine/investigador.mjs'
-import { escribirJson, escribirTexto, leerJson, ruta } from '../engine/lib/archivos.mjs'
+import {
+  conBloqueo,
+  ErrorIntegridad,
+  escribirJson,
+  escribirTexto,
+  leerJson,
+  leerJsonValidado,
+  ruta,
+} from '../engine/lib/archivos.mjs'
 import { extraerTextoPdf } from '../engine/lib/pdf.mjs'
 import { descargar } from '../engine/lib/red.mjs'
 import {
   aplicarPublicacion,
   datosVacios,
+  ErrorPublicacion,
   historialVacio,
   informePublicacion,
   planificarPublicacion,
@@ -53,7 +62,7 @@ for (let i = 0; i < process.argv.length; i += 1) {
     opciones.descargas = false
   }
 }
-const comando = process.argv[2]
+const comando = process.argv[2] ?? 'todo'
 
 async function cargarMapa() {
   const mapa = await leerJson('analisis/mapa-conceptos.json')
@@ -132,9 +141,16 @@ async function comandoFuentes() {
   console.log('Por categoría:', resumen.porCategoria)
 }
 
+async function leerEstadoMotor() {
+  return leerJsonValidado('normativa/motor-estado.json', estadoVacio(), {
+    version: 1,
+    validar: (datos) => datos && typeof datos.fuentes === 'object' && Array.isArray(datos.ejecuciones),
+  })
+}
+
 async function comandoInvestigar() {
   const registro = await cargarRegistroValidado()
-  const estado = (await leerJson('normativa/motor-estado.json', estadoVacio())) ?? estadoVacio()
+  const estado = await leerEstadoMotor()
   const cola = (await leerJson('revision/motor/documentos.json', { version: 1, documentos: [] })) ?? {
     version: 1,
     documentos: [],
@@ -171,7 +187,7 @@ async function comandoInvestigar() {
 
 async function comandoArchivo() {
   const registro = await cargarRegistroValidado()
-  const estado = (await leerJson('normativa/motor-estado.json', estadoVacio())) ?? estadoVacio()
+  const estado = await leerEstadoMotor()
   const archivo = construirArchivo(estado, registro)
   await escribirJson('normativa/archivo-nacional.json', archivo)
   await escribirTexto('revision/motor/archivo.md', generarInformeArchivo(archivo))
@@ -345,7 +361,18 @@ async function comandoPublicar() {
     return
   }
 
-  const resultado = aplicarPublicacion(datos, plan.aprobadas)
+  let resultado
+  try {
+    resultado = aplicarPublicacion(datos, plan.aprobadas, { mapa, existentes })
+  } catch (error) {
+    if (error instanceof ErrorPublicacion) {
+      console.error(error.message)
+      for (const rechazada of error.rechazadas) {
+        console.error(`  ${rechazada.id}: ${rechazada.errores.join(' | ')}`)
+      }
+    }
+    throw error
+  }
   const historial = (await leerJson('publicacion/historial.json', historialVacio())) ?? historialVacio()
   await escribirJson('src/data/preguntas/generadas.json', resultado.datos)
   await escribirJson('publicacion/historial.json', registrarOperacion(historial, resultado.operacion))
@@ -478,12 +505,67 @@ async function comandoPanel() {
 }
 
 async function comandoTodo() {
-  await comandoInvestigar()
-  await comandoArchivo()
-  await comandoAnalizar()
-  await comandoGenerar()
-  await comandoAuditar()
-  await comandoPanel()
+  const inicio = new Date()
+  const fases = []
+  const ejecutarFase = async (nombre, tarea) => {
+    const desde = Date.now()
+    try {
+      await tarea()
+      fases.push({ fase: nombre, estado: 'correcta', ms: Date.now() - desde })
+    } catch (error) {
+      fases.push({
+        fase: nombre,
+        estado: 'fallida',
+        ms: Date.now() - desde,
+        error: error instanceof Error ? error.message : String(error),
+      })
+      throw error
+    }
+  }
+
+  try {
+    // La publicación no forma parte del pipeline diario: sigue siendo manual.
+    await ejecutarFase('investigar', comandoInvestigar)
+    await ejecutarFase('archivo', comandoArchivo)
+    await ejecutarFase('analizar', comandoAnalizar)
+    await ejecutarFase('generar', comandoGenerar)
+    await ejecutarFase('auditar', comandoAuditar)
+    await ejecutarFase('panel', comandoPanel)
+    await escribirTexto(
+      'revision/motor/informe-general.md',
+      [
+        `# Motor · ${inicio.toISOString()}`,
+        '',
+        'Pipeline completo sin publicación automática.',
+        '',
+        '| Fase | Estado | Duración |',
+        '| --- | --- | ---: |',
+        ...fases.map((fase) => `| ${fase.fase} | ${fase.estado} | ${fase.ms} ms |`),
+        '',
+        'La publicación sigue siendo un paso manual con `npm run motor:publicar`.',
+        '',
+      ].join('\n')
+    )
+    console.log(`Pipeline completo en ${Date.now() - inicio.getTime()} ms. Sin publicación automática.`)
+  } catch (error) {
+    await escribirTexto(
+      'revision/motor/informe-general.md',
+      [
+        `# Motor · ${inicio.toISOString()}`,
+        '',
+        '**Pipeline detenido.** No se ha publicado nada.',
+        '',
+        '| Fase | Estado | Duración | Error |',
+        '| --- | --- | ---: | --- |',
+        ...fases.map(
+          (fase) =>
+            `| ${fase.fase} | ${fase.estado} | ${fase.ms} ms | ${fase.error ?? ''} |`
+        ),
+        '',
+      ].join('\n')
+    ).catch(() => {})
+    throw error
+  }
 }
 
 const comandos = {
@@ -506,8 +588,13 @@ if (!ejecutar) {
   console.error(`Disponibles: ${Object.keys(comandos).join(', ')}`)
   process.exitCode = 1
 } else {
-  ejecutar().catch((error) => {
+  const soloLectura = comando === 'fuentes' || comando === 'estado'
+  const tarea = soloLectura ? ejecutar : () => conBloqueo('motor', ejecutar)
+  tarea().catch((error) => {
     console.error('El motor ha fallado:', error instanceof Error ? error.message : error)
+    if (error instanceof ErrorIntegridad) {
+      console.error('El estado no se ha modificado. Revisa la copia indicada antes de continuar.')
+    }
     process.exitCode = 1
   })
 }

@@ -7,3 +7,9 @@ dist
 docs/
 test-results/
 playwright-report/
+
+# Estado operativo y copias de seguridad del motor
+.motor/
+*.bak
+*.tmp-*
+*.corrupto-*

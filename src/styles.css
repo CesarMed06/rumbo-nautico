@@ -1190,19 +1190,29 @@ section[id],
     font-size: 0.82rem;
   }
 
+  /* En pantallas estrechas la navegación ocupa varias filas: ningún enlace
+     queda fuera de la vista ni obliga a desplazarse en horizontal. */
   .nav-principal .nav-fila {
-    flex-wrap: nowrap;
-    overflow-x: auto;
+    flex-wrap: wrap;
+    overflow-x: visible;
     padding-bottom: 0.35rem;
-    scrollbar-width: none;
-  }
-
-  .nav-principal .nav-fila::-webkit-scrollbar {
-    display: none;
+    gap: 0.25rem;
   }
 
   .nav-principal a {
-    white-space: nowrap;
+    white-space: normal;
+    padding: 0.45rem 0.5rem;
+    font-size: 0.86rem;
+  }
+
+  .controles {
+    flex-wrap: wrap;
+  }
+
+  .tabla-teoria,
+  .tabla-datos {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
 

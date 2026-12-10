@@ -1,8 +1,7 @@
 name: Motor autónomo
 
 # Investiga, cataloga, analiza y genera preguntas todos los días.
-# No publica ni hace commit: deja los resultados como artefactos y abre una
-# incidencia solo si hay errores de acceso o documentos nuevos que revisar.
+# No publica ni hace commit: deja los resultados como artefactos.
 on:
   schedule:
     - cron: '45 5 * * *'
@@ -10,7 +9,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: motor-nautema
@@ -41,7 +39,7 @@ jobs:
             motor-estado-
 
       - name: Investigar y analizar
-        run: npm run motor:todo
+        run: npm run motor
 
       - name: Comprobar el motor
         run: |

@@ -182,6 +182,22 @@ function claveOpciones(pregunta) {
   return pregunta.opciones.map((opcion) => normalizar(opcion)).sort().join('|')
 }
 
+// Huella corta y sin texto: permite medir repetición sin guardar enunciados.
+function huellaCorta(texto) {
+  let valor = 2166136261
+  const cadena = String(texto)
+  for (let i = 0; i < cadena.length; i += 1) {
+    valor ^= cadena.charCodeAt(i)
+    valor = Math.imul(valor, 16777619)
+  }
+  return (valor >>> 0).toString(36)
+}
+
+function claveValores(pregunta) {
+  const numeros = `${pregunta.enunciado} ${pregunta.opciones.join(' ')}`.match(/-?\d+(?:[.,]\d+)?/g) ?? []
+  return numeros.map((numero) => Number(numero.replace(',', '.'))).sort((a, b) => a - b).join(',')
+}
+
 export function analizarTextoExamen(texto, mapa) {
   const extraidas = extraerPreguntas(texto)
   const validas = extraidas.filter((pregunta) => pregunta.valida)
@@ -204,6 +220,9 @@ export function analizarTextoExamen(texto, mapa) {
       secuencia: pregunta.secuencia,
       confianza: pregunta.confianza,
       validacion: 'valida',
+      // Solo huellas: no se conserva el texto de la pregunta.
+      clave: huellaCorta(claveOpciones(pregunta)),
+      claveValores: huellaCorta(claveValores(pregunta)),
       ...clasificacion,
     }
   })
@@ -218,6 +237,8 @@ export function analizarTextoExamen(texto, mapa) {
   }
   return {
     total: preguntas.length,
+    claves: preguntas.map((pregunta) => pregunta.clave),
+    clavesValores: preguntas.map((pregunta) => pregunta.claveValores),
     extraidas: extraidas.length,
     validas: validas.length,
     duplicadasInternas: validas.length - unicas.length,
@@ -256,18 +277,27 @@ export function calcularTendencias(observaciones, { mapa, hoy = new Date().toISO
   const acumulado = new Map(
     unidades.map((unidadId) => [
       unidadId,
-      { unidadId, apariciones: 0, documentos: new Set(), ultimaFecha: null },
+      { unidadId, apariciones: 0, documentos: new Set(), ultimaFecha: null, convocatorias: new Set(), territorios: new Set() },
     ])
   )
 
   for (const observacion of documentos) {
     for (const [unidadId, cantidad] of Object.entries(observacion.porUnidad)) {
       if (!acumulado.has(unidadId)) {
-        acumulado.set(unidadId, { unidadId, apariciones: 0, documentos: new Set(), ultimaFecha: null })
+        acumulado.set(unidadId, {
+          unidadId,
+          apariciones: 0,
+          documentos: new Set(),
+          ultimaFecha: null,
+          convocatorias: new Set(),
+          territorios: new Set(),
+        })
       }
       const item = acumulado.get(unidadId)
       item.apariciones += cantidad
       item.documentos.add(observacion.id)
+      item.convocatorias.add(String(observacion.convocatoria ?? observacion.anio ?? observacion.fecha ?? 'sin fecha'))
+      item.territorios.add(observacion.territorio ?? 'sin determinar')
       if (!item.ultimaFecha || observacion.fecha > item.ultimaFecha) item.ultimaFecha = observacion.fecha
     }
   }
@@ -282,6 +312,8 @@ export function calcularTendencias(observaciones, { mapa, hoy = new Date().toISO
         unidadId: item.unidadId,
         apariciones: item.apariciones,
         documentos: item.documentos.size,
+        convocatorias: item.convocatorias.size,
+        territorios: [...item.territorios],
         coberturaPreguntas: Number(cobertura.toFixed(4)),
         ultimaFecha: item.ultimaFecha,
         antiguedadMeses: mesesEntre(item.ultimaFecha, hoy),
@@ -318,12 +350,47 @@ export function calcularTendencias(observaciones, { mapa, hoy = new Date().toISO
     porTitulacion[observacion.titulacion] = (porTitulacion[observacion.titulacion] ?? 0) + 1
   }
 
+  // Muestra y repetición. No se guarda ningún enunciado: solo huellas.
+  const convocatorias = new Set(documentos.map((observacion) => String(observacion.convocatoria ?? observacion.anio ?? observacion.fecha ?? 'sin fecha')))
+  const territorios = Object.keys(porTerritorio)
+  const claves = documentos.flatMap((observacion) => observacion.claves ?? [])
+  const valores = documentos.flatMap((observacion) => observacion.clavesValores ?? [])
+  const unicasClaves = new Set(claves).size
+  const unicosValores = new Set(valores).size
+  const repeticion = {
+    literal: Math.max(0, claves.length - unicasClaves),
+    conceptual: Math.max(0, claves.length - unicosValores),
+    conceptualPropia: Math.max(0, unicasClaves - unicosValores),
+    porcentajeLiteral: claves.length > 0 ? Number(((claves.length - unicasClaves) / claves.length).toFixed(4)) : 0,
+  }
+  const muestra = {
+    documentos: documentos.length,
+    modelos: documentos.length,
+    convocatorias: convocatorias.size,
+    territorios: territorios.length,
+    porTerritorio,
+    porTitulacion,
+    representativa: false,
+    motivoNoRepresentativa:
+      'La muestra solo cubre los documentos analizados. No hay convocatorias de todas las comunidades ni de todos los años.',
+    faltantes: [
+      'Comunidades sin ningún documento analizado.',
+      'Convocatorias anteriores no disponibles en los portales.',
+      'Modelos de examen no publicados.',
+    ],
+  }
+
   return {
     version: 1,
     actualizado: hoy,
     documentosAnalizados: documentos.length,
     totalPreguntas,
     suficiente,
+    esProbabilidad: false,
+    advertenciaProbabilidad:
+      'Estas cifras son recuentos de la muestra. No son probabilidades ni una predicción de la próxima convocatoria.',
+    muestra,
+    repeticion,
     minimoDocumentos: MINIMO_DOCUMENTOS,
     minimoPreguntas: MINIMO_PREGUNTAS,
     cobertura: {
@@ -368,10 +435,13 @@ export function analizarDocumentos(documentos, { mapa, hoy, bancoPorUnidad = {},
       territorio: documento.territorio,
       titulacion: documento.titulacion ?? 'sin determinar',
       anio: documento.anio,
+      convocatoria: documento.convocatoria ?? documento.anio ?? null,
       fecha: documento.fecha ?? documento.comprobado ?? null,
       total: analisis.total,
       porUnidad: analisis.porUnidad,
       sinClasificar: analisis.sinClasificar,
+      claves: analisis.claves,
+      clavesValores: analisis.clavesValores,
     })
   }
   return { observaciones, descartados, tendencias: calcularTendencias(observaciones, { mapa, hoy, bancoPorUnidad }) }
@@ -384,6 +454,23 @@ export function generarInformeAnalisis(tendencias) {
     `Documentos analizados: ${tendencias.documentosAnalizados}. Preguntas clasificadas: ${tendencias.totalPreguntas}.`,
     '',
   ]
+  if (tendencias.muestra) {
+    lineas.push(
+      `Muestra: ${tendencias.muestra.convocatorias} convocatorias, ${tendencias.muestra.territorios} territorios. ` +
+        'No es una muestra representativa de todo el Estado.',
+      ''
+    )
+  }
+  if (tendencias.repeticion) {
+    lineas.push(
+      `Repetición literal: ${tendencias.repeticion.literal} preguntas. ` +
+        `Repetición con los mismos valores: ${tendencias.repeticion.conceptual}.`,
+      ''
+    )
+  }
+  if (tendencias.advertenciaProbabilidad) {
+    lineas.push(`**${tendencias.advertenciaProbabilidad}**`, '')
+  }
   if (tendencias.insuficiente) {
     lineas.push(`**${tendencias.insuficiente}**`, '')
   }

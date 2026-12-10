@@ -1,0 +1,625 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-10T16:35:15.673Z",
+  "hoy": "2026-12-10",
+  "hallazgos": [
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "nomenclatura",
+      "detalle": "La unidad nomenclatura no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "amarre-fondeo",
+      "detalle": "La unidad amarre-fondeo no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "seguridad",
+      "detalle": "La unidad seguridad no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "legislacion",
+      "detalle": "La unidad legislacion no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "balizamiento",
+      "detalle": "La unidad balizamiento no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "maniobra",
+      "detalle": "La unidad maniobra no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "emergencias",
+      "detalle": "La unidad emergencias no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "meteorologia",
+      "detalle": "La unidad meteorologia no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "carta-navegacion",
+      "detalle": "La unidad carta-navegacion no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "py-nav-carta",
+      "detalle": "La unidad py-nav-carta no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "py-nav-teoria",
+      "detalle": "La unidad py-nav-teoria no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "cy-nav-calculo",
+      "detalle": "La unidad cy-nav-calculo no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "cy-meteorologia",
+      "detalle": "La unidad cy-meteorologia no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "laguna-conocimiento",
+      "unidadId": "cy-ingles",
+      "detalle": "La unidad cy-ingles no tiene ningún hecho comprobado.",
+      "evidencia": "base de conocimiento"
+    },
+    {
+      "tipo": "ruido-documental",
+      "detalle": "459 de 746 documentos no son cuestionarios ni plantillas.",
+      "evidencia": "archivo nacional"
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-a935a0dc2263",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/2026_3-C_PNB_modelo_A.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-32560b36291e",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/2026_3-C_PNB_modelo_B.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-018c93e74f39",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/2026_3-C_PER_modelo_A.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-65cc7d0a3b80",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/2026_3-C_PER_modelo_B.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-60a69db04681",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/06/2026_2-C_PNB_modelo_A.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-1cb036ec85fa",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/06/2026_2-C_PNB_modelo_B.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-9fee9c0e834e",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://mar.xunta.gal/sites/default/files/informacion_alumnado/lecer/RESOLUCION-do-23-de-xaneiro-de-2026-da-Direccion-Xeral-de-Desenvolvemento.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-2d4688afe962",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://mar.xunta.gal/sites/default/files/informacion_alumnado/lecer/20260903-Horario-exames-lecer-Ribeira-convocatoria-ordinaria-setembro-2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-0108902ae5ef",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://mar.xunta.gal/sites/default/files/informacion_alumnado/2026-11/20261118-Horario_exames_lecer_novembro_2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-9504ce59d14d",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://mar.xunta.gal/sites/default/files/informacion_alumnado/lecer/HORARIOS-EXAMES-DE-LECER-CONVOCATORIA-EXTRAORDINARIA-NOVEMBRO-2026-DO-IPMPA-DE-VIGO-20261123.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-0d0cbd55fce2",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://mar.xunta.gal/sites/default/files/informacion_alumnado/nautico-pesqueiras/convocatoria_exames_libres_profesionais_2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-928c197bcff3",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.transportes.gob.es/recursos_mfom/paginabasica/recursos/solicitud_revision_examen_titulos_de_recreo_8.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-de8891ff81fc",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados-examenes-recreo_noviembre-2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-e21f0da56616",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas-respuestas-examenes_noviembre-2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-9479fdcdc39c",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_junio_2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-682f74712077",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuestas_examenes_junio_2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-f1356c7084e7",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_abril_2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-4a9e5a4adf14",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/plantillas_respuestas_abril_2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-75b1ede53f8a",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/modificacion_plantilla_respuestas_examenes_per_-_pnb_02_y_04_abril_2026_vi.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-53dd99255dd0",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_noviembre_2025.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-dfab684c92fd",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilla_respuestas_noviembre_2025.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-26917e508865",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/enunciados_examenes_junio_2025.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-5bc6ce7e95b0",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/plantilla_respuestas_examenes_junio_2025.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-a4a30b80ed0a",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_abril_2025.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-17fa8f58db8b",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/enunciados_examenes_recreo_noviembre_2024.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-25bc51195953",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/enunciados_examenes_titulos_recreo_junio_2024.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-efd9aa3bd19c",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_titulos_recreo_abril_2024.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-380ba5a2f728",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_noviembre_2023.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-56749e225fbd",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_junio_2023_1.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-0245ff1c0e0f",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_recreo_abril_2023.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-a378de0fbad2",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_convocatoria_de_diciembre_2022.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-1ae75f112b4e",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/examenes_octubre_2022.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-a13bfd429082",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://agricultura.gencat.cat/web/.content/10-nautica-busseig/nautica-esbarjo/enllacos-documents/admissions-horaris/fitxers-binaris/06-bcn-def-admesos-examens-pnb.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-07ef22ccc9ce",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://agricultura.gencat.cat/web/.content/10-nautica-busseig/nautica-esbarjo/enllacos-documents/admissions-horaris/fitxers-binaris/06-bcn-def-admesos-examens-pee.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-ed95cac26779",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://agricultura.gencat.cat/web/.content/10-nautica-busseig/nautica-esbarjo/enllacos-documents/admissions-horaris/fitxers-binaris/06-bcn-def-admesos-examens-pi.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-d66d0de11802",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://agricultura.gencat.cat/web/.content/10-nautica-busseig/nautica-esbarjo/enllacos-documents/admissions-horaris/fitxers-binaris/06-bcn-def-admesos-examens-ci.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-2805b1edaebe",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Convocatorias/20261114_GC-PNB_Plantilla_Correctora.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-3c03659b0095",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Convocatorias/20261114_GC-PER_Plantilla_Correctora.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-5cb121de3701",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Convocatorias/20250712_GC-PY_Examen_Modulo_Generico.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-46e37070f015",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Convocatorias/20250712_GC-PY_Examen_Modulo_Navegacion.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-04ebcb9dcf05",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://icdceuta.es/wp-content/uploads/2026/11/SOL_CAPITAN_YATE_21_NOVIEMBRE_2026_CEUTA.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-79b75c2a1773",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://icdceuta.es/wp-content/uploads/2026/11/SOL_PATRON_YATE_21_NOVIEMBRE_2026_CEUTA.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-563ca9d7d301",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://icdceuta.es/wp-content/uploads/2026/11/SOL_PER_MODELO_A_21_NOVIEMBRE_2026_CEUTA.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-bd1bcc741a38",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://icdceuta.es/wp-content/uploads/2026/11/SOL_PER_MODELO_B_21_NOVIEMBRE_2026_CEUTA.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "contenido-sensible",
+      "hechoId": "ripa-vuelta-encontrada",
+      "detalle": "Hecho de riesgo alto: afecta a seguridad o normativa.",
+      "evidencia": {
+        "fuente": "Regla 14, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605"
+      }
+    }
+  ],
+  "propuestas": [
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "nomenclatura",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "amarre-fondeo",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "seguridad",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "legislacion",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "balizamiento",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "maniobra",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "emergencias",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "meteorologia",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "carta-navegacion",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "py-nav-carta",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "py-nav-teoria",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "cy-nav-calculo",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "cy-meteorologia",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    },
+    {
+      "tipo": "ampliar-conocimiento",
+      "unidadId": "cy-ingles",
+      "motivo": "Unidad del temario sin hechos verificados",
+      "evidencia": [],
+      "riesgo": "medio",
+      "requiereRevision": true
+    }
+  ],
+  "resumen": {
+    "hallazgos": 60,
+    "propuestas": 14,
+    "porTipo": {
+      "laguna-conocimiento": 14,
+      "ruido-documental": 1,
+      "documento-reciente": 44,
+      "contenido-sensible": 1
+    }
+  }
+}

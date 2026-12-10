@@ -119,6 +119,10 @@
     "preguntas": 1089,
     "suficiente": true,
     "aviso": null,
+    "esProbabilidad": false,
+    "advertenciaProbabilidad": null,
+    "muestra": null,
+    "repeticion": null,
     "conceptos": [
       {
         "unidadId": "nomenclatura",
@@ -286,6 +290,114 @@
         "sin determinar": 6
       },
       "documentosConTitulacion": 0
+    }
+  },
+  "inteligencia": {
+    "ia": {
+      "disponible": false,
+      "proveedor": null,
+      "modelo": null,
+      "motivo": "sin proveedor configurado",
+      "limites": null
+    },
+    "conocimiento": {
+      "base": {
+        "total": 7,
+        "comprobados": 7,
+        "porEstado": {
+          "comprobado": 7
+        },
+        "porRiesgo": {
+          "bajo": 6,
+          "alto": 1
+        },
+        "porTitulacion": {
+          "pnb": 5,
+          "per": 7,
+          "py": 6,
+          "cy": 5
+        },
+        "actualizado": "2026-12-10"
+      },
+      "candidatas": 7,
+      "descartadas": 7,
+      "verificadas": 4,
+      "rechazadas": [
+        {
+          "id": "gen2-milla-nautica-metros-hx9ztu",
+          "motivos": [
+            "duplicado: se parece demasiado a gen2-milla-nautica-metros-1h1rhzh (1.00)."
+          ]
+        },
+        {
+          "id": "gen2-nudo-milla-por-hora-1p05bs7",
+          "motivos": [
+            "duplicado: se parece demasiado a gen2-nudo-milla-por-hora-uc8wbo (1.00)."
+          ]
+        },
+        {
+          "id": "gen2-conversion-horas-minutos-ka78b0",
+          "motivos": [
+            "duplicado: se parece demasiado a gen2-conversion-horas-minutos-1ey3nrj (1.00)."
+          ]
+        }
+      ],
+      "motivos": [
+        "duplicado",
+        "duplicado",
+        "duplicado"
+      ],
+      "niveles": {
+        "A": 3,
+        "B": 0,
+        "C": 4
+      },
+      "publicacionAutomatica": false
+    },
+    "agente": {
+      "actualizado": "2026-12-10T16:35:15.673Z",
+      "hallazgos": 60,
+      "propuestas": 14,
+      "porTipo": {
+        "laguna-conocimiento": 14,
+        "ruido-documental": 1,
+        "documento-reciente": 44,
+        "contenido-sensible": 1
+      },
+      "ultimos": [
+        {
+          "tipo": "laguna-conocimiento",
+          "detalle": "La unidad nomenclatura no tiene ningún hecho comprobado."
+        },
+        {
+          "tipo": "laguna-conocimiento",
+          "detalle": "La unidad amarre-fondeo no tiene ningún hecho comprobado."
+        },
+        {
+          "tipo": "laguna-conocimiento",
+          "detalle": "La unidad seguridad no tiene ningún hecho comprobado."
+        },
+        {
+          "tipo": "laguna-conocimiento",
+          "detalle": "La unidad legislacion no tiene ningún hecho comprobado."
+        },
+        {
+          "tipo": "laguna-conocimiento",
+          "detalle": "La unidad balizamiento no tiene ningún hecho comprobado."
+        },
+        {
+          "tipo": "laguna-conocimiento",
+          "detalle": "La unidad maniobra no tiene ningún hecho comprobado."
+        },
+        {
+          "tipo": "laguna-conocimiento",
+          "detalle": "La unidad emergencias no tiene ningún hecho comprobado."
+        },
+        {
+          "tipo": "laguna-conocimiento",
+          "detalle": "La unidad meteorologia no tiene ningún hecho comprobado."
+        }
+      ]
     }
   },
   "publicacion": {

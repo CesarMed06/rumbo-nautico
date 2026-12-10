@@ -54,7 +54,45 @@ type Resumen = {
     conceptos: Concepto[]
     huecos: Hueco[]
     cobertura: { porTerritorio: Record<string, number>; porTitulacion: Record<string, number> }
+    esProbabilidad?: boolean
+    advertenciaProbabilidad?: string | null
+    muestra?: {
+      documentos: number
+      modelos: number
+      convocatorias: number
+      territorios: number
+      representativa: boolean
+      motivoNoRepresentativa: string
+      faltantes: string[]
+    } | null
+    repeticion?: { literal: number; conceptual: number; porcentajeLiteral: number } | null
   } | null
+  inteligencia?: {
+    ia: {
+      disponible: boolean
+      proveedor: string | null
+      modelo: string | null
+      motivo: string | null
+      limites: { maxTokens: number; maxPeticiones: number; timeoutMs: number } | null
+    }
+    conocimiento: {
+      base: { total: number; comprobados: number; porEstado: Record<string, number>; porRiesgo: Record<string, number> }
+      candidatas: number
+      descartadas: number
+      verificadas: number
+      rechazadas: { id: string; motivos: string[] }[]
+      motivos: string[]
+      niveles: { A: number; B: number; C: number }
+      publicacionAutomatica: boolean
+    } | null
+    agente: {
+      actualizado: string | null
+      hallazgos: number
+      propuestas: number
+      porTipo: Record<string, number>
+      ultimos: { tipo: string; detalle: string }[]
+    } | null
+  }
   publicacion: {
     publicadas: number
     actualizado: string | null
@@ -110,7 +148,10 @@ function TablaTerritorios({ datos }: { datos: Record<string, number> }) {
 }
 
 export default function Inteligencia() {
-  const { archivo, analisis, fuentes, investigacion, publicacion } = datos
+  const { archivo, analisis, fuentes, investigacion, publicacion, inteligencia } = datos
+  const ia = inteligencia?.ia
+  const conocimiento = inteligencia?.conocimiento
+  const agente = inteligencia?.agente
 
   return (
     <>
@@ -248,6 +289,19 @@ export default function Inteligencia() {
             Estas cifras describen los documentos analizados. No son una predicción de las preguntas
             de la próxima convocatoria ni una garantía de que un tema vaya a aparecer.
           </p>
+          {analisis.muestra && (
+            <p className="nota">
+              Muestra: {analisis.muestra.documentos} documentos, {analisis.muestra.convocatorias} convocatorias y{' '}
+              {analisis.muestra.territorios} territorios. No es representativa de todo el Estado.{' '}
+              {analisis.muestra.faltantes.join(' ')}
+            </p>
+          )}
+          {analisis.repeticion && (
+            <p className="nota">
+              Repetición literal entre documentos: {analisis.repeticion.literal} preguntas. Repetición con los mismos
+              valores: {analisis.repeticion.conceptual}.
+            </p>
+          )}
         </>
       )}
 
@@ -267,6 +321,98 @@ export default function Inteligencia() {
               </li>
             ))}
           </ul>
+        </>
+      )}
+
+      <h2>Inteligencia artificial</h2>
+      {ia?.disponible ? (
+        <p className="nota">
+          Proveedor activo: <strong>{ia.proveedor}</strong> · modelo <strong>{ia.modelo}</strong>. Límites de esta
+          ejecución: {ia.limites?.maxPeticiones ?? 0} peticiones, {ia.limites?.maxTokens ?? 0} tokens de salida y{' '}
+          {Math.round((ia.limites?.timeoutMs ?? 0) / 1000)} s por petición.
+        </p>
+      ) : (
+        <p className="nota">
+          No hay ningún proveedor de IA configurado. El motor funciona igual con reglas y cálculos. Motivo: {ia?.motivo ?? 'sin proveedor'}.
+        </p>
+      )}
+      <p className="nota">
+        El coste depende del proveedor y del plan contratado. NAUTEMA no supone que haya uso gratuito ilimitado ni
+        envía claves al navegador.
+      </p>
+
+      <h2>Conocimiento verificado</h2>
+      {!conocimiento ? (
+        <p className="nota">Todavía no hay una pasada de conocimiento registrada.</p>
+      ) : (
+        <>
+          <p className="nota">
+            {conocimiento.base.comprobados} de {conocimiento.base.total} hechos están comprobados. Cada hecho exige
+            fuente oficial, referencia exacta y un fragmento citado. Un hecho pendiente no se usa para generar.
+          </p>
+          <div className="panel-progreso">
+            <div>
+              <strong>{conocimiento.candidatas}</strong>
+              <span>preguntas candidatas generadas con hechos</span>
+            </div>
+            <div>
+              <strong>{conocimiento.verificadas}</strong>
+              <span>preguntas que superan el verificador</span>
+            </div>
+            <div>
+              <strong>{conocimiento.niveles?.A ?? 0}</strong>
+              <span>candidatas de nivel A (cálculo comprobable)</span>
+            </div>
+            <div>
+              <strong>{conocimiento.niveles?.C ?? 0}</strong>
+              <span>en cuarentena</span>
+            </div>
+          </div>
+          {conocimiento.rechazadas.length > 0 && (
+            <ul>
+              {conocimiento.rechazadas.map((rechazada) => (
+                <li key={rechazada.id}>
+                  <strong>{rechazada.id}</strong>: {rechazada.motivos.join(' ')}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="nota">
+            La publicación automática está desactivada. Ninguna de estas candidatas llega al banco visible sin el paso
+            manual de publicación.
+          </p>
+        </>
+      )}
+
+      <h2>Agente investigador</h2>
+      {!agente ? (
+        <p className="nota">Todavía no hay un análisis del agente.</p>
+      ) : (
+        <>
+          <p className="nota">
+            Último análisis: {fecha(agente.actualizado)}. {agente.hallazgos} hallazgos y {agente.propuestas}{' '}
+            propuestas con su evidencia. El agente no ejecuta órdenes encontradas en páginas externas.
+          </p>
+          {agente.ultimos.length > 0 && (
+            <div className="tabla-scroll" tabIndex={0}>
+              <table className="tabla-examen">
+                <thead>
+                  <tr>
+                    <th scope="col">Tipo</th>
+                    <th scope="col">Detalle</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {agente.ultimos.map((hallazgo) => (
+                    <tr key={`${hallazgo.tipo}-${hallazgo.detalle}`}>
+                      <td>{hallazgo.tipo}</td>
+                      <td>{hallazgo.detalle}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
         </>
       )}
 

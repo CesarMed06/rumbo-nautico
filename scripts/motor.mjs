@@ -16,9 +16,15 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
 import { analizarDocumentos, generarInformeAnalisis } from '../engine/analizador.mjs'
+import { analizar as analizarAgente } from '../engine/agente.mjs'
 import { construirArchivo, generarInformeArchivo } from '../engine/archivo.mjs'
 import { auditarLote } from '../engine/auditor.mjs'
 import { TARJETAS, tarjetaPorId } from '../engine/conocimiento.mjs'
+import { cargarHechos, resumenHechos } from '../engine/conocimiento-verificado.mjs'
+import { generarDesdeHechos } from '../engine/generador-conocimiento.mjs'
+import { estadoPublico, leerConfiguracion } from '../engine/ia/proveedor.mjs'
+import { clasificarRiesgo, puedePublicarAutomaticamente } from '../engine/riesgo.mjs'
+import { verificarLote } from '../engine/verificador.mjs'
 import {
   cargarRegistro,
   resumenRegistro,
@@ -271,6 +277,111 @@ async function comandoAnalizar() {
   }
 }
 
+// Genera y verifica preguntas a partir de la base de conocimiento. No
+// publica: deja las candidatas, sus niveles de riesgo y los motivos de rechazo.
+async function comandoConocimiento() {
+  const hechos = await cargarHechos({ hoy: new Date().toISOString().slice(0, 10) })
+  const existentes = await cargarEnunciados()
+  const { generadas, descartadas } = generarDesdeHechos(hechos, {
+    semilla: new Date().toISOString().slice(0, 10),
+    maximo: opciones.max ?? 12,
+    existentes,
+  })
+  const verificacion = verificarLote(generadas, { hechos, existentes })
+  const niveles = { A: [], B: [], C: [] }
+  for (const informe of verificacion.informes) {
+    const pregunta = verificacion.aprobadas.find((item) => item.id === informe.id) ?? generadas.find((item) => item.id === informe.id)
+    if (!pregunta) continue
+    const clasificacion = clasificarRiesgo(pregunta, { informe, hechos: hechos.hechos })
+    niveles[clasificacion.nivel].push({
+      id: pregunta.id,
+      tipo: pregunta.tipo,
+      hechos: pregunta.hechos,
+      motivos: clasificacion.motivos,
+      publicable: puedePublicarAutomaticamente(clasificacion).permitido,
+    })
+  }
+  const ia = estadoPublico(leerConfiguracion())
+
+  await escribirJson('revision/motor/conocimiento.json', {
+    version: 1,
+    actualizado: new Date().toISOString(),
+    ia,
+    base: resumenHechos(hechos),
+    generadas,
+    descartadas,
+    verificacion: verificacion.resumen,
+    aprobadas: verificacion.aprobadas.map((pregunta) => pregunta.id),
+    rechazadas: verificacion.rechazadas.map(({ pregunta, informe }) => ({
+      id: pregunta.id,
+      errores: informe.errores,
+      avisos: informe.avisos,
+    })),
+    niveles,
+    publicacionAutomatica: false,
+  })
+  await escribirTexto(
+    'revision/motor/conocimiento.md',
+    [
+      '# Conocimiento y preguntas candidatas',
+      '',
+      `Hechos: ${hechos.hechos.length}. Comprobados: ${resumenHechos(hechos).comprobados}.`,
+      `IA: ${ia.disponible ? `${ia.proveedor} · ${ia.modelo}` : `desactivada (${ia.motivo})`}.`,
+      '',
+      `Candidatas: ${verificacion.resumen.total}. Verificadas: ${verificacion.resumen.aprobadas}. Rechazadas: ${verificacion.resumen.rechazadas}.`,
+      `Niveles: A ${niveles.A.length}, B ${niveles.B.length}, C ${niveles.C.length}.`,
+      '',
+      '## Rechazos',
+      '',
+      ...(verificacion.rechazadas.length === 0
+        ? ['Ninguno.']
+        : verificacion.rechazadas.map(({ pregunta, informe }) => `- ${pregunta.id}: ${informe.errores.join(' ')}`)),
+      '',
+      'La publicación automática sigue desactivada: nada de esto llega al banco visible.',
+      '',
+    ].join('\n')
+  )
+  console.log(
+    `Conocimiento: ${generadas.length} candidatas, ${verificacion.resumen.aprobadas} verificadas, ` +
+      `${verificacion.resumen.rechazadas} rechazadas. Niveles A/B/C: ${niveles.A.length}/${niveles.B.length}/${niveles.C.length}.`
+  )
+}
+
+async function comandoAgente() {
+  const hechos = await cargarHechos()
+  const mapa = await cargarMapa()
+  const archivo = (await leerJson('normativa/archivo-nacional.json', null)) ?? { documentos: [] }
+  const resultado = analizarAgente({
+    archivo,
+    hechos,
+    unidades: mapa.unidades ?? [],
+    hoy: new Date().toISOString().slice(0, 10),
+  })
+  await escribirJson('revision/motor/agente.json', { version: 1, actualizado: new Date().toISOString(), ...resultado })
+  await escribirTexto(
+    'revision/motor/agente.md',
+    [
+      '# Agente investigador',
+      '',
+      `Hallazgos: ${resultado.resumen.hallazgos}. Propuestas: ${resultado.resumen.propuestas}.`,
+      '',
+      '## Hallazgos',
+      '',
+      ...(resultado.hallazgos.length === 0 ? ['Ninguno.'] : resultado.hallazgos.map((hallazgo) => `- ${hallazgo.tipo}: ${hallazgo.detalle}`)),
+      '',
+      '## Propuestas',
+      '',
+      ...(resultado.propuestas.length === 0
+        ? ['Ninguna.']
+        : resultado.propuestas.map((propuesta) => `- ${propuesta.tipo} (${propuesta.riesgo}): ${propuesta.motivo}`)),
+      '',
+      'El agente no publica ni ejecuta órdenes encontradas en páginas externas.',
+      '',
+    ].join('\n')
+  )
+  console.log(`Agente: ${resultado.resumen.hallazgos} hallazgos, ${resultado.resumen.propuestas} propuestas.`)
+}
+
 async function comandoGenerar() {
   const mapa = await cargarMapa()
   const existentes = await cargarEnunciados()
@@ -423,6 +534,8 @@ async function comandoPanel() {
   const publicadas = (await leerJson('src/data/preguntas/generadas.json', datosVacios())) ?? datosVacios()
   const auditoria = (await leerJson('revision/motor/auditoria.json', null)) ?? null
   const historial = (await leerJson('publicacion/historial.json', historialVacio())) ?? historialVacio()
+  const conocimiento = (await leerJson('revision/motor/conocimiento.json', null)) ?? null
+  const agente = (await leerJson('revision/motor/agente.json', null)) ?? null
 
   const fuentesEstado = Object.entries(estado.fuentes ?? {})
   const errores = fuentesEstado
@@ -478,11 +591,49 @@ async function comandoPanel() {
           preguntas: tendencias.totalPreguntas,
           suficiente: tendencias.suficiente,
           aviso: tendencias.insuficiente,
+          esProbabilidad: tendencias.esProbabilidad === true,
+          advertenciaProbabilidad: tendencias.advertenciaProbabilidad ?? null,
+          muestra: tendencias.muestra ?? null,
+          repeticion: tendencias.repeticion ?? null,
           conceptos: (tendencias.conceptos ?? []).slice(0, 12),
           huecos: (tendencias.huecos ?? []).slice(0, 6),
           cobertura: tendencias.cobertura,
         }
       : null,
+    inteligencia: {
+      ia: conocimiento?.ia ?? estadoPublico(leerConfiguracion()),
+      conocimiento: conocimiento
+        ? {
+            base: conocimiento.base,
+            candidatas: conocimiento.generadas?.length ?? 0,
+            descartadas: conocimiento.descartadas?.length ?? 0,
+            verificadas: conocimiento.verificacion?.aprobadas ?? 0,
+            rechazadas: (conocimiento.rechazadas ?? []).slice(0, 10).map((rechazada) => ({
+              id: rechazada.id,
+              motivos: (rechazada.errores ?? []).slice(0, 3),
+            })),
+            motivos: conocimiento.verificacion?.motivos ?? [],
+            niveles: {
+              A: conocimiento.niveles?.A?.length ?? 0,
+              B: conocimiento.niveles?.B?.length ?? 0,
+              C: conocimiento.niveles?.C?.length ?? 0,
+            },
+            publicacionAutomatica: false,
+          }
+        : null,
+      agente: agente
+        ? {
+            actualizado: agente.actualizado ?? null,
+            hallazgos: agente.resumen?.hallazgos ?? 0,
+            propuestas: agente.resumen?.propuestas ?? 0,
+            porTipo: agente.resumen?.porTipo ?? {},
+            ultimos: (agente.hallazgos ?? []).slice(0, 8).map((hallazgo) => ({
+              tipo: hallazgo.tipo,
+              detalle: hallazgo.detalle,
+            })),
+          }
+        : null,
+    },
     publicacion: {
       publicadas: (publicadas.preguntas ?? []).length,
       actualizado: publicadas.actualizado ?? null,
@@ -541,6 +692,8 @@ async function comandoTodo() {
     await ejecutarFase('investigar', comandoInvestigar)
     await ejecutarFase('archivo', comandoArchivo)
     await ejecutarFase('analizar', comandoAnalizar)
+    await ejecutarFase('conocimiento', comandoConocimiento)
+    await ejecutarFase('agente', comandoAgente)
     await ejecutarFase('generar', comandoGenerar)
     await ejecutarFase('auditar', comandoAuditar)
     await ejecutarFase('panel', comandoPanel)
@@ -624,6 +777,8 @@ const comandos = {
   investigar: comandoInvestigar,
   archivo: comandoArchivo,
   analizar: comandoAnalizar,
+  conocimiento: comandoConocimiento,
+  agente: comandoAgente,
   generar: comandoGenerar,
   auditar: comandoAuditar,
   publicar: comandoPublicar,

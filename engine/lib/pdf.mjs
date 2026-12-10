@@ -30,21 +30,108 @@ function decodificarHex(cadena) {
   return Buffer.from(bytes).toString('latin1')
 }
 
-// Recorre los operadores de texto de un flujo ya descomprimido.
+// Reconstruye líneas reales a partir de la posición del texto.
+// Los PDF oficiales colocan cada fragmento con Tm/Td; sin leer esas
+// coordenadas todo el documento queda en una sola línea y es imposible
+// distinguir el número de una pregunta de una cifra del enunciado.
 function textoDeContenido(contenido) {
-  const piezas = []
-  const regex = /\((?:[^()\\]|\\.|\((?:[^()\\]|\\.)*\))*\)|<[0-9A-Fa-f\s]+>/g
-  let coincidencia
-  while ((coincidencia = regex.exec(contenido)) !== null) {
-    const bruto = coincidencia[0]
-    const valor = bruto.startsWith('<') ? decodificarHex(bruto.slice(1, -1)) : desescapar(bruto.slice(1, -1))
-    const contexto = contenido.slice(Math.max(0, coincidencia.index - 40), coincidencia.index)
-    // Solo interesan las cadenas que forman parte de un operador de texto.
-    if (/(Tj|TJ|Td|TD|T\*|\])\s*$/.test(contexto) || /Tj|TJ/.test(contenido.slice(coincidencia.index, coincidencia.index + 60))) {
-      piezas.push(valor)
+  const tokens = contenido.match(
+    /\((?:[^()\\]|\\.|\((?:[^()\\]|\\.)*\))*\)|<[0-9A-Fa-f\s]+>|\[|\]|\/[^\s/<>\[\]()]+|[-+]?(?:\d+\.?\d*|\.\d+)|\b(?:Tm|Td|TD|T\*|Tj|TJ|TL|BT|ET)\b/g
+  )
+  if (!tokens) return ''
+
+  const lineas = []
+  let linea = ''
+  let x = 0
+  let y = 0
+  let ultimaY = null
+  let leading = 12
+  let numeros = []
+  let enArreglo = false
+  let arreglo = []
+  let cadenaSuelta = null
+
+  const añadir = (texto) => {
+    if (!texto) return
+    if (ultimaY !== null && Math.abs(y - ultimaY) > 2) {
+      lineas.push(linea)
+      linea = ''
     }
+    const limpio = texto.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
+    if (!limpio) return
+    if (linea && !/\s$/.test(linea) && !/^\s/.test(limpio) && !/[-–/]$/.test(linea)) linea += ' '
+    linea += limpio
+    ultimaY = y
   }
-  return piezas.join(' ')
+
+  for (const token of tokens) {
+    if (token.startsWith('(') || token.startsWith('<')) {
+      const valor = token.startsWith('<')
+        ? decodificarHex(token.slice(1, -1))
+        : desescapar(token.slice(1, -1))
+      if (enArreglo) arreglo.push(valor)
+      else cadenaSuelta = valor
+      continue
+    }
+    if (token === '[') {
+      enArreglo = true
+      arreglo = []
+      continue
+    }
+    if (token === ']') {
+      enArreglo = false
+      continue
+    }
+    if (/^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(token)) {
+      const numero = Number(token)
+      numeros.push(numero)
+      if (enArreglo && numero <= -100) arreglo.push(' ')
+      continue
+    }
+    if (token === 'Tm') {
+      if (numeros.length >= 6) {
+        x = numeros[numeros.length - 2]
+        y = numeros[numeros.length - 1]
+      }
+      numeros = []
+      continue
+    }
+    if (token === 'Td' || token === 'TD') {
+      if (numeros.length >= 2) {
+        x += numeros[numeros.length - 2]
+        y += numeros[numeros.length - 1]
+      }
+      numeros = []
+      continue
+    }
+    if (token === 'TL') {
+      if (numeros.length >= 1) leading = numeros[numeros.length - 1]
+      numeros = []
+      continue
+    }
+    if (token === 'T*') {
+      y -= leading
+      numeros = []
+      continue
+    }
+    if (token === 'Tj') {
+      añadir(cadenaSuelta)
+      cadenaSuelta = null
+      numeros = []
+      continue
+    }
+    if (token === 'TJ') {
+      for (const pieza of arreglo) añadir(pieza)
+      arreglo = []
+      numeros = []
+      continue
+    }
+    // BT, ET y el resto de operadores no cambian de línea por sí mismos.
+    numeros = []
+  }
+
+  if (linea) lineas.push(linea)
+  return lineas.join('\n')
 }
 
 export function extraerTextoPdf(bytes) {
@@ -94,9 +181,10 @@ export function extraerTextoPdf(bytes) {
   }
 
   const texto = textos
-    .join('\n')
+    .join('\n\f\n')
     .replace(/[ \t]+/g, ' ')
-    .replace(/\s*\n\s*/g, '\n')
+    .replace(/ *\n */g, '\n')
+    .replace(/\n{2,}/g, '\n')
     .trim()
 
   return {

@@ -6,61 +6,140 @@ import { normalizar } from './lib/nombres.mjs'
 const MINIMO_DOCUMENTOS = 4
 const MINIMO_PREGUNTAS = 20
 
-// Separa el texto de un examen en preguntas numeradas con cuatro opciones.
-// El texto de un PDF llega en una sola tirada de palabras: no se puede confiar
-// en los saltos de línea, así que se localizan los números y las marcas a), b),
-// c) y d) dentro del texto continuo.
+// Cabeceras y pies que se repiten en los PDF oficiales y no forman parte de
+// ninguna pregunta.
+const RUIDO = /^(MINISTERIO|DIRECCIÓN|SECRETARÍA|ÁREA FUNCIONAL|EXAMEN DE|Código de Test|Página\b|Pag\.\b|GOBIERNO DE|CONSEJERÍA)/i
+const OPCION = /^([a-dA-D])[).]\s*(.*)$/
+const NUMERO = /^(\d{1,3})(?:[.)](?!\d)|\s+)(.*)$/
+
+function paginasYLineas(texto) {
+  const paginas = String(texto ?? '').split('\f')
+  const lineas = []
+  paginas.forEach((pagina, indice) => {
+    for (const bruta of pagina.split('\n')) {
+      const limpia = bruta
+        .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+      if (limpia && !RUIDO.test(limpia)) lineas.push({ texto: limpia, pagina: indice + 1 })
+    }
+  })
+  return lineas
+}
+
+// Separa una línea con varias opciones («a) ... b) ... c) ... d) ...») en
+// fragmentos independientes. Algunos organismos maquetan así el examen.
+function fragmentosDeLinea(linea) {
+  const marcas = [...linea.matchAll(/(?:^|\s)([a-dA-D])[).]\s+/g)]
+  if (marcas.length < 2) return [linea]
+  const piezas = []
+  const antes = linea.slice(0, marcas[0].index).trim()
+  if (antes) piezas.push(antes)
+  marcas.forEach((marca, i) => {
+    const desde = marca.index + marca[0].length
+    const hasta = i + 1 < marcas.length ? marcas[i + 1].index : linea.length
+    piezas.push(`${marca[1]}) ${linea.slice(desde, hasta).trim()}`)
+  })
+  return piezas
+}
+
+function esInicioDePregunta(linea) {
+  const coincidencia = linea.match(NUMERO)
+  if (!coincidencia) return null
+  const numero = Number(coincidencia[1])
+  const resto = coincidencia[2].trim()
+  // Un examen real no suele pasar de 60 preguntas por modelo. Las cifras del
+  // enunciado («983 milibares») quedan fuera aunque empiecen la línea.
+  if (numero < 1 || numero > 60 || resto.length < 3) return null
+  if (!/^[A-ZÁÉÍÓÚÑÜ¿¡"«“]/.test(resto)) return null
+  return { numero, resto }
+}
+
+/**
+ * Extrae preguntas de un examen ya convertido a texto con líneas.
+ * Cada pregunta conserva página, posición, número y confianza. La numeración
+ * debe avanzar: un número suelto dentro de un enunciado no abre un bloque.
+ */
 export function extraerPreguntas(texto) {
-  const limpio = String(texto ?? '')
-    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
+  const lineas = paginasYLineas(texto)
+  const candidatos = []
+  for (let i = 0; i < lineas.length; i += 1) {
+    const inicio = esInicioDePregunta(lineas[i].texto)
+    if (inicio) candidatos.push({ indice: i, ...inicio })
+  }
 
-  const numeros = [...limpio.matchAll(/(?:^|\s)(\d{1,3})[.)]?\s+/g)]
-  const bloques = []
+  const extraidas = []
+  let secuencia = 0
+  let ultimoNumero = 0
 
-  for (let i = 0; i < numeros.length; i += 1) {
-    const inicio = numeros[i].index + numeros[i][0].length
-    const fin = i + 1 < numeros.length ? numeros[i + 1].index : limpio.length
-    const bloque = limpio.slice(inicio, fin)
-    if (bloque.length < 20) continue
+  for (let c = 0; c < candidatos.length; c += 1) {
+    const { indice, numero, resto } = candidatos[c]
+    const fin = c + 1 < candidatos.length ? candidatos[c + 1].indice : lineas.length
+    let enunciado = resto
+    const opciones = []
+    let actual = null
 
-    const marcas = [...bloque.matchAll(/(?:^|\s)([a-d])\)\s+/g)]
-    if (marcas.length < 4) continue
-    // Busca una secuencia a, b, c, d en orden.
-    let secuencia = null
-    for (let j = 0; j + 3 < marcas.length; j += 1) {
-      if (
-        marcas[j][1].toLowerCase() === 'a' &&
-        marcas[j + 1][1].toLowerCase() === 'b' &&
-        marcas[j + 2][1].toLowerCase() === 'c' &&
-        marcas[j + 3][1].toLowerCase() === 'd'
-      ) {
-        secuencia = j
-        break
+    for (let i = indice + 1; i < fin; i += 1) {
+      for (const fragmento of fragmentosDeLinea(lineas[i].texto)) {
+        const opcion = fragmento.match(OPCION)
+        if (opcion) {
+          if (actual !== null) opciones.push(actual)
+          actual = opcion[2].trim()
+        } else if (actual !== null) {
+          actual += ` ${fragmento}`
+        } else {
+          enunciado += ` ${fragmento}`
+        }
       }
     }
-    if (secuencia === null) continue
+    if (actual !== null) opciones.push(actual)
 
-    const enunciado = bloque.slice(0, marcas[secuencia].index).trim()
-    const opciones = []
-    for (let j = secuencia; j < secuencia + 4; j += 1) {
-      const desde = marcas[j].index + marcas[j][0].length
-      const hasta = j + 1 < secuencia + 4 ? marcas[j + 1].index : bloque.length
-      opciones.push(bloque.slice(desde, hasta).trim())
-    }
+    const letras = opciones.length
+    if (letras !== 4 || opciones.some((opcion) => opcion.length === 0)) continue
+    if (enunciado.trim().length < 10) continue
 
-    if (
-      enunciado.length < 15 ||
-      opciones.length !== 4 ||
-      opciones.some((opcion) => opcion.length < 1) ||
-      /^[a-d]\)/i.test(enunciado)
-    ) {
+    // La numeración debe ser consecutiva. Si salta, el candidato se descarta:
+    // es una cifra del texto, no una pregunta. Un salto de uno o dos números
+    // se acepta como confianza media (puede faltar una pregunta anulada).
+    if (numero === 1) {
+      secuencia += 1
+      ultimoNumero = 0
+    } else if (ultimoNumero === 0) {
+      // El documento puede empezar en una página intermedia.
+      secuencia += 1
+    } else if (numero <= ultimoNumero) {
       continue
     }
-    bloques.push({ numero: Number(numeros[i][1]), enunciado, opciones })
+    const salto = ultimoNumero === 0 ? 0 : numero - ultimoNumero
+    if (salto > 3) continue
+    ultimoNumero = numero
+
+    extraidas.push({
+      numero,
+      enunciado: enunciado.trim(),
+      opciones: opciones.map((opcion) => opcion.trim()),
+      pagina: lineas[indice].pagina,
+      posicion: indice,
+      secuencia,
+      confianza: salto <= 1 ? 'alta' : 'media',
+    })
   }
-  return bloques
+
+  // Un bloque de menos de cinco preguntas no es un examen: no se usa como
+  // estadística fiable, pero se conserva como extracción dudosa.
+  const porSecuencia = new Map()
+  for (const pregunta of extraidas) {
+    porSecuencia.set(pregunta.secuencia, (porSecuencia.get(pregunta.secuencia) ?? 0) + 1)
+  }
+  for (const pregunta of extraidas) {
+    if (porSecuencia.get(pregunta.secuencia) < 5) {
+      pregunta.confianza = 'baja'
+      pregunta.valida = false
+    } else {
+      pregunta.valida = true
+    }
+  }
+  return extraidas
 }
 
 function patronesDe(mapa) {
@@ -99,8 +178,35 @@ export function clasificarPregunta(pregunta, mapa) {
   }
 }
 
+function claveOpciones(pregunta) {
+  return pregunta.opciones.map((opcion) => normalizar(opcion)).sort().join('|')
+}
+
 export function analizarTextoExamen(texto, mapa) {
-  const preguntas = extraerPreguntas(texto).map((pregunta) => clasificarPregunta(pregunta, mapa))
+  const extraidas = extraerPreguntas(texto)
+  const validas = extraidas.filter((pregunta) => pregunta.valida)
+  const vistas = new Set()
+  const unicas = []
+  for (const pregunta of validas) {
+    const clave = claveOpciones(pregunta)
+    if (vistas.has(clave)) continue
+    vistas.add(clave)
+    unicas.push(pregunta)
+  }
+
+  const preguntas = unicas.map((pregunta) => {
+    const clasificacion = clasificarPregunta(pregunta, mapa)
+    return {
+      documentoId: null,
+      pagina: pregunta.pagina,
+      posicion: pregunta.posicion,
+      numero: pregunta.numero,
+      secuencia: pregunta.secuencia,
+      confianza: pregunta.confianza,
+      validacion: 'valida',
+      ...clasificacion,
+    }
+  })
   const porUnidad = {}
   let sinClasificar = 0
   for (const pregunta of preguntas) {
@@ -110,7 +216,20 @@ export function analizarTextoExamen(texto, mapa) {
     }
     porUnidad[pregunta.unidadId] = (porUnidad[pregunta.unidadId] ?? 0) + 1
   }
-  return { total: preguntas.length, porUnidad, sinClasificar, preguntas }
+  return {
+    total: preguntas.length,
+    extraidas: extraidas.length,
+    validas: validas.length,
+    duplicadasInternas: validas.length - unicas.length,
+    dudosas: extraidas.filter((pregunta) => !pregunta.valida).length,
+    porConfianza: {
+      alta: validas.filter((pregunta) => pregunta.confianza === 'alta').length,
+      media: validas.filter((pregunta) => pregunta.confianza === 'media').length,
+    },
+    porUnidad,
+    sinClasificar,
+    preguntas,
+  }
 }
 
 function mesesEntre(fechaIso, hoy) {

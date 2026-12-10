@@ -1,14 +1,14 @@
 # Archivo nacional · 2026-12-10
 
 Documentos catalogados: 746.
-Documentos publicables como metadatos: 44.
+Documentos publicables como metadatos: 52.
 Parejas cuestionario/plantilla: 28 (0 con rectificación).
 
 ## Por estado
 
-- detectado: 692
-- verificado-contenido: 44
-- verificado-metadatos: 10
+- detectado: 681
+- verificado-contenido: 52
+- verificado-metadatos: 13
 
 ## Por territorio
 

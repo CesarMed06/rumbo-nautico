@@ -222,7 +222,8 @@ export function analizarTextoExamen(texto, mapa) {
       validacion: 'valida',
       // Solo huellas: no se conserva el texto de la pregunta.
       clave: huellaCorta(claveOpciones(pregunta)),
-      claveValores: huellaCorta(claveValores(pregunta)),
+      // Sin cifras no hay firma de valores: no debe contar como repetición.
+      claveValores: claveValores(pregunta) ? huellaCorta(claveValores(pregunta)) : null,
       ...clasificacion,
     }
   })
@@ -238,7 +239,7 @@ export function analizarTextoExamen(texto, mapa) {
   return {
     total: preguntas.length,
     claves: preguntas.map((pregunta) => pregunta.clave),
-    clavesValores: preguntas.map((pregunta) => pregunta.claveValores),
+    clavesValores: preguntas.map((pregunta) => pregunta.claveValores).filter(Boolean),
     extraidas: extraidas.length,
     validas: validas.length,
     duplicadasInternas: validas.length - unicas.length,
@@ -359,9 +360,10 @@ export function calcularTendencias(observaciones, { mapa, hoy = new Date().toISO
   const unicosValores = new Set(valores).size
   const repeticion = {
     literal: Math.max(0, claves.length - unicasClaves),
-    conceptual: Math.max(0, claves.length - unicosValores),
-    conceptualPropia: Math.max(0, unicasClaves - unicosValores),
+    conValores: valores.length,
+    conceptual: Math.max(0, valores.length - unicosValores),
     porcentajeLiteral: claves.length > 0 ? Number(((claves.length - unicasClaves) / claves.length).toFixed(4)) : 0,
+    porcentajeConceptual: valores.length > 0 ? Number(((valores.length - unicosValores) / valores.length).toFixed(4)) : 0,
   }
   const muestra = {
     documentos: documentos.length,

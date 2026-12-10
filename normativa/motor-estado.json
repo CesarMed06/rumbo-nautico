@@ -3,6 +3,17 @@
   "actualizado": "2026-12-10",
   "ejecuciones": [
     {
+      "inicio": "2026-12-10T16:38:58.010Z",
+      "fin": "2026-12-10T16:41:01.735Z",
+      "fuentes": 19,
+      "correctas": 13,
+      "errores": 6,
+      "documentosNuevos": 0,
+      "desaparecidos": 0,
+      "rechazos": 0,
+      "modo": "completo"
+    },
+    {
       "inicio": "2026-12-10T15:43:47.038Z",
       "fin": "2026-12-10T15:45:50.949Z",
       "fuentes": 19,
@@ -69,7 +80,7 @@
       "url": "https://www.juntadeandalucia.es/organismos/culturaydeporte/areas/deporte/formacion-investigacion-innovacion/titulaciones-nauticas/paginas/cuestionarios-examenes.html",
       "hash": "95185c846a34743c",
       "titulo": "Cuestionarios de exámenes - Junta de Andalucía",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [
         {
           "url": "https://www.juntadeandalucia.es/sites/default/files/2026-07/DOC-170-Certificado_de_Conformidad_ENS_ADA15__PORTALJDA__MEDIA_2026_signed.pdf",
@@ -386,20 +397,20 @@
           "anio": 2026,
           "modulo": "reducido",
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 125258,
+          "huella": "7cf8a5ddc9760c1bb34161dc",
+          "paginas": 1,
+          "palabras": 0,
+          "estado": "descargado",
           "detectado": "2026-12-10T15:06:24.748Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
-          "etag": null,
-          "ultimaModificacion": null
+          "etag": "\"6afadaab-1e94a\"",
+          "ultimaModificacion": "Mon, 16 Nov 2026 10:27:55 GMT"
         },
         {
           "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/2026_3-SOL_PY_modulo_generico.pdf",
@@ -408,20 +419,20 @@
           "anio": 2026,
           "modulo": "genérico",
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 136712,
+          "huella": "bb19ac2b763a1b963b359d86",
+          "paginas": 1,
+          "palabras": 0,
+          "estado": "descargado",
           "detectado": "2026-12-10T15:06:24.748Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
-          "etag": null,
-          "ultimaModificacion": null
+          "etag": "\"6afadabd-21608\"",
+          "ultimaModificacion": "Mon, 16 Nov 2026 10:28:13 GMT"
         },
         {
           "url": "https://www.juntadeandalucia.es/sites/default/files/inline-files/2026/11/2026_3-SOL_PY_modulo_navegacion.pdf",
@@ -1729,7 +1740,7 @@
       "url": "https://mar.xunta.gal/es/formacion/informacion-del-alumnado/titulaciones-de-recreo",
       "hash": "2625521a4e33ad48",
       "titulo": "Titulaciones de recreo | Portal da Consellería do Mar",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [
         {
           "url": "https://mar.xunta.gal/sites/default/files/informacion_alumnado/lecer/Listado-actualizado-Escolas-Lecer-150424.pdf",
@@ -2794,20 +2805,20 @@
           "anio": null,
           "modulo": null,
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 1141565,
+          "huella": "b0122b7525ab89df1cf65906",
+          "paginas": 10,
+          "palabras": 0,
+          "estado": "descargado",
           "detectado": "2026-12-10T14:56:17.896Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
           "etag": null,
-          "ultimaModificacion": null
+          "ultimaModificacion": "Tue, 07 Jul 2026 07:47:41 GMT"
         },
         {
           "url": "https://mar.xunta.gal/sites/default/files/informacion_alumnado/2026-07/Listaxe-provisional-de-cualificacions-de-PNB.pdf",
@@ -2926,20 +2937,20 @@
           "anio": 2026,
           "modulo": null,
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 271502,
+          "huella": "5fd02e65ee5114533c3262eb",
+          "paginas": 19,
+          "palabras": 14278,
+          "estado": "verificado",
           "detectado": "2026-12-10T14:56:17.896Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
           "etag": null,
-          "ultimaModificacion": null
+          "ultimaModificacion": "Thu, 09 Jul 2026 06:21:46 GMT"
         },
         {
           "url": "https://mar.xunta.gal/sites/default/files/informacion_alumnado/2026-07/DILIXENCIA_PLANTILLA_PER_07-07-2026.pdf",
@@ -9043,7 +9054,7 @@
       "url": "https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo",
       "hash": "1643182a3a4a3036",
       "titulo": "Exámenes teóricos | Ministerio de Transportes y Movilidad Sostenible",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [
         {
           "url": "https://www.transportes.gob.es/recursos_mfom/paginabasica/recursos/solicitud_revision_examen_titulos_de_recreo_8.pdf",
@@ -9404,20 +9415,20 @@
           "anio": 2025,
           "modulo": null,
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 364474,
+          "huella": "6bf2669e57c0ad48f77a31f1",
+          "paginas": 12,
+          "palabras": 1012,
+          "estado": "verificado",
           "detectado": "2026-12-10T14:56:17.896Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
-          "etag": null,
-          "ultimaModificacion": null
+          "etag": "0x8DD9D2D125A3A0C",
+          "ultimaModificacion": "Tue, 27 May 2025 14:45:06 GMT"
         },
         {
           "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion-plantilla-respuestas-examenes-per---pnb-02-y-04_abril-2025_vi.pdf",
@@ -9426,20 +9437,20 @@
           "anio": 2025,
           "modulo": null,
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 409922,
+          "huella": "2c754f54337f24ac13aa0e2b",
+          "paginas": 1,
+          "palabras": 786,
+          "estado": "verificado",
           "detectado": "2026-12-10T14:56:17.896Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
-          "etag": null,
-          "ultimaModificacion": null
+          "etag": "0x8DD9D2D1A42980C",
+          "ultimaModificacion": "Tue, 27 May 2025 14:45:19 GMT"
         },
         {
           "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/enunciados_examenes_recreo_noviembre_2024.pdf",
@@ -11187,7 +11198,7 @@
       "url": "https://www.carm.es/web/pagina?IDCONTENIDO=74737&IDTIPO=100&RASTRO=c394$m8859,12137,9503",
       "hash": "f6e6eb7b193193d4",
       "titulo": "CARM.es - Hist&oacute;rico ex&aacute;menes",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [],
       "estado": "accesible"
     },
@@ -11196,7 +11207,7 @@
       "url": "https://agricultura.gencat.cat/ca/ambits/nautica-busseig/nautica-esbarjo/consultar-notes-examens/examens-solucions/index.html",
       "hash": "8b1b175be8ec27cd",
       "titulo": "Exàmens i solucions de nàutica d'esbarjo. Departament d'Agricultura, Ramaderia, Pesca i Alimentació",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [
         {
           "url": "https://agricultura.gencat.cat/web/.content/01-departament/convenis/enllacos-documents/firxers-binaris/2013_convenis_signats_departament_any_2013.pdf",
@@ -11469,20 +11480,20 @@
           "anio": null,
           "modulo": null,
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 249327,
+          "huella": "ac835678fd4c5e7764cb8d4e",
+          "paginas": 6,
+          "palabras": 3318,
+          "estado": "verificado",
           "detectado": "2026-12-10T15:41:25.957Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
-          "etag": null,
-          "ultimaModificacion": null
+          "etag": "\"3cdef-6540835c1f118\"",
+          "ultimaModificacion": "Fri, 12 Jun 2026 06:01:38 GMT"
         },
         {
           "url": "https://agricultura.gencat.cat/web/.content/10-nautica-busseig/nautica-esbarjo/enllacos-documents/admissions-horaris/fitxers-binaris/06-bcn-prov-admesos-examens-pee.pdf",
@@ -11491,20 +11502,20 @@
           "anio": null,
           "modulo": null,
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 222663,
+          "huella": "bb0bb45dd92f5b527b7f80d9",
+          "paginas": 20,
+          "palabras": 10244,
+          "estado": "verificado",
           "detectado": "2026-12-10T15:41:25.957Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
-          "etag": null,
-          "ultimaModificacion": null
+          "etag": "\"365c7-6540835c10e90\"",
+          "ultimaModificacion": "Fri, 12 Jun 2026 06:01:38 GMT"
         },
         {
           "url": "https://agricultura.gencat.cat/web/.content/10-nautica-busseig/nautica-esbarjo/enllacos-documents/admissions-horaris/fitxers-binaris/06-bcn-prov-admesos-examens-pi.pdf",
@@ -11822,7 +11833,7 @@
       "url": "https://www.caib.es/sites/transportmaritim/es/material_examenes/",
       "hash": "45cfd37b9027b732",
       "titulo": "Transporte Marítimo-Material que se debe llevar a los exámenes",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [],
       "estado": "accesible"
     },
@@ -11831,7 +11842,7 @@
       "url": "https://mediambient.gva.es/es/web/actividades-nauticas/titulos-de-embarcaciones/examenes/convocatorias-y-resultados/plantillas-de-examenes",
       "hash": "6eb937d92990c113",
       "titulo": "Plantillas de exámenes - Actividades Náuticas - Generalitat Valenciana",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [],
       "estado": "accesible"
     },
@@ -11843,7 +11854,7 @@
       "comprobado": null,
       "estado": "inaccesible",
       "ultimoError": "fetch failed",
-      "ultimoIntento": "2026-12-10T15:43:47.038Z"
+      "ultimoIntento": "2026-12-10T16:38:58.010Z"
     },
     "cantabria": {
       "nombre": "cantabria",
@@ -11853,14 +11864,14 @@
       "comprobado": null,
       "estado": "inaccesible",
       "ultimoError": "fetch failed",
-      "ultimoIntento": "2026-12-10T15:43:47.038Z"
+      "ultimoIntento": "2026-12-10T16:38:58.010Z"
     },
     "euskadi": {
       "nombre": "euskadi",
       "url": "https://www.euskadi.eus/titulaciones-nauticas-deportivas-2026/web01-tramite/es",
       "hash": "19daa1ce669d0913",
       "titulo": "Respuestas correctas de los ex�menes de la tercera convocatoria para las titulaciones n�uticas para el gobierno de embarcaciones de recreo 2026 - Gobierno Vasco",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [
         {
           "url": "https://www.euskadi.eus/bopv2/datos/2025/10/2504299a.pdf",
@@ -12266,7 +12277,7 @@
       "url": "https://www.gobiernodecanarias.org/pesca/temas/titulaciones-nauticas/",
       "hash": "7e0c1e54336fd1e7",
       "titulo": "Actividades náuticas recreativas y buceo deportivo",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [
         {
           "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Titulaciones-para-el-gobierno-de-las-embarcaciones-de-recreo.pdf",
@@ -12473,20 +12484,20 @@
           "anio": 2026,
           "modulo": null,
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 144330,
+          "huella": "462e23175d7f8132954c4bdd",
+          "paginas": 4,
+          "palabras": 1990,
+          "estado": "verificado",
           "detectado": "2026-12-10T15:41:25.957Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
-          "etag": null,
-          "ultimaModificacion": null
+          "etag": "W/\"144330-1794909468644\"",
+          "ultimaModificacion": "Tue, 17 Nov 2026 09:57:48 GMT"
         },
         {
           "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Convocatorias/20261114_TF-PER_Plantilla_Correctora.pdf",
@@ -12495,20 +12506,20 @@
           "anio": 2026,
           "modulo": null,
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 194016,
+          "huella": "ae2f5bda45a53de6c715cd5c",
+          "paginas": 5,
+          "palabras": 2174,
+          "estado": "verificado",
           "detectado": "2026-12-10T15:41:25.957Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
-          "etag": null,
-          "ultimaModificacion": null
+          "etag": "W/\"194016-1794906754491\"",
+          "ultimaModificacion": "Tue, 17 Nov 2026 09:12:34 GMT"
         },
         {
           "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Convocatorias/20261017_LZ-PY_Listado_Calificaciones_Def.pdf",
@@ -15950,7 +15961,7 @@
       "url": "https://icdceuta.es/titulaciones-nauticas/titulaciones-nauticas-convocatorias",
       "hash": "7e21e74fb36d003e",
       "titulo": "Titulaciones náuticas 2020 - Instituto Ceutí de Deportes",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [
         {
           "url": "https://icdceuta.es/wp-content/uploads/2019/05/Reglamento-piscinas-uso-colectivo-Ceuta.pdf",
@@ -16119,7 +16130,7 @@
           "palabras": 937,
           "estado": "verificado",
           "detectado": "2026-12-10T15:41:25.957Z",
-          "comprobado": "2026-12-10T15:41:25.957Z",
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
           "version": 1,
           "versiones": [],
@@ -16201,20 +16212,20 @@
           "anio": 2026,
           "modulo": null,
           "pdf": true,
-          "bytes": null,
-          "huella": null,
-          "paginas": null,
-          "palabras": null,
-          "estado": "detectado",
+          "bytes": 482933,
+          "huella": "63826bacfb98d88d3245a25c",
+          "paginas": 1,
+          "palabras": 398,
+          "estado": "verificado",
           "detectado": "2026-12-10T15:41:25.957Z",
-          "comprobado": null,
+          "comprobado": "2026-12-10T16:38:58.010Z",
           "error": null,
-          "version": 0,
+          "version": 1,
           "versiones": [],
           "cambios": [],
           "reemplazado": false,
           "etag": null,
-          "ultimaModificacion": null
+          "ultimaModificacion": "Mon, 23 Nov 2026 11:51:58 GMT"
         },
         {
           "url": "https://icdceuta.es/wp-content/uploads/2026/11/CALIFICACIONESPROVISIONALESNOVIEMBRE2026.pdf",
@@ -16557,7 +16568,7 @@
       "comprobado": null,
       "estado": "inaccesible",
       "ultimoError": "fetch failed",
-      "ultimoIntento": "2026-12-10T15:43:47.038Z"
+      "ultimoIntento": "2026-12-10T16:38:58.010Z"
     },
     "dgmm-titulaciones": {
       "nombre": "dgmm-titulaciones",
@@ -16567,14 +16578,14 @@
       "comprobado": null,
       "estado": "inaccesible",
       "ultimoError": "HTTP 404",
-      "ultimoIntento": "2026-12-10T15:43:47.038Z"
+      "ultimoIntento": "2026-12-10T16:38:58.010Z"
     },
     "boe": {
       "nombre": "boe",
       "url": "https://www.boe.es/buscar/",
       "hash": "f0147a3267dc153b",
       "titulo": "BOE.es - Buscar",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [],
       "estado": "accesible"
     },
@@ -16583,7 +16594,7 @@
       "url": "https://www.aemet.es/es/eltiempo/prediccion/maritima",
       "hash": "8162a42b1d33a715",
       "titulo": "El Tiempo. Predicci�n mar�tima - Agencia Estatal de Meteorolog�a - AEMET. Gobierno de Espa�a",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [],
       "estado": "accesible"
     },
@@ -16595,14 +16606,14 @@
       "comprobado": null,
       "estado": "inaccesible",
       "ultimoError": "fetch failed",
-      "ultimoIntento": "2026-12-10T15:43:47.038Z"
+      "ultimoIntento": "2026-12-10T16:38:58.010Z"
     },
     "puertos": {
       "nombre": "puertos",
       "url": "https://www.puertos.es/",
       "hash": "8dcd4fbafe298cb9",
       "titulo": "Inicio | Puertos del Estado",
-      "comprobado": "2026-12-10T15:43:47.038Z",
+      "comprobado": "2026-12-10T16:38:58.010Z",
       "documentos": [
         {
           "url": "https://www.puertos.es/system/files/2025-12/PoliticaSeguridad.pdf",
@@ -16659,7 +16670,7 @@
       "comprobado": null,
       "estado": "inaccesible",
       "ultimoError": "fetch failed",
-      "ultimoIntento": "2026-12-10T15:43:47.038Z"
+      "ultimoIntento": "2026-12-10T16:38:58.010Z"
     }
   }
 }

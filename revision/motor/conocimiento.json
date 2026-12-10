@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-10T16:35:54.773Z",
+  "actualizado": "2026-12-10T16:41:04.030Z",
   "ia": {
     "disponible": false,
     "proveedor": null,
@@ -65,52 +65,8 @@
       "nivelRiesgo": "bajo",
       "fechaComprobacion": "2026-12-10",
       "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:35:54.726Z",
+      "fechaGeneracion": "2026-12-10T16:41:03.996Z",
       "semilla": 3207669965,
-      "versionGenerador": "2.0.0",
-      "procedencia": "conocimiento-verificado",
-      "estado": "pendiente"
-    },
-    {
-      "id": "gen2-milla-nautica-metros-hx9ztu",
-      "unidadId": "teoria-navegacion",
-      "titulaciones": [
-        "pnb",
-        "per",
-        "py",
-        "cy"
-      ],
-      "conceptos": [
-        "Milla náutica"
-      ],
-      "dificultad": 1,
-      "tipo": "calculo",
-      "enunciado": "Navegas 12 millas náuticas. ¿Qué distancia has recorrido en metros?",
-      "opciones": [
-        "22224 metros",
-        "19308 metros",
-        "12000 metros",
-        "22324 metros"
-      ],
-      "correcta": 0,
-      "explicaciones": [
-        "Correcto: 12 × 1 852 = 22224 metros.",
-        "No es correcto: 1 609 m es una milla terrestre, no una náutica.",
-        "No es correcto: eso sería usar 1 000 m por milla, que es un kilómetro.",
-        "No es correcto: la equivalencia exacta es 1 852 m por milla."
-      ],
-      "explicacion": "Una milla náutica equivale a 1 852 metros.",
-      "fuente": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida · Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
-      "referencia": "Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
-      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
-      "hechos": [
-        "milla-nautica-metros"
-      ],
-      "nivelRiesgo": "bajo",
-      "fechaComprobacion": "2026-12-10",
-      "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:35:54.726Z",
-      "semilla": 1083818658,
       "versionGenerador": "2.0.0",
       "procedencia": "conocimiento-verificado",
       "estado": "pendiente"
@@ -153,52 +109,8 @@
       "nivelRiesgo": "bajo",
       "fechaComprobacion": "2026-12-10",
       "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:35:54.726Z",
+      "fechaGeneracion": "2026-12-10T16:41:03.996Z",
       "semilla": 1834555812,
-      "versionGenerador": "2.0.0",
-      "procedencia": "conocimiento-verificado",
-      "estado": "pendiente"
-    },
-    {
-      "id": "gen2-nudo-milla-por-hora-1p05bs7",
-      "unidadId": "teoria-navegacion",
-      "titulaciones": [
-        "pnb",
-        "per",
-        "py",
-        "cy"
-      ],
-      "conceptos": [
-        "Nudo"
-      ],
-      "dificultad": 2,
-      "tipo": "conceptual",
-      "enunciado": "Una embarcación mantiene 9 nudos. ¿Cuántos metros recorre en una hora?",
-      "opciones": [
-        "16668 metros",
-        "14481 metros",
-        "9000 metros",
-        "18520 metros"
-      ],
-      "correcta": 0,
-      "explicaciones": [
-        "Correcto: 9 nudos × 1 852 m = 16668 metros en una hora.",
-        "No es correcto: usa la milla terrestre en lugar de la náutica.",
-        "No es correcto: un nudo no es un kilómetro por hora.",
-        "No es correcto: añade una milla de más."
-      ],
-      "explicacion": "Un nudo equivale a una milla náutica por hora y a 1 852/3 600 metros por segundo.",
-      "fuente": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida · Anexo. Unidades: «velocidad | nudo (f) | kn | 1 kn = (1852/3600) m/s»",
-      "referencia": "Anexo. Unidades: «velocidad | nudo (f) | kn | 1 kn = (1852/3600) m/s»",
-      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
-      "hechos": [
-        "nudo-milla-por-hora"
-      ],
-      "nivelRiesgo": "bajo",
-      "fechaComprobacion": "2026-12-10",
-      "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:35:54.726Z",
-      "semilla": 3688685287,
       "versionGenerador": "2.0.0",
       "procedencia": "conocimiento-verificado",
       "estado": "pendiente"
@@ -241,52 +153,8 @@
       "nivelRiesgo": "bajo",
       "fechaComprobacion": "2026-12-10",
       "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:35:54.726Z",
+      "fechaGeneracion": "2026-12-10T16:41:03.996Z",
       "semilla": 3080586511,
-      "versionGenerador": "2.0.0",
-      "procedencia": "conocimiento-verificado",
-      "estado": "pendiente"
-    },
-    {
-      "id": "gen2-conversion-horas-minutos-ka78b0",
-      "unidadId": "teoria-navegacion",
-      "titulaciones": [
-        "pnb",
-        "per",
-        "py",
-        "cy"
-      ],
-      "conceptos": [
-        "Conversión de horas a minutos"
-      ],
-      "dificultad": 1,
-      "tipo": "conceptual",
-      "enunciado": "Una travesía dura 5 horas. ¿A cuántos minutos equivale?",
-      "opciones": [
-        "300 minutos",
-        "330 minutos",
-        "500 minutos",
-        "270 minutos"
-      ],
-      "correcta": 0,
-      "explicaciones": [
-        "Correcto: 5 × 60 = 300 minutos.",
-        "No es correcto: añade media hora.",
-        "No es correcto: usa 100 minutos por hora.",
-        "No es correcto: quita media hora."
-      ],
-      "explicacion": "Una hora equivale a 60 minutos; un cuarto de hora son 15 minutos.",
-      "fuente": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida · Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
-      "referencia": "Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
-      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
-      "hechos": [
-        "conversion-horas-minutos"
-      ],
-      "nivelRiesgo": "bajo",
-      "fechaComprobacion": "2026-12-10",
-      "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:35:54.726Z",
-      "semilla": 1226457036,
       "versionGenerador": "2.0.0",
       "procedencia": "conocimiento-verificado",
       "estado": "pendiente"
@@ -327,7 +195,7 @@
       "nivelRiesgo": "alto",
       "fechaComprobacion": "2026-12-10",
       "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:35:54.726Z",
+      "fechaGeneracion": "2026-12-10T16:41:03.996Z",
       "semilla": 627859425,
       "versionGenerador": "2.0.0",
       "procedencia": "conocimiento-verificado",
@@ -340,39 +208,19 @@
       "motivo": "Enunciado demasiado parecido a «Una embarcación navega a 6 nudos durante 6 horas. ¿Qué dista» (1.00)."
     },
     {
-      "hechoId": "distancia-velocidad-tiempo",
-      "motivo": "Enunciado demasiado parecido a «Una embarcación navega a 6 nudos durante 6 horas. ¿Qué dista» (1.00)."
-    },
-    {
-      "hechoId": "tiempo-distancia-velocidad",
-      "motivo": "Enunciado demasiado parecido a «¿Cuánto tarda una embarcación a 10 nudos en recorrer 5 milla» (1.00)."
-    },
-    {
       "hechoId": "tiempo-distancia-velocidad",
       "motivo": "Enunciado demasiado parecido a «¿Cuánto tarda una embarcación a 10 nudos en recorrer 5 milla» (1.00)."
     },
     {
       "hechoId": "velocidad-media",
       "motivo": "Enunciado demasiado parecido a «Una embarcación recorre 12 millas en 2 horas. ¿Cuál es su ve» (1.00)."
-    },
-    {
-      "hechoId": "velocidad-media",
-      "motivo": "Enunciado demasiado parecido a «Una embarcación recorre 12 millas en 2 horas. ¿Cuál es su ve» (1.00)."
-    },
-    {
-      "hechoId": "ripa-vuelta-encontrada",
-      "motivo": "Misma pregunta con las mismas cifras que «Dos buques de propulsión mecánica navegan de proa con riesgo»."
     }
   ],
   "verificacion": {
-    "total": 7,
+    "total": 4,
     "aprobadas": 4,
-    "rechazadas": 3,
-    "motivos": [
-      "duplicado",
-      "duplicado",
-      "duplicado"
-    ]
+    "rechazadas": 0,
+    "motivos": []
   },
   "aprobadas": [
     "gen2-milla-nautica-metros-1h1rhzh",
@@ -380,29 +228,7 @@
     "gen2-conversion-horas-minutos-1ey3nrj",
     "gen2-ripa-vuelta-encontrada-adt7fl"
   ],
-  "rechazadas": [
-    {
-      "id": "gen2-milla-nautica-metros-hx9ztu",
-      "errores": [
-        "duplicado: se parece demasiado a gen2-milla-nautica-metros-1h1rhzh (1.00)."
-      ],
-      "avisos": []
-    },
-    {
-      "id": "gen2-nudo-milla-por-hora-1p05bs7",
-      "errores": [
-        "duplicado: se parece demasiado a gen2-nudo-milla-por-hora-uc8wbo (1.00)."
-      ],
-      "avisos": []
-    },
-    {
-      "id": "gen2-conversion-horas-minutos-ka78b0",
-      "errores": [
-        "duplicado: se parece demasiado a gen2-conversion-horas-minutos-1ey3nrj (1.00)."
-      ],
-      "avisos": []
-    }
-  ],
+  "rechazadas": [],
   "niveles": {
     "A": [
       {
@@ -441,39 +267,6 @@
     ],
     "B": [],
     "C": [
-      {
-        "id": "gen2-milla-nautica-metros-hx9ztu",
-        "tipo": "calculo",
-        "hechos": [
-          "milla-nautica-metros"
-        ],
-        "motivos": [
-          "La pregunta no supera el verificador."
-        ],
-        "publicable": false
-      },
-      {
-        "id": "gen2-nudo-milla-por-hora-1p05bs7",
-        "tipo": "conceptual",
-        "hechos": [
-          "nudo-milla-por-hora"
-        ],
-        "motivos": [
-          "La pregunta no supera el verificador."
-        ],
-        "publicable": false
-      },
-      {
-        "id": "gen2-conversion-horas-minutos-ka78b0",
-        "tipo": "conceptual",
-        "hechos": [
-          "conversion-horas-minutos"
-        ],
-        "motivos": [
-          "La pregunta no supera el verificador."
-        ],
-        "publicable": false
-      },
       {
         "id": "gen2-ripa-vuelta-encontrada-adt7fl",
         "tipo": "aplicacion",

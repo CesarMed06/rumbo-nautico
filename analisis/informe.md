@@ -2,6 +2,12 @@
 
 Documentos analizados: 6. Preguntas clasificadas: 1089.
 
+Muestra: 2 convocatorias, 1 territorios. No es una muestra representativa de todo el Estado.
+
+Repetición literal: 13 preguntas. Repetición con los mismos valores: 162.
+
+**Estas cifras son recuentos de la muestra. No son probabilidades ni una predicción de la próxima convocatoria.**
+
 ## Conceptos más frecuentes
 
 | Unidad | Preguntas | Documentos | Confianza |

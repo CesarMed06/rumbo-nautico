@@ -10,45 +10,52 @@
       {
         "id": "asturias",
         "error": "fetch failed",
-        "intento": "2026-12-10T15:43:47.038Z"
+        "intento": "2026-12-10T16:38:58.010Z"
       },
       {
         "id": "cantabria",
         "error": "fetch failed",
-        "intento": "2026-12-10T15:43:47.038Z"
+        "intento": "2026-12-10T16:38:58.010Z"
       },
       {
         "id": "melilla",
         "error": "fetch failed",
-        "intento": "2026-12-10T15:43:47.038Z"
+        "intento": "2026-12-10T16:38:58.010Z"
       },
       {
         "id": "dgmm-titulaciones",
         "error": "HTTP 404",
-        "intento": "2026-12-10T15:43:47.038Z"
+        "intento": "2026-12-10T16:38:58.010Z"
       },
       {
         "id": "salvamento",
         "error": "fetch failed",
-        "intento": "2026-12-10T15:43:47.038Z"
+        "intento": "2026-12-10T16:38:58.010Z"
       },
       {
         "id": "ihm",
         "error": "fetch failed",
-        "intento": "2026-12-10T15:43:47.038Z"
+        "intento": "2026-12-10T16:38:58.010Z"
       }
     ]
   },
   "investigacion": {
-    "ultima": "2026-12-10T15:43:47.038Z",
+    "ultima": "2026-12-10T16:38:58.010Z",
     "documentos": 746,
     "porEstado": {
-      "detectado": 692,
-      "verificado": 44,
-      "descargado": 10
+      "detectado": 681,
+      "verificado": 52,
+      "descargado": 13
     },
     "nuevasEjecuciones": 0,
     "ejecuciones": [
+      {
+        "inicio": "2026-12-10T16:38:58.010Z",
+        "fuentes": 19,
+        "errores": 6,
+        "documentosNuevos": 0,
+        "modo": "completo"
+      },
       {
         "inicio": "2026-12-10T15:43:47.038Z",
         "fuentes": 19,
@@ -76,25 +83,18 @@
         "errores": 0,
         "documentosNuevos": 0,
         "modo": "completo"
-      },
-      {
-        "inicio": "2026-12-10T14:57:26.271Z",
-        "fuentes": 1,
-        "errores": 0,
-        "documentosNuevos": 0,
-        "modo": "completo"
       }
     ]
   },
   "archivo": {
     "documentos": 746,
-    "publicables": 44,
+    "publicables": 52,
     "parejas": 28,
     "rectificadas": 0,
     "porEstado": {
-      "detectado": 692,
-      "verificado-contenido": 44,
-      "verificado-metadatos": 10
+      "detectado": 681,
+      "verificado-contenido": 52,
+      "verificado-metadatos": 13
     },
     "porTerritorio": {
       "Andalucía": 75,
@@ -120,14 +120,41 @@
     "suficiente": true,
     "aviso": null,
     "esProbabilidad": false,
-    "advertenciaProbabilidad": null,
-    "muestra": null,
-    "repeticion": null,
+    "advertenciaProbabilidad": "Estas cifras son recuentos de la muestra. No son probabilidades ni una predicción de la próxima convocatoria.",
+    "muestra": {
+      "documentos": 6,
+      "modelos": 6,
+      "convocatorias": 2,
+      "territorios": 1,
+      "porTerritorio": {
+        "Estado": 6
+      },
+      "porTitulacion": {
+        "sin determinar": 6
+      },
+      "representativa": false,
+      "motivoNoRepresentativa": "La muestra solo cubre los documentos analizados. No hay convocatorias de todas las comunidades ni de todos los años.",
+      "faltantes": [
+        "Comunidades sin ningún documento analizado.",
+        "Convocatorias anteriores no disponibles en los portales.",
+        "Modelos de examen no publicados."
+      ]
+    },
+    "repeticion": {
+      "literal": 13,
+      "conceptual": 761,
+      "conceptualPropia": 748,
+      "porcentajeLiteral": 0.0119
+    },
     "conceptos": [
       {
         "unidadId": "nomenclatura",
         "apariciones": 183,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.168,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -138,6 +165,10 @@
         "unidadId": "teoria-navegacion",
         "apariciones": 180,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.1653,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -148,6 +179,10 @@
         "unidadId": "ripa",
         "apariciones": 114,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.1047,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -158,6 +193,10 @@
         "unidadId": "maniobra",
         "apariciones": 85,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.0781,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -168,6 +207,10 @@
         "unidadId": "balizamiento",
         "apariciones": 80,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.0735,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -178,6 +221,10 @@
         "unidadId": "amarre-fondeo",
         "apariciones": 68,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.0624,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -188,6 +235,10 @@
         "unidadId": "seguridad",
         "apariciones": 55,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.0505,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -198,6 +249,10 @@
         "unidadId": "meteorologia",
         "apariciones": 50,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.0459,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -208,6 +263,10 @@
         "unidadId": "carta-navegacion",
         "apariciones": 41,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.0376,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -218,6 +277,10 @@
         "unidadId": "py-nav-carta",
         "apariciones": 37,
         "documentos": 4,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.034,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -228,6 +291,10 @@
         "unidadId": "py-nav-teoria",
         "apariciones": 30,
         "documentos": 4,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.0275,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -238,6 +305,10 @@
         "unidadId": "emergencias",
         "apariciones": 14,
         "documentos": 6,
+        "convocatorias": 2,
+        "territorios": [
+          "Estado"
+        ],
         "coberturaPreguntas": 0.0129,
         "ultimaFecha": "2026-12-10T14:58:11.411Z",
         "antiguedadMeses": 0,
@@ -319,49 +390,26 @@
         },
         "actualizado": "2026-12-10"
       },
-      "candidatas": 7,
-      "descartadas": 7,
+      "candidatas": 4,
+      "descartadas": 3,
       "verificadas": 4,
-      "rechazadas": [
-        {
-          "id": "gen2-milla-nautica-metros-hx9ztu",
-          "motivos": [
-            "duplicado: se parece demasiado a gen2-milla-nautica-metros-1h1rhzh (1.00)."
-          ]
-        },
-        {
-          "id": "gen2-nudo-milla-por-hora-1p05bs7",
-          "motivos": [
-            "duplicado: se parece demasiado a gen2-nudo-milla-por-hora-uc8wbo (1.00)."
-          ]
-        },
-        {
-          "id": "gen2-conversion-horas-minutos-ka78b0",
-          "motivos": [
-            "duplicado: se parece demasiado a gen2-conversion-horas-minutos-1ey3nrj (1.00)."
-          ]
-        }
-      ],
-      "motivos": [
-        "duplicado",
-        "duplicado",
-        "duplicado"
-      ],
+      "rechazadas": [],
+      "motivos": [],
       "niveles": {
         "A": 3,
         "B": 0,
-        "C": 4
+        "C": 1
       },
       "publicacionAutomatica": false
     },
     "agente": {
-      "actualizado": "2026-12-10T16:35:15.673Z",
-      "hallazgos": 60,
+      "actualizado": "2026-12-10T16:41:04.062Z",
+      "hallazgos": 68,
       "propuestas": 14,
       "porTipo": {
         "laguna-conocimiento": 14,
         "ruido-documental": 1,
-        "documento-reciente": 44,
+        "documento-reciente": 52,
         "contenido-sensible": 1
       },
       "ultimos": [

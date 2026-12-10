@@ -4,6 +4,34 @@
   "documentosAnalizados": 6,
   "totalPreguntas": 1089,
   "suficiente": true,
+  "esProbabilidad": false,
+  "advertenciaProbabilidad": "Estas cifras son recuentos de la muestra. No son probabilidades ni una predicción de la próxima convocatoria.",
+  "muestra": {
+    "documentos": 6,
+    "modelos": 6,
+    "convocatorias": 2,
+    "territorios": 1,
+    "porTerritorio": {
+      "Estado": 6
+    },
+    "porTitulacion": {
+      "sin determinar": 6
+    },
+    "representativa": false,
+    "motivoNoRepresentativa": "La muestra solo cubre los documentos analizados. No hay convocatorias de todas las comunidades ni de todos los años.",
+    "faltantes": [
+      "Comunidades sin ningún documento analizado.",
+      "Convocatorias anteriores no disponibles en los portales.",
+      "Modelos de examen no publicados."
+    ]
+  },
+  "repeticion": {
+    "literal": 13,
+    "conValores": 489,
+    "conceptual": 162,
+    "porcentajeLiteral": 0.0119,
+    "porcentajeConceptual": 0.3313
+  },
   "minimoDocumentos": 4,
   "minimoPreguntas": 20,
   "cobertura": {
@@ -20,6 +48,10 @@
       "unidadId": "nomenclatura",
       "apariciones": 183,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.168,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -30,6 +62,10 @@
       "unidadId": "teoria-navegacion",
       "apariciones": 180,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.1653,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -40,6 +76,10 @@
       "unidadId": "ripa",
       "apariciones": 114,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.1047,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -50,6 +90,10 @@
       "unidadId": "maniobra",
       "apariciones": 85,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0781,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -60,6 +104,10 @@
       "unidadId": "balizamiento",
       "apariciones": 80,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0735,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -70,6 +118,10 @@
       "unidadId": "amarre-fondeo",
       "apariciones": 68,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0624,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -80,6 +132,10 @@
       "unidadId": "seguridad",
       "apariciones": 55,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0505,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -90,6 +146,10 @@
       "unidadId": "meteorologia",
       "apariciones": 50,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0459,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -100,6 +160,10 @@
       "unidadId": "carta-navegacion",
       "apariciones": 41,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0376,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -110,6 +174,10 @@
       "unidadId": "py-nav-carta",
       "apariciones": 37,
       "documentos": 4,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.034,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -120,6 +188,10 @@
       "unidadId": "py-nav-teoria",
       "apariciones": 30,
       "documentos": 4,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0275,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -130,6 +202,10 @@
       "unidadId": "emergencias",
       "apariciones": 14,
       "documentos": 6,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0129,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -140,6 +216,10 @@
       "unidadId": "cy-nav-calculo",
       "apariciones": 14,
       "documentos": 3,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0129,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -150,6 +230,10 @@
       "unidadId": "legislacion",
       "apariciones": 13,
       "documentos": 4,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0119,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -160,6 +244,10 @@
       "unidadId": "cy-meteorologia",
       "apariciones": 9,
       "documentos": 5,
+      "convocatorias": 2,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0083,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
@@ -170,6 +258,10 @@
       "unidadId": "cy-ingles",
       "apariciones": 3,
       "documentos": 1,
+      "convocatorias": 1,
+      "territorios": [
+        "Estado"
+      ],
       "coberturaPreguntas": 0.0028,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,

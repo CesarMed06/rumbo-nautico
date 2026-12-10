@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizado": "2026-12-10T16:35:15.673Z",
+  "actualizado": "2026-12-10T16:41:04.062Z",
   "hoy": "2026-12-10",
   "hallazgos": [
     {
@@ -184,6 +184,15 @@
     },
     {
       "tipo": "documento-reciente",
+      "documentoId": "doc-04779b68be8c",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://mar.xunta.gal/sites/default/files/informacion_alumnado/2026-07/Exame-e-plantilla-respostas_PER-07-07-2026.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
       "documentoId": "doc-0d0cbd55fce2",
       "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
       "evidencia": {
@@ -310,6 +319,24 @@
     },
     {
       "tipo": "documento-reciente",
+      "documentoId": "doc-f9b5a34f568e",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas-examenes_abril-2025_(rev-1).pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-47abf059623a",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion-plantilla-respuestas-examenes-per---pnb-02-y-04_abril-2025_vi.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
       "documentoId": "doc-17fa8f58db8b",
       "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
       "evidencia": {
@@ -418,6 +445,24 @@
     },
     {
       "tipo": "documento-reciente",
+      "documentoId": "doc-e1e2c55ec746",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://agricultura.gencat.cat/web/.content/10-nautica-busseig/nautica-esbarjo/enllacos-documents/admissions-horaris/fitxers-binaris/06-bcn-prov-admesos-examens-pnb.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-47f6a09904d0",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://agricultura.gencat.cat/web/.content/10-nautica-busseig/nautica-esbarjo/enllacos-documents/admissions-horaris/fitxers-binaris/06-bcn-prov-admesos-examens-pee.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
       "documentoId": "doc-2805b1edaebe",
       "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
       "evidencia": {
@@ -431,6 +476,24 @@
       "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
       "evidencia": {
         "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Convocatorias/20261114_GC-PER_Plantilla_Correctora.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-aa1efc4eb549",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Convocatorias/20261114_TF-PNB_Plantilla_Correctora.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-0f7fc7f1124f",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://www.gobiernodecanarias.org/cmsgob2/export/sites/pesca/galerias/doc/tit_nautica/Convocatorias/20261114_TF-PER_Plantilla_Correctora.pdf",
         "titulo": null
       }
     },
@@ -485,6 +548,15 @@
       "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
       "evidencia": {
         "url": "https://icdceuta.es/wp-content/uploads/2026/11/SOL_PER_MODELO_B_21_NOVIEMBRE_2026_CEUTA.pdf",
+        "titulo": null
+      }
+    },
+    {
+      "tipo": "documento-reciente",
+      "documentoId": "doc-70bb805a547f",
+      "detalle": "Documento verificado y comprobado en los últimos seis meses (2026-12-10).",
+      "evidencia": {
+        "url": "https://icdceuta.es/wp-content/uploads/2026/11/SOLUCIONES_PNB_21_NOVIEMBRE_2026_CEUTA.pdf",
         "titulo": null
       }
     },
@@ -613,12 +685,12 @@
     }
   ],
   "resumen": {
-    "hallazgos": 60,
+    "hallazgos": 68,
     "propuestas": 14,
     "porTipo": {
       "laguna-conocimiento": 14,
       "ruido-documental": 1,
-      "documento-reciente": 44,
+      "documento-reciente": 52,
       "contenido-sensible": 1
     }
   }

@@ -1,6 +1,6 @@
 # Agente investigador
 
-Hallazgos: 60. Propuestas: 14.
+Hallazgos: 68. Propuestas: 14.
 
 ## Hallazgos
 
@@ -19,6 +19,14 @@ Hallazgos: 60. Propuestas: 14.
 - laguna-conocimiento: La unidad cy-meteorologia no tiene ningún hecho comprobado.
 - laguna-conocimiento: La unidad cy-ingles no tiene ningún hecho comprobado.
 - ruido-documental: 459 de 746 documentos no son cuestionarios ni plantillas.
+- documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
+- documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
+- documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
+- documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
+- documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
+- documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
+- documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
+- documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
 - documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
 - documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).
 - documento-reciente: Documento verificado y comprobado en los últimos seis meses (2026-12-10).

@@ -31,6 +31,7 @@ import { preguntasCyMeteorologia } from './cy-meteorologia'
 import { preguntasCyIngles } from './cy-ingles'
 import { preguntasCyTeoriaNavegacion } from './cy-teoria-navegacion'
 import { preguntasCyCalculo } from './cy-calculo'
+import { preguntasGeneradas } from './generadas'
 
 const porUnidad: Record<string, Pregunta[]> = {
   nomenclatura: [...preguntasNomenclatura, ...ampliacionNomenclatura],
@@ -52,6 +53,13 @@ const porUnidad: Record<string, Pregunta[]> = {
   'cy-gen-ingles': preguntasCyIngles,
   'cy-nav-teoria': preguntasCyTeoriaNavegacion,
   'cy-nav-calculo': preguntasCyCalculo,
+}
+
+// El motor añade preguntas originales aprobadas por el auditor. Se cargan
+// desde JSON: publicar no exige recompilar el banco escrito a mano.
+for (const { unidadId, pregunta } of preguntasGeneradas) {
+  if (!porUnidad[unidadId]) porUnidad[unidadId] = []
+  porUnidad[unidadId].push(pregunta)
 }
 
 export const preguntasPorUnidad: Record<string, Pregunta[]> = porUnidad

@@ -1,0 +1,513 @@
+#!/usr/bin/env node
+// Motor autónomo de NAUTEMA.
+// Uso:
+//   node scripts/motor.mjs fuentes
+//   node scripts/motor.mjs investigar [--fuente id] [--max 3] [--sin-descargas]
+//   node scripts/motor.mjs archivo
+//   node scripts/motor.mjs analizar [--max 6]
+//   node scripts/motor.mjs generar
+//   node scripts/motor.mjs auditar
+//   node scripts/motor.mjs publicar [--confirmar]
+//   node scripts/motor.mjs estado
+//   node scripts/motor.mjs todo
+import { execFile } from 'node:child_process'
+import { readdir, readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { promisify } from 'node:util'
+import { analizarDocumentos, generarInformeAnalisis } from '../engine/analizador.mjs'
+import { construirArchivo, generarInformeArchivo } from '../engine/archivo.mjs'
+import { auditarLote } from '../engine/auditor.mjs'
+import { TARJETAS, tarjetaPorId } from '../engine/conocimiento.mjs'
+import {
+  cargarRegistro,
+  resumenRegistro,
+} from '../engine/fuentes.mjs'
+import { generarLote } from '../engine/generador.mjs'
+import { ejecutarInvestigacion, estadoVacio, resumenEstado } from '../engine/investigador.mjs'
+import { escribirJson, escribirTexto, leerJson, ruta } from '../engine/lib/archivos.mjs'
+import { extraerTextoPdf } from '../engine/lib/pdf.mjs'
+import { descargar } from '../engine/lib/red.mjs'
+import {
+  aplicarPublicacion,
+  datosVacios,
+  historialVacio,
+  informePublicacion,
+  planificarPublicacion,
+  registrarOperacion,
+  revertirUltimaPublicacion,
+} from '../engine/publicador.mjs'
+
+const opciones = { fuentes: [], max: null, confirmar: false, descargas: true }
+for (let i = 0; i < process.argv.length; i += 1) {
+  const argumento = process.argv[i]
+  if (argumento === '--fuente') {
+    opciones.fuentes.push(process.argv[i + 1])
+    i += 1
+  } else if (argumento === '--max') {
+    opciones.max = Number(process.argv[i + 1])
+    i += 1
+  } else if (argumento === '--confirmar') {
+    opciones.confirmar = true
+  } else if (argumento === '--sin-descargas') {
+    opciones.descargas = false
+  }
+}
+const comando = process.argv[2]
+
+async function cargarMapa() {
+  const mapa = await leerJson('analisis/mapa-conceptos.json')
+  if (!mapa || !Array.isArray(mapa.unidades)) throw new Error('Falta analisis/mapa-conceptos.json.')
+  return mapa
+}
+
+/**
+ * Compila el banco de preguntas con esbuild y lo carga en Node. Así el motor ve
+ * exactamente las mismas preguntas que la web, incluidas las generadas.
+ */
+async function cargarBanco() {
+  const salida = '/tmp/nautema-banco.mjs'
+  await promisify(execFile)(
+    ruta('node_modules/.bin/esbuild'),
+    [
+      'src/data/preguntas/index.ts',
+      '--bundle',
+      '--format=esm',
+      '--platform=node',
+      `--outfile=${salida}`,
+    ],
+    { cwd: ruta('.') }
+  )
+  const modulo = await import(`${pathToFileURL(salida).href}?v=${Date.now()}`)
+  const porUnidad = modulo.preguntasPorUnidad ?? {}
+  const todas = Object.entries(porUnidad).flatMap(([unidadId, lista]) =>
+    lista.map((pregunta) => ({ ...pregunta, unidadId }))
+  )
+  return {
+    porUnidad,
+    todas,
+    conteo: Object.fromEntries(Object.entries(porUnidad).map(([unidadId, lista]) => [unidadId, lista.length])),
+  }
+}
+
+// Enunciados del banco escrito a mano y del banco generado. Se leen del código
+// para que el auditor pueda detectar duplicados sin ejecutar la aplicación.
+async function cargarEnunciados() {
+  try {
+    const banco = await cargarBanco()
+    return banco.todas.map((pregunta) => ({ id: pregunta.id, enunciado: pregunta.enunciado, unidadId: pregunta.unidadId }))
+  } catch (error) {
+    console.warn('No se ha podido compilar el banco; se usan los enunciados del código fuente.', error instanceof Error ? error.message : error)
+  }
+  const carpeta = ruta('src/data/preguntas')
+  const archivos = (await readdir(carpeta)).filter(
+    (archivo) => archivo.endsWith('.ts') && !archivo.endsWith('.test.ts') && archivo !== 'generadas.ts'
+  )
+  const enunciados = []
+  for (const archivo of archivos) {
+    const texto = await readFile(join(carpeta, archivo), 'utf8')
+    const regex = /enunciado:\s*(['"])((?:(?!\1).){10,400})\1/g
+    let coincidencia
+    while ((coincidencia = regex.exec(texto)) !== null) {
+      enunciados.push({ id: `banco-${archivo}-${enunciados.length}`, enunciado: coincidencia[2] })
+    }
+  }
+  const generadas = await leerJson('src/data/preguntas/generadas.json', { preguntas: [] })
+  for (const pregunta of generadas.preguntas ?? []) {
+    enunciados.push({ id: pregunta.id, enunciado: pregunta.enunciado })
+  }
+  return enunciados
+}
+
+async function cargarRegistroValidado() {
+  const registro = await cargarRegistro()
+  return { ...registro, porId: new Map(registro.fuentes.map((fuente) => [fuente.id, fuente])) }
+}
+
+async function comandoFuentes() {
+  const { fuentes } = await cargarRegistroValidado()
+  const resumen = resumenRegistro(fuentes)
+  console.log(`Fuentes válidas: ${resumen.total}`)
+  console.log('Por estado:', resumen.porEstado)
+  console.log('Por categoría:', resumen.porCategoria)
+}
+
+async function comandoInvestigar() {
+  const registro = await cargarRegistroValidado()
+  const estado = (await leerJson('normativa/motor-estado.json', estadoVacio())) ?? estadoVacio()
+  const cola = (await leerJson('revision/motor/documentos.json', { version: 1, documentos: [] })) ?? {
+    version: 1,
+    documentos: [],
+  }
+  const fuentes = opciones.fuentes.length > 0
+    ? registro.fuentes.filter((fuente) => opciones.fuentes.includes(fuente.id))
+    : registro.fuentes
+  if (fuentes.length === 0) throw new Error('Ninguna fuente coincide con --fuente.')
+
+  const { estado: nuevoEstado, cola: nuevaCola, informe, resultados } = await ejecutarInvestigacion(
+    fuentes,
+    estado,
+    {
+      descargarDocumentos: opciones.descargas,
+      maxDocumentos: opciones.max ?? 2,
+      pausaMs: 400,
+      cola,
+    }
+  )
+
+  await escribirJson('normativa/motor-estado.json', nuevoEstado)
+  await escribirJson('revision/motor/documentos.json', nuevaCola)
+  await escribirTexto('revision/motor/informe.md', informe)
+
+  const resumen = resumenEstado(nuevoEstado)
+  console.log(
+    `Investigación terminada: ${resultados.filter((r) => r.ok).length}/${resultados.length} fuentes correctas, ` +
+      `${resumen.documentos} documentos catalogados, ${resumen.porEstado.verificado ?? 0} verificados.`
+  )
+  for (const resultado of resultados.filter((item) => !item.ok)) {
+    console.log(`  Error en ${resultado.fuenteId}: ${resultado.error}`)
+  }
+}
+
+async function comandoArchivo() {
+  const registro = await cargarRegistroValidado()
+  const estado = (await leerJson('normativa/motor-estado.json', estadoVacio())) ?? estadoVacio()
+  const archivo = construirArchivo(estado, registro)
+  await escribirJson('normativa/archivo-nacional.json', archivo)
+  await escribirTexto('revision/motor/archivo.md', generarInformeArchivo(archivo))
+  const resumen = archivo.resumen
+  console.log(
+    `Archivo: ${resumen.documentos} documentos, ${resumen.publicables} publicables, ${resumen.parejas} parejas. ` +
+      JSON.stringify(resumen.porEstado)
+  )
+}
+
+async function comandoAnalizar() {
+  const registro = await cargarRegistroValidado()
+  const archivo = (await leerJson('normativa/archivo-nacional.json', null)) ?? construirArchivo(
+    (await leerJson('normativa/motor-estado.json', estadoVacio())) ?? estadoVacio(),
+    registro
+  )
+  const mapa = await cargarMapa()
+  const documentos = archivo.documentos.filter((documento) => {
+    const fuente = registro.porId.get(documento.fuenteId)
+    return (
+      documento.estado === 'verificado-contenido' &&
+      documento.tipo === 'cuestionario' &&
+      documento.url.toLowerCase().endsWith('.pdf') &&
+      fuente?.analisisTexto === true
+    )
+  })
+
+  // Primero los cuestionarios: son los que contienen preguntas.
+  documentos.sort((a, b) => Number(b.tipo === 'cuestionario') - Number(a.tipo === 'cuestionario'))
+  const maximo = opciones.max ?? 6
+  const descargados = []
+  const descartados = []
+
+  for (const documento of documentos.slice(0, maximo)) {
+    try {
+      const binario = await descargar(documento.url, { tipo: 'binario' })
+      const pdf = extraerTextoPdf(binario.bytes)
+      if (pdf.texto.length < 500) {
+        descartados.push({ id: documento.id, motivo: `texto insuficiente (${pdf.texto.length} caracteres)` })
+        continue
+      }
+      descargados.push({
+        id: documento.id,
+        territorio: documento.territorio,
+        titulacion: documento.titulacion,
+        anio: documento.anio,
+        fecha: documento.comprobado,
+        texto: pdf.texto,
+        permitido: registro.porId.get(documento.fuenteId)?.analisisTexto === true,
+      })
+    } catch (error) {
+      descartados.push({ id: documento.id, motivo: error instanceof Error ? error.message : String(error) })
+    }
+  }
+
+  let bancoPorUnidad = {}
+  try {
+    bancoPorUnidad = (await cargarBanco()).conteo
+  } catch (error) {
+    console.warn('No se ha podido contar el banco propio:', error instanceof Error ? error.message : error)
+  }
+
+  const resultado = analizarDocumentos(descargados, {
+    mapa,
+    hoy: new Date().toISOString().slice(0, 10),
+    bancoPorUnidad,
+    permitirTexto: (documento) => documento.permitido,
+  })
+  resultado.tendencias.documentosRevisados = documentos.length
+  resultado.tendencias.descartados = [...resultado.descartados, ...descartados]
+
+  await escribirJson('analisis/tendencias.json', resultado.tendencias)
+  await escribirTexto('analisis/informe.md', generarInformeAnalisis(resultado.tendencias))
+  console.log(
+    `Análisis: ${resultado.tendencias.documentosAnalizados} documentos, ${resultado.tendencias.totalPreguntas} preguntas. ` +
+      `${resultado.tendencias.insuficiente ?? 'Datos suficientes para tendencias.'}`
+  )
+  for (const descartado of resultado.tendencias.descartados.slice(0, 5)) {
+    console.log(`  Descartado ${descartado.id}: ${descartado.motivo}`)
+  }
+}
+
+async function comandoGenerar() {
+  const mapa = await cargarMapa()
+  const existentes = await cargarEnunciados()
+  const { generadas, descartadas } = generarLote({
+    semilla: new Date().toISOString().slice(0, 10),
+    maximo: opciones.max ?? 10,
+    existentes,
+  })
+  const auditoria = auditarLote(generadas, { existentes, mapa })
+  await escribirJson('revision/motor/generadas.json', {
+    version: 1,
+    actualizado: new Date().toISOString(),
+    preguntas: generadas,
+    descartadas,
+  })
+  await escribirJson('revision/motor/auditoria.json', {
+    version: 1,
+    actualizado: new Date().toISOString(),
+    resumen: auditoria.resumen,
+    aprobadas: auditoria.aprobadas.map((pregunta) => pregunta.id),
+    cuarentena: auditoria.cuarentena.map(({ pregunta, informe }) => ({
+      id: pregunta.id,
+      tarjetaId: pregunta.tarjetaId,
+      errores: informe.errores,
+    })),
+    informes: auditoria.informes,
+  })
+  await escribirTexto(
+    'revision/motor/auditoria.md',
+    [
+      '# Auditoría de preguntas generadas',
+      '',
+      `Generadas: ${auditoria.resumen.total}. Aprobadas: ${auditoria.resumen.aprobadas}. Cuarentena: ${auditoria.resumen.cuarentena}.`,
+      '',
+      '## Cuarentena',
+      '',
+      ...(auditoria.cuarentena.length === 0
+        ? ['Ninguna.']
+        : auditoria.cuarentena.map(({ pregunta, informe }) => `- ${pregunta.id}: ${informe.errores.join(' ')}`)),
+      '',
+      'Las preguntas aprobadas no se publican hasta ejecutar `publicar --confirmar`.',
+      '',
+    ].join('\n')
+  )
+  console.log(
+    `Generación: ${generadas.length} candidatas, ${auditoria.resumen.aprobadas} aprobadas, ${auditoria.resumen.cuarentena} en cuarentena, ${descartadas.length} descartadas.`
+  )
+}
+
+async function comandoAuditar() {
+  const mapa = await cargarMapa()
+  const existentes = await cargarEnunciados()
+  const archivo = (await leerJson('revision/motor/generadas.json', { preguntas: [] })) ?? { preguntas: [] }
+  const preguntas = (archivo.preguntas ?? []).filter((pregunta) => tarjetaPorId(pregunta.tarjetaId))
+  const auditoria = auditarLote(preguntas, { existentes, mapa })
+  await escribirJson('revision/motor/auditoria.json', {
+    version: 1,
+    actualizado: new Date().toISOString(),
+    resumen: auditoria.resumen,
+    aprobadas: auditoria.aprobadas.map((pregunta) => pregunta.id),
+    cuarentena: auditoria.cuarentena.map(({ pregunta, informe }) => ({
+      id: pregunta.id,
+      tarjetaId: pregunta.tarjetaId,
+      errores: informe.errores,
+    })),
+  })
+  console.log(`Auditoría: ${auditoria.resumen.aprobadas} aprobadas de ${preguntas.length}.`)
+}
+
+async function comandoPublicar() {
+  const mapa = await cargarMapa()
+  const existentes = await cargarEnunciados()
+  const archivo = (await leerJson('revision/motor/generadas.json', { preguntas: [] })) ?? { preguntas: [] }
+  const preguntas = (archivo.preguntas ?? []).filter((pregunta) => tarjetaPorId(pregunta.tarjetaId))
+  const auditoria = auditarLote(preguntas, { existentes, mapa })
+  const datos = (await leerJson('src/data/preguntas/generadas.json', datosVacios())) ?? datosVacios()
+  const plan = planificarPublicacion({ auditoria, publicadas: datos.preguntas ?? [] })
+  await escribirTexto('revision/motor/publicacion.md', informePublicacion(plan) + '\n')
+
+  console.log(
+    `Publicación: ${plan.resumen.aprobadas} nuevas, ${plan.resumen.cuarentena} en cuarentena, ${plan.resumen.omitidas} omitidas.`
+  )
+  if (!opciones.confirmar) {
+    console.log('Modo simulación. Añade --confirmar para escribir el banco publicado.')
+    return
+  }
+  if (opciones.confirmar && plan.aprobadas.length === 0) {
+    console.log('No hay preguntas nuevas que publicar.')
+    return
+  }
+
+  const resultado = aplicarPublicacion(datos, plan.aprobadas)
+  const historial = (await leerJson('publicacion/historial.json', historialVacio())) ?? historialVacio()
+  await escribirJson('src/data/preguntas/generadas.json', resultado.datos)
+  await escribirJson('publicacion/historial.json', registrarOperacion(historial, resultado.operacion))
+  console.log(`Publicadas ${resultado.operacion?.ids.length ?? 0} preguntas. Historial actualizado.`)
+  await comandoPanel()
+}
+
+async function comandoRevertir() {
+  const datos = (await leerJson('src/data/preguntas/generadas.json', datosVacios())) ?? datosVacios()
+  const historial = (await leerJson('publicacion/historial.json', historialVacio())) ?? historialVacio()
+  const resultado = revertirUltimaPublicacion(datos, historial)
+  if (!resultado.operacion) {
+    console.log('No hay publicaciones que revertir.')
+    return
+  }
+  if (!opciones.confirmar) {
+    console.log(`Se revertirían ${resultado.operacion.ids.length} preguntas. Añade --confirmar para aplicarlo.`)
+    return
+  }
+  await escribirJson('src/data/preguntas/generadas.json', resultado.datos)
+  await escribirJson('publicacion/historial.json', resultado.historial)
+  console.log(`Revertidas ${resultado.operacion.ids.length} preguntas.`)
+}
+
+async function comandoEstado() {
+  const estado = (await leerJson('normativa/motor-estado.json', estadoVacio())) ?? estadoVacio()
+  const archivo = (await leerJson('normativa/archivo-nacional.json', null)) ?? null
+  const tendencias = (await leerJson('analisis/tendencias.json', null)) ?? null
+  const publicadas = (await leerJson('src/data/preguntas/generadas.json', datosVacios())) ?? datosVacios()
+  console.log('Investigador:', resumenEstado(estado))
+  if (archivo) console.log('Archivo:', archivo.resumen)
+  if (tendencias) {
+    console.log(
+      `Análisis: ${tendencias.documentosAnalizados} documentos, ${tendencias.totalPreguntas} preguntas, suficiente: ${tendencias.suficiente}`
+    )
+  }
+  console.log(`Preguntas publicadas por el motor: ${(publicadas.preguntas ?? []).length}`)
+}
+
+// Genera un resumen compacto para el panel público. No incluye textos de
+// exámenes ni datos personales: solo recuentos, fechas y estados.
+async function comandoPanel() {
+  const registro = await cargarRegistroValidado()
+  const estado = (await leerJson('normativa/motor-estado.json', estadoVacio())) ?? estadoVacio()
+  const archivo = (await leerJson('normativa/archivo-nacional.json', null)) ?? construirArchivo(estado, registro)
+  const tendencias = (await leerJson('analisis/tendencias.json', null)) ?? null
+  const publicadas = (await leerJson('src/data/preguntas/generadas.json', datosVacios())) ?? datosVacios()
+  const auditoria = (await leerJson('revision/motor/auditoria.json', null)) ?? null
+  const historial = (await leerJson('publicacion/historial.json', historialVacio())) ?? historialVacio()
+
+  const fuentesEstado = Object.entries(estado.fuentes ?? {})
+  const errores = fuentesEstado
+    .filter(([, fuente]) => fuente.estado === 'inaccesible')
+    .map(([id, fuente]) => ({ id, error: fuente.ultimoError ?? 'Error sin detalle', intento: fuente.ultimoIntento ?? null }))
+  const porEstado = {}
+  for (const [, fuente] of fuentesEstado) {
+    porEstado[fuente.estado ?? 'sin-comprobar'] = (porEstado[fuente.estado ?? 'sin-comprobar'] ?? 0) + 1
+  }
+  const documentosEstado = {}
+  for (const [, fuente] of fuentesEstado) {
+    for (const documento of fuente.documentos ?? []) {
+      documentosEstado[documento.estado] = (documentosEstado[documento.estado] ?? 0) + 1
+    }
+  }
+
+  const resumen = {
+    version: 1,
+    actualizado: new Date().toISOString().slice(0, 10),
+    fuentes: {
+      total: registro.fuentes.length,
+      comprobadas: fuentesEstado.length,
+      accesibles: fuentesEstado.filter(([, fuente]) => fuente.estado === 'accesible').length,
+      inaccesibles: errores.length,
+      errores,
+    },
+    investigacion: {
+      ultima: estado.ejecuciones?.[0]?.inicio ?? null,
+      documentos: Object.values(documentosEstado).reduce((suma, total) => suma + total, 0),
+      porEstado: documentosEstado,
+      nuevasEjecuciones: estado.ejecuciones?.[0]?.documentosNuevos ?? 0,
+      ejecuciones: (estado.ejecuciones ?? []).slice(0, 5).map((ejecucion) => ({
+        inicio: ejecucion.inicio,
+        fuentes: ejecucion.fuentes,
+        errores: ejecucion.errores,
+        documentosNuevos: ejecucion.documentosNuevos,
+        modo: ejecucion.modo,
+      })),
+    },
+    archivo: {
+      documentos: archivo.resumen.documentos,
+      publicables: archivo.resumen.publicables,
+      parejas: archivo.resumen.parejas,
+      rectificadas: archivo.resumen.rectificadas,
+      porEstado: archivo.resumen.porEstado,
+      porTerritorio: archivo.resumen.porTerritorio,
+      porTitulacion: archivo.resumen.porTitulacion,
+    },
+    analisis: tendencias
+      ? {
+          actualizado: tendencias.actualizado,
+          documentos: tendencias.documentosAnalizados,
+          preguntas: tendencias.totalPreguntas,
+          suficiente: tendencias.suficiente,
+          aviso: tendencias.insuficiente,
+          conceptos: (tendencias.conceptos ?? []).slice(0, 12),
+          huecos: (tendencias.huecos ?? []).slice(0, 6),
+          cobertura: tendencias.cobertura,
+        }
+      : null,
+    publicacion: {
+      publicadas: (publicadas.preguntas ?? []).length,
+      actualizado: publicadas.actualizado ?? null,
+      cuarentena: auditoria?.resumen?.cuarentena ?? 0,
+      aprobadasEnUltimaAuditoria: auditoria?.resumen?.aprobadas ?? 0,
+      operaciones: (historial.operaciones ?? []).slice(0, 5).map((operacion) => ({
+        fecha: operacion.fecha,
+        tipo: operacion.tipo,
+        preguntas: operacion.ids?.length ?? 0,
+        motivo: operacion.motivo,
+      })),
+    },
+  }
+
+  await escribirJson('src/data/motor-resumen.json', resumen)
+  console.log(
+    `Panel actualizado: ${resumen.fuentes.accesibles} fuentes accesibles, ${resumen.archivo.documentos} documentos, ` +
+      `${resumen.publicacion.publicadas} preguntas publicadas por el motor.`
+  )
+  if (porEstado['sin-comprobar']) console.log('Fuentes sin comprobar todavía:', porEstado['sin-comprobar'])
+}
+
+async function comandoTodo() {
+  await comandoInvestigar()
+  await comandoArchivo()
+  await comandoAnalizar()
+  await comandoGenerar()
+  await comandoAuditar()
+  await comandoPanel()
+}
+
+const comandos = {
+  fuentes: comandoFuentes,
+  investigar: comandoInvestigar,
+  archivo: comandoArchivo,
+  analizar: comandoAnalizar,
+  generar: comandoGenerar,
+  auditar: comandoAuditar,
+  publicar: comandoPublicar,
+  revertir: comandoRevertir,
+  panel: comandoPanel,
+  estado: comandoEstado,
+  todo: comandoTodo,
+}
+
+const ejecutar = comandos[comando]
+if (!ejecutar) {
+  console.error(`Comando desconocido: ${comando ?? '(ninguno)'}`)
+  console.error(`Disponibles: ${Object.keys(comandos).join(', ')}`)
+  process.exitCode = 1
+} else {
+  ejecutar().catch((error) => {
+    console.error('El motor ha fallado:', error instanceof Error ? error.message : error)
+    process.exitCode = 1
+  })
+}

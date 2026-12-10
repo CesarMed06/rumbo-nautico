@@ -1,0 +1,60 @@
+name: Motor autónomo
+
+# Investiga, cataloga, analiza y genera preguntas todos los días.
+# No publica ni hace commit: deja los resultados como artefactos y abre una
+# incidencia solo si hay errores de acceso o documentos nuevos que revisar.
+on:
+  schedule:
+    - cron: '45 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: motor-nautema
+  cancel-in-progress: false
+
+jobs:
+  motor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Recuperar el estado de la última pasada
+        uses: actions/cache@v4
+        with:
+          path: |
+            normativa/motor-estado.json
+            revision/motor/documentos.json
+          key: motor-estado-${{ github.run_id }}
+          restore-keys: |
+            motor-estado-
+
+      - name: Investigar y analizar
+        run: npm run motor:todo
+
+      - name: Comprobar el motor
+        run: |
+          npx tsc --noEmit
+          npx vitest run engine
+
+      - name: Guardar los informes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: motor-nautema
+          path: |
+            revision/motor/
+            normativa/archivo-nacional.json
+            analisis/
+          if-no-files-found: ignore

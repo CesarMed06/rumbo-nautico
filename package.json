@@ -9,6 +9,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "validar": "vitest run src/data/preguntas/validador.test.ts src/data/preguntas/propuestas.test.ts",
+    "motor": "node scripts/motor.mjs",
+    "motor:todo": "node scripts/motor.mjs todo",
+    "motor:estado": "node scripts/motor.mjs estado",
+    "motor:publicar": "node scripts/motor.mjs publicar --confirmar",
     "check": "tsc --noEmit && vitest run",
     "test:e2e": "playwright test"
   },

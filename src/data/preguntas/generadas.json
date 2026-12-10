@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-10",
+  "preguntas": [
+    {
+      "id": "gen-distancia-velocidad-tiempo-sj5bma",
+      "unidadId": "teoria-navegacion",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py",
+        "cy"
+      ],
+      "conceptos": [
+        "distancia = velocidad × tiempo",
+        "nudo = milla por hora"
+      ],
+      "dificultad": 1,
+      "enunciado": "Una embarcación navega a 6 nudos durante 6 horas. ¿Qué distancia recorre?",
+      "opciones": [
+        "12 millas",
+        "36 millas",
+        "42 millas",
+        "48 millas"
+      ],
+      "correcta": 1,
+      "explicaciones": [
+        "No es correcto: sumar velocidad y tiempo no da una distancia. Hay que multiplicar.",
+        "Correcto: 6 nudos × 6 h = 36 millas.",
+        "No es correcto: añade una hora de más al producto.",
+        "No es correcto: suma datos que no forman parte de la fórmula."
+      ],
+      "explicacion": "La distancia en millas es la velocidad en nudos multiplicada por el tiempo en horas. Un nudo equivale a una milla náutica por hora.",
+      "fuente": "Conversión de unidades náuticas · 1 nudo = 1 milla náutica por hora",
+      "referencia": "Fórmula d = v × t, con la velocidad en nudos y el tiempo en horas.",
+      "fechaComprobacion": "2026-12-10",
+      "semilla": 1725213970,
+      "versionGenerador": "1.0.0",
+      "procedencia": "conocimiento-verificado",
+      "confianza": "alta",
+      "estado": "pendiente",
+      "tarjetaId": "distancia-velocidad-tiempo",
+      "generada": "2026-12-10T14:59:01.176Z"
+    },
+    {
+      "id": "gen-tiempo-en-minutos-b5lu47",
+      "unidadId": "teoria-navegacion",
+      "titulaciones": [
+        "per",
+        "py",
+        "cy"
+      ],
+      "conceptos": [
+        "tiempo = distancia / velocidad",
+        "conversión de horas a minutos"
+      ],
+      "dificultad": 2,
+      "enunciado": "¿Cuánto tarda una embarcación a 10 nudos en recorrer 5 millas?",
+      "opciones": [
+        "45 minutos",
+        "15 minutos",
+        "60 minutos",
+        "30 minutos"
+      ],
+      "correcta": 3,
+      "explicaciones": [
+        "No es correcto: añade un cuarto de hora al resultado.",
+        "No es correcto: el tiempo se obtiene dividiendo la distancia entre la velocidad.",
+        "No es correcto: duplica el tiempo calculado.",
+        "Correcto: 5 millas entre 10 nudos son 0.50 h, es decir, 30 minutos."
+      ],
+      "explicacion": "El tiempo es la distancia dividida entre la velocidad. El resultado en horas se multiplica por 60 para pasarlo a minutos.",
+      "fuente": "Conversión de unidades náuticas · 1 hora = 60 minutos",
+      "referencia": "Fórmula t = d / v y conversión de horas a minutos.",
+      "fechaComprobacion": "2026-12-10",
+      "semilla": 674544823,
+      "versionGenerador": "1.0.0",
+      "procedencia": "conocimiento-verificado",
+      "confianza": "alta",
+      "estado": "pendiente",
+      "tarjetaId": "tiempo-en-minutos",
+      "generada": "2026-12-10T14:59:01.176Z"
+    },
+    {
+      "id": "gen-milla-nautica-metros-10zpkjn",
+      "unidadId": "teoria-navegacion",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "1 milla náutica = 1 852 metros"
+      ],
+      "dificultad": 1,
+      "enunciado": "¿A cuántos metros equivalen 12 millas náuticas?",
+      "opciones": [
+        "22224 metros",
+        "22324 metros",
+        "12000 metros",
+        "19308 metros"
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: 12 × 1 852 = 22224 metros.",
+        "No es correcto: añade 100 m al resultado de la equivalencia.",
+        "No es correcto: usa 1 000 m por milla, que es una aproximación de kilómetro.",
+        "No es correcto: 1 609 m es una milla terrestre, no una náutica."
+      ],
+      "explicacion": "La milla náutica equivale a 1 852 metros. La milla terrestre mide 1 609 metros y no se usa para distancias náuticas.",
+      "fuente": "Definición de milla náutica · 1 milla náutica = 1 852 m",
+      "referencia": "Equivalencia exacta adoptada para la milla náutica internacional.",
+      "fechaComprobacion": "2026-12-10",
+      "semilla": 2236761923,
+      "versionGenerador": "1.0.0",
+      "procedencia": "conocimiento-verificado",
+      "confianza": "alta",
+      "estado": "pendiente",
+      "tarjetaId": "milla-nautica-metros",
+      "generada": "2026-12-10T14:59:01.176Z"
+    },
+    {
+      "id": "gen-escala-carta-ofwtds",
+      "unidadId": "carta-navegacion",
+      "titulaciones": [
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "escala de la carta",
+        "distancia real a partir de una medida"
+      ],
+      "dificultad": 2,
+      "enunciado": "En una carta a escala 1:50000 mides 4 cm entre dos puntos. ¿Qué distancia real hay?",
+      "opciones": [
+        "200000 metros",
+        "200 metros",
+        "2000 metros",
+        "20000 metros"
+      ],
+      "correcta": 2,
+      "explicaciones": [
+        "No es correcto: no ha pasado los centímetros a metros.",
+        "No es correcto: se ha equivocado al pasar de centímetros a metros.",
+        "Correcto: 4 cm × 50000 = 200000 cm = 2000 m.",
+        "No es correcto: multiplica por diez el resultado."
+      ],
+      "explicacion": "Con una escala 1:E, cada centímetro de la carta representa E centímetros reales. Se multiplica la medida por el denominador y se pasa a metros.",
+      "fuente": "Uso de la carta náutica · escala 1:E",
+      "referencia": "Una escala 1:E significa que 1 cm en la carta son E cm en la realidad.",
+      "fechaComprobacion": "2026-12-10",
+      "semilla": 1477913536,
+      "versionGenerador": "1.0.0",
+      "procedencia": "conocimiento-verificado",
+      "confianza": "alta",
+      "estado": "pendiente",
+      "tarjetaId": "escala-carta",
+      "generada": "2026-12-10T14:59:01.176Z"
+    },
+    {
+      "id": "gen-consumo-combustible-1l32akz",
+      "unidadId": "teoria-navegacion",
+      "titulaciones": [
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "consumo por hora",
+        "combustible necesario"
+      ],
+      "dificultad": 2,
+      "enunciado": "Un motor consume 7 litros por hora. ¿Cuánto combustible gasta en 2 horas?",
+      "opciones": [
+        "21 litros",
+        "14 litros",
+        "16 litros",
+        "9 litros"
+      ],
+      "correcta": 1,
+      "explicaciones": [
+        "No es correcto: cuenta una hora más de navegación.",
+        "Correcto: 7 l/h × 2 h = 14 litros.",
+        "No es correcto: añade litros de más al producto.",
+        "No es correcto: suma el consumo y las horas en vez de multiplicar."
+      ],
+      "explicacion": "El consumo total es el consumo por hora multiplicado por las horas de navegación. No se suma el tiempo al consumo.",
+      "fuente": "Cálculo de autonomía · consumo en litros por hora",
+      "referencia": "Consumo total = consumo por hora × horas de navegación.",
+      "fechaComprobacion": "2026-12-10",
+      "semilla": 3451717907,
+      "versionGenerador": "1.0.0",
+      "procedencia": "conocimiento-verificado",
+      "confianza": "alta",
+      "estado": "pendiente",
+      "tarjetaId": "consumo-combustible",
+      "generada": "2026-12-10T14:59:01.176Z"
+    },
+    {
+      "id": "gen-rumbo-reciproco-1jbo731",
+      "unidadId": "teoria-navegacion",
+      "titulaciones": [
+        "per",
+        "py",
+        "cy"
+      ],
+      "conceptos": [
+        "rumbo recíproco",
+        "círculo completo de 360 grados"
+      ],
+      "dificultad": 1,
+      "enunciado": "Si navegas al rumbo 058°, ¿cuál es tu rumbo recíproco?",
+      "opciones": [
+        "238°",
+        "248°",
+        "328°",
+        "148°"
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: 058° ± 180° = 238°.",
+        "No es correcto: el recíproco está a 180°, no a 90° ni a 190°.",
+        "No es correcto: el recíproco está a 180°, no a 90° ni a 190°.",
+        "No es correcto: el recíproco está a 180°, no a 90° ni a 190°."
+      ],
+      "explicacion": "El rumbo recíproco apunta en la dirección opuesta: se suma 180° si el rumbo es menor de 180°, y se resta 180° si es igual o mayor.",
+      "fuente": "Rumbos y demoras · círculo de 360°",
+      "referencia": "El rumbo recíproco se obtiene sumando o restando 180°.",
+      "fechaComprobacion": "2026-12-10",
+      "semilla": 3345244381,
+      "versionGenerador": "1.0.0",
+      "procedencia": "conocimiento-verificado",
+      "confianza": "alta",
+      "estado": "pendiente",
+      "tarjetaId": "rumbo-reciproco",
+      "generada": "2026-12-10T14:59:01.176Z"
+    },
+    {
+      "id": "gen-velocidad-media-1mqjyfh",
+      "unidadId": "teoria-navegacion",
+      "titulaciones": [
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "velocidad media",
+        "millas por hora"
+      ],
+      "dificultad": 1,
+      "enunciado": "Una embarcación recorre 12 millas en 2 horas. ¿Cuál es su velocidad media?",
+      "opciones": [
+        "14 nudos",
+        "6 nudos",
+        "7 nudos",
+        "10 nudos"
+      ],
+      "correcta": 1,
+      "explicaciones": [
+        "No es correcto: suma el tiempo a la distancia.",
+        "Correcto: 12 millas ÷ 2 h = 6 nudos.",
+        "No es correcto: añade un nudo al resultado de la división.",
+        "No es correcto: resta el tiempo a la distancia."
+      ],
+      "explicacion": "La velocidad media en nudos es la distancia en millas dividida entre el tiempo en horas.",
+      "fuente": "Conversión de unidades náuticas · 1 nudo = 1 milla por hora",
+      "referencia": "Velocidad media = distancia recorrida / tiempo empleado.",
+      "fechaComprobacion": "2026-12-10",
+      "semilla": 3551639309,
+      "versionGenerador": "1.0.0",
+      "procedencia": "conocimiento-verificado",
+      "confianza": "alta",
+      "estado": "pendiente",
+      "tarjetaId": "velocidad-media",
+      "generada": "2026-12-10T14:59:01.176Z"
+    }
+  ]
+}

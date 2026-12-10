@@ -181,7 +181,7 @@ No es un fallo de esta tanda, pero demuestra el límite: con 7 tarjetas, el gene
 ## 7. Pruebas ejecutadas
 
 - `npx tsc --noEmit`: **0 errores**.
-- `npx vitest run`: **233 pruebas en 22 archivos, todas correctas** (115 del motor, incluidas las nuevas de integridad, versiones y publicación).
+- `npx vitest run`: **234 pruebas en 22 archivos, todas correctas** (116 del motor, incluidas las nuevas de integridad, versiones y publicación).
 - `node revision/auditoria/escenarios.mjs`: **18/18**.
 - `npm run motor`: ejecución completa real en 126 s, 746 documentos, salida 0.
 - Interfaz a 432 px reales: panel y adaptativa, 0 violaciones axe, sin desbordamiento.

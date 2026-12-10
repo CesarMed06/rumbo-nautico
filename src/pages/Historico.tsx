@@ -2,10 +2,16 @@ import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Miga from '../components/Miga'
 import {
+  aniosDelArchivo,
+  comunidadesConArchivo,
+  convocatoriasDelArchivo,
+  estadosPlantillaDelArchivo,
   examenesHistoricos,
+  filtrarExamenes,
   incidenciasOficiales,
   indiceOficial,
-  titulacionesHistoricas,
+  modelosDelArchivo,
+  titulacionesDelArchivo,
   ULTIMA_COMPROBACION,
 } from '../data/historico'
 import {
@@ -17,6 +23,20 @@ import type { EstadoArchivo } from '../data/territorios'
 import { formatos, FUENTE_FORMATOS, rutasGlobales, VIGENCIA_FORMATOS } from '../data/formatos'
 
 const TODAS = 'Todas'
+
+function etiquetaDocumentoTipo(tipo?: string, estadoPlantilla?: string) {
+  if (estadoPlantilla === 'rectificada') return 'Documento rectificado'
+  if (estadoPlantilla === 'provisional') return 'Documento provisional'
+  if (tipo === 'simulacro-nautema') return 'Simulacro propio de NAUTEMA'
+  return 'Documento oficial'
+}
+
+function claseDocumentoTipo(tipo?: string, estadoPlantilla?: string) {
+  if (estadoPlantilla === 'rectificada') return 'rectificado'
+  if (estadoPlantilla === 'provisional') return 'provisional'
+  if (tipo === 'simulacro-nautema') return 'simulacro'
+  return 'oficial'
+}
 
 function etiquetaEstado(estado: EstadoArchivo) {
   if (estado === 'publicado') return 'Archivo publicado'
@@ -31,27 +51,29 @@ export default function Historico() {
   const [anio, setAnio] = useState(TODAS)
   const [titulacion, setTitulacion] = useState(params.get('titulacion') ?? TODAS)
   const [convocatoria, setConvocatoria] = useState(TODAS)
+  const [modelo, setModelo] = useState(TODAS)
+  const [estadoPlantilla, setEstadoPlantilla] = useState(TODAS)
+  const [texto, setTexto] = useState('')
 
-  const anios = Array.from(new Set(examenesHistoricos.map((examen) => String(examen.anio)))).sort()
-  const convocatorias = Array.from(
-    new Set(examenesHistoricos.map((examen) => examen.convocatoria))
-  )
+  const anios = aniosDelArchivo(examenesHistoricos)
+  const convocatorias = convocatoriasDelArchivo(examenesHistoricos)
+  const modelos = modelosDelArchivo(examenesHistoricos)
+  const estadosPlantilla = estadosPlantillaDelArchivo(examenesHistoricos)
 
-  const filtrados = examenesHistoricos.filter((examen) => {
-    return (
-      (comunidad === TODAS || examen.comunidad === comunidad) &&
-      (anio === TODAS || String(examen.anio) === anio) &&
-      (titulacion === TODAS || examen.titulacion === titulacion) &&
-      (convocatoria === TODAS || examen.convocatoria === convocatoria)
-    )
+  const filtrados = filtrarExamenes(examenesHistoricos, {
+    comunidad,
+    anio,
+    titulacion,
+    convocatoria,
+    modelo,
+    estadoPlantilla,
+    texto,
   })
 
   const territoriosFiltrados = territorios.filter(
     (territorio) => comunidad === TODAS || territorio.nombre === comunidad
   )
-  const comunidadesDetalladas = Array.from(
-    new Set(examenesHistoricos.map((examen) => examen.comunidad))
-  )
+  const comunidadesDetalladas = comunidadesConArchivo(examenesHistoricos)
 
   return (
     <>
@@ -98,6 +120,18 @@ export default function Historico() {
       <div className="config">
         <div className="config-grupo">
           <label className="campo">
+            <span>Buscar</span>
+            <input
+              type="search"
+              value={texto}
+              onChange={(evento) => setTexto(evento.target.value)}
+              placeholder="Titulación, comunidad, modelo…"
+              aria-label="Buscar en el archivo de exámenes"
+            />
+          </label>
+        </div>
+        <div className="config-grupo">
+          <label className="campo">
             <span>Comunidad o territorio</span>
             <select value={comunidad} onChange={(evento) => setComunidad(evento.target.value)}>
               <option value={TODAS}>Toda España</option>
@@ -115,6 +149,32 @@ export default function Historico() {
             <select value={anio} onChange={(evento) => setAnio(evento.target.value)}>
               <option value={TODAS}>Todos</option>
               {anios.map((opcion) => (
+                <option key={opcion} value={opcion}>
+                  {opcion}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="config-grupo">
+          <label className="campo">
+            <span>Modelo</span>
+            <select value={modelo} onChange={(evento) => setModelo(evento.target.value)}>
+              <option value={TODAS}>Todos</option>
+              {modelos.map((opcion) => (
+                <option key={opcion} value={opcion}>
+                  {opcion}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="config-grupo">
+          <label className="campo">
+            <span>Estado de plantilla</span>
+            <select value={estadoPlantilla} onChange={(evento) => setEstadoPlantilla(evento.target.value)}>
+              <option value={TODAS}>Todos</option>
+              {estadosPlantilla.map((opcion) => (
                 <option key={opcion} value={opcion}>
                   {opcion}
                 </option>
@@ -143,7 +203,7 @@ export default function Historico() {
       <div className="config-grupo">
         <span className="config-etiqueta">Titulación</span>
         <div className="chips" role="group" aria-label="Filtrar por titulación">
-          {[TODAS, ...titulacionesHistoricas].map((opcion) => (
+          {[TODAS, ...titulacionesDelArchivo(examenesHistoricos)].map((opcion) => (
             <button
               key={opcion}
               className="chip"
@@ -175,10 +235,17 @@ export default function Historico() {
               </span>
             </div>
             <p className="nota">
-              {examen.comunidad} · Documento oficial
+              <span className={`estado-documento ${claseDocumentoTipo(examen.tipo, examen.estadoPlantilla)}`}>
+                {etiquetaDocumentoTipo(examen.tipo, examen.estadoPlantilla)}
+              </span>
+              {' · '}
+              {examen.comunidad}
+              {examen.administracion ? ` · ${examen.administracion}` : ''}
               {examen.estadoPlantilla === 'rectificada' ? ' · Plantilla rectificada' : ''}
+              {examen.estadoPlantilla === 'provisional' ? ' · Plantilla provisional' : ''}
               {examen.sede ? ` · ${examen.sede}` : ''}
               {examen.fecha ? ` · ${examen.fecha}` : ''}
+              {examen.verificado === false ? ' · Sin verificar' : ''}
             </p>
             <div className="acciones">
               {examen.documentos.map((documento) => (

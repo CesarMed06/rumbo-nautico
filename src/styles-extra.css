@@ -135,6 +135,37 @@
   color: #1e3a8a;
 }
 
+.estado-documento {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--arena);
+  color: var(--azul);
+  white-space: nowrap;
+}
+
+.estado-documento.oficial {
+  background: #d9f2e2;
+  color: #14532d;
+}
+
+.estado-documento.rectificado {
+  background: #fde2e1;
+  color: #7f1d1d;
+}
+
+.estado-documento.provisional {
+  background: #fdf0c8;
+  color: #713f12;
+}
+
+.estado-documento.simulacro {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
 .lista-glosario {
   display: grid;
   gap: 0.7rem;

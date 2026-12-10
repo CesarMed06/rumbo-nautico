@@ -32,6 +32,23 @@ function textoPlano(html) {
     .trim()
 }
 
+// Clasifica por nombre de archivo el tipo sugerido de un documento detectado.
+function tipoSugeridoDocumento(url) {
+  let nombre = ''
+  try {
+    const ruta = new URL(url).pathname
+    nombre = decodeURIComponent(ruta.split('/').pop() ?? '').toLowerCase()
+  } catch {
+    return 'pendiente de comprobar'
+  }
+  if (/(solicitud|revision_examen)/.test(nombre)) return 'informativo'
+  if (/(fechas_convocatorias|plazos_de_matricula|convocatoria)/.test(nombre)) return 'convocatoria'
+  if (/(modificacion_plantilla|modificacion-plantilla)/.test(nombre)) return 'plantilla (rectificación)'
+  if (/(plantilla|soluc|corrector|respuestas)/.test(nombre)) return 'plantilla'
+  if (/(enunciado|examen|cuestionario|modelo)/.test(nombre)) return 'examen'
+  return 'pendiente de comprobar'
+}
+
 // No todo PDF de un portal es un examen: certificados, listados de admitidos,
 // horarios y tasas también son PDF. Solo se encola lo que puede ser un
 // cuestionario, una plantilla o una corrección.
@@ -116,6 +133,7 @@ async function main() {
       const pdfs = enlacesPdf(html, fuente.url)
       const pdfsAnteriores = new Set(anterior?.pdfs ?? [])
       const pdfsNuevos = pdfs.filter((url) => !pdfsAnteriores.has(url))
+      const pdfsEliminados = (anterior?.pdfs ?? []).filter((url) => !pdfs.includes(url))
 
       if (anterior && anterior.hash !== hash) {
         cambios.push({
@@ -125,6 +143,7 @@ async function main() {
           anterior: anterior.hash,
           actual: hash,
           pdfsNuevos,
+          pdfsEliminados,
         })
       }
       if (!anterior) {
@@ -145,6 +164,7 @@ async function main() {
           url,
           detectado: HOY,
           estado: 'pendiente',
+          tipoSugerido: tipoSugeridoDocumento(url),
           nota: 'Documento nuevo detectado. Revisar antes de proponer preguntas.',
         })
       }
@@ -198,8 +218,8 @@ async function main() {
     lineas.push('## Cambios')
     for (const cambio of cambios) {
       lineas.push(
-        `- **${cambio.nombre}**: ${cambio.anterior ? 'la página cambió' : 'primera comprobación'}. ` +
-          `${cambio.pdfsNuevos.length} PDF nuevos. ${cambio.url}`
+                  `- **${cambio.nombre}**: ${cambio.anterior ? 'la página cambió' : 'primera comprobación'}. ` +
+          `${cambio.pdfsNuevos.length} PDF nuevos, ${cambio.pdfsEliminados?.length ?? 0} eliminados. ${cambio.url}`
       )
     }
     lineas.push('')

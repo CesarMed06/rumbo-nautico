@@ -105,9 +105,9 @@ export const territorios: Territorio[] = [
     archivo:
       'https://mediambient.gva.es/es/web/actividades-nauticas/titulos-de-embarcaciones/examenes/convocatorias-y-resultados/plantillas-de-examenes',
     estado: 'parcial',
-    cobertura: 'Convocatoria en curso · PNB, PER y PER complementario',
+    cobertura: 'Plantillas 2015, 2018–2019, 2021–2026 · PNB, PER, PER complementario, PY y CY',
     nota:
-      'Solo se publican las plantillas de la convocatoria en curso. La resolución oficial indica que los exámenes se destruyen a los doce meses.',
+      'Se publican plantillas de respuesta, no cuestionarios. Años 2016, 2017 y 2020 no verificados. La resolución oficial indica que los exámenes se destruyen a los doce meses.',
     convocatorias:
       'https://mediambient.gva.es/es/web/actividades-nauticas/calendari-examens-2026',
     escuelas:
@@ -123,7 +123,7 @@ export const territorios: Territorio[] = [
     estado: 'publicado',
     cobertura: '2023–2026 · PNB, PER, PER complementario, PY y CY',
     nota:
-      'Modelos de examen con plantillas desde enero de 2023. No se han localizado documentos públicos anteriores.',
+      'Modelos de examen con plantillas desde enero de 2023. En 2026 el tribunal anuló las preguntas 13 y 18 del módulo de navegación de CY y cambió la respuesta correcta de la 17. No se han localizado documentos públicos anteriores.',
     convocatorias: 'https://pesca.asturias.es/convocatorias-a-ex%C3%A1menes',
     escuelas: 'https://pesca.asturias.es/escuelas-autorizadas-por-el-principado-de-asturias',
     escuelasNota: 'Escuelas autorizadas para titulaciones de recreo.',
@@ -137,9 +137,9 @@ export const territorios: Territorio[] = [
     archivo:
       'https://mar.xunta.gal/es/formacion/informacion-del-alumnado/titulaciones-de-recreo',
     estado: 'parcial',
-    cobertura: '2024–2026 · PNB, PER/PEL, PY y CY',
+    cobertura: '2025–2026 verificados · PNB, PER/PEL, PY y CY',
     nota:
-      'Página rotatoria con el examen y la plantilla de respuestas de las convocatorias recientes. No hay archivo histórico separado.',
+      'Página rotatoria con el examen y la plantilla de respuestas de las convocatorias recientes. No hay archivo histórico separado. Años anteriores a 2025 no verificados.',
     convocatorias: 'https://sede.xunta.gal/es/detalle-procedemento?codtram=PE616C',
     escuelas:
       'https://mar.xunta.gal/sites/default/files/informacion_alumnado/lecer/Listado-actualizado-Escolas-Lecer-150424.pdf',
@@ -168,9 +168,9 @@ export const territorios: Territorio[] = [
       'https://www.euskadi.eus/web01-a2portua/es/contenidos/informacion/titulaciones_nauticas_recreo/es_def/index.shtml',
     archivo: 'https://www.euskadi.eus/titulaciones-nauticas-deportivas-2026/web01-tramite/es',
     estado: 'parcial',
-    cobertura: '2025–2026 · PNB, PER, PER complementario, PY y CY',
+    cobertura: '2026 verificado · PNB, PER, PER complementario, PY y CY',
     nota:
-      'Se publican plantillas de las convocatorias de 2026 y una página de 2025. No se ha verificado un archivo anterior completo.',
+      'Se publican plantillas de las convocatorias de 2026. No se ha verificado un archivo anterior completo.',
     convocatorias:
       'https://www.euskadi.eus/examenes-titulaciones-embarcaciones-recreo-2026/web01-tramite/es',
     escuelas:
@@ -184,9 +184,9 @@ export const territorios: Territorio[] = [
     portal: 'https://www.gobiernodecanarias.org/pesca/temas/titulaciones-nauticas/',
     archivo: 'https://www.gobiernodecanarias.org/pesca/temas/titulaciones-nauticas/',
     estado: 'parcial',
-    cobertura: 'Convocatorias recientes · PNB, PER, PY y CY',
+    cobertura: '2023–2025 verificados + convocatoria 2026 · PNB, PER, PY y CY',
     nota:
-      'Las plantillas correctoras se publican como PDF dentro del repositorio de la Dirección General. No se ha verificado un índice histórico único.',
+      'Las plantillas correctoras se publican como PDF dentro del repositorio de la Dirección General. No se ha verificado un índice histórico único. No se ha localizado un examen separado de PER complementario.',
     convocatorias: 'https://www.gobiernodecanarias.org/boc/2026/013/188.html',
     escuelasNota:
       'No se ha localizado un directorio público. Los centros funcionan por comunicación previa.',
@@ -291,9 +291,9 @@ export const territorios: Territorio[] = [
     portal: 'https://icdceuta.es/titulaciones-nauticas',
     archivo: 'https://icdceuta.es/titulaciones-nauticas/titulaciones-nauticas-convocatorias',
     estado: 'parcial',
-    cobertura: 'Convocatoria 2026 · plantillas de CY, PY, PER y PNB',
+    cobertura: 'Plantillas 2019, 2023, 2025–2026 · CY, PY, PER y PNB',
     nota:
-      'Solo se publica la convocatoria en curso y las plantillas. No se han localizado cuestionarios ni archivo histórico.',
+      'Se publican plantillas de respuesta. No se han localizado cuestionarios ni un archivo histórico completo; la cobertura entre 2019 y 2026 no está verificada.',
     convocatorias: 'https://icdceuta.es/titulaciones-nauticas/titulaciones-nauticas-convocatorias',
     escuelas: 'https://icdceuta.es/titulaciones-nauticas/escuelas-nauticas-recreo-ceuta',
     escuelasNota: 'Listado de escuelas náuticas de recreo de Ceuta.',

@@ -1,18 +1,38 @@
 const JUNTA = 'https://www.juntadeandalucia.es'
 const PAGINAS = `${JUNTA}/organismos/culturapatrimoniohistoricoydeporte/areas/deporte/formacion-investigacion-innovacion/titulaciones-nauticas/paginas`
 
+export type TipoDocumentoOficial =
+  | 'oficial'
+  | 'provisional'
+  | 'rectificado'
+  | 'simulacro-nautema'
+
+export type ClaseDocumento =
+  | 'cuestionario'
+  | 'plantilla'
+  | 'correccion'
+  | 'anulacion'
+  | 'convocatoria'
+  | 'normativa'
+  | 'informativo'
+
 export type DocumentoOficial = {
   etiqueta: string
   url: string
+  tipo?: ClaseDocumento
+  verificado?: boolean
+  fechaComprobacion?: string
 }
 
 export type ExamenHistorico = {
   id: string
   comunidad: string
+  administracion?: string
   anio: number
   convocatoria: string
   titulacion: string
   modelo: string
+  modulo?: string
   documentos: DocumentoOficial[]
   pagina: string
   nota?: string
@@ -20,6 +40,10 @@ export type ExamenHistorico = {
   sede?: string
   fecha?: string
   turno?: string
+  fechaComprobacion?: string
+  verificado?: boolean
+  tipo?: TipoDocumentoOficial
+  fuenteId?: string
 }
 
 type ExamenFuente = {
@@ -392,9 +416,197 @@ const examenesOtrasComunidades: ExamenHistorico[] = [
   },
 ]
 
+const examenesDGMM: ExamenHistorico[] = [
+  {
+    id: 'dgmm-2026-04',
+    comunidad: 'Estado (DGMM)',
+    administracion: 'Dirección General de la Marina Mercante',
+    anio: 2026,
+    convocatoria: 'Abril 2026',
+    titulacion: 'PNB, PER, PY y CY',
+    modelo: 'Convocatoria estatal (todas las titulaciones)',
+    documentos: [
+      { etiqueta: 'Cuestionario', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_abril_2026.pdf', tipo: 'cuestionario', verificado: true },
+      { etiqueta: 'Plantilla oficial', url: 'https://www.transportes.gob.es/recursos_mfom/comodin/recursos/plantillas_respuestas_abril_2026.pdf', tipo: 'plantilla', verificado: true },
+      { etiqueta: 'Modificación de plantilla (PER/PNB)', url: 'https://www.transportes.gob.es/recursos_mfom/comodin/recursos/modificacion_plantilla_respuestas_examenes_per_-_pnb_02_y_04_abril_2026_vi.pdf', tipo: 'correccion', verificado: true },
+    ],
+    pagina: 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo',
+    fecha: 'Abril de 2026',
+    estadoPlantilla: 'rectificada',
+    nota: 'La plantilla de PER/PNB se modificó tras la convocatoria; comprueba la versión revisada.',
+    fechaComprobacion: '9 de diciembre de 2026',
+    verificado: true,
+    tipo: 'oficial',
+    fuenteId: 'dgmm',
+  },
+  {
+    id: 'dgmm-2026-06',
+    comunidad: 'Estado (DGMM)',
+    administracion: 'Dirección General de la Marina Mercante',
+    anio: 2026,
+    convocatoria: 'Junio 2026',
+    titulacion: 'PNB, PER, PY y CY',
+    modelo: 'Convocatoria estatal (todas las titulaciones)',
+    documentos: [
+      { etiqueta: 'Cuestionario', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_junio_2026.pdf', tipo: 'cuestionario', verificado: true },
+      { etiqueta: 'Plantilla oficial', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuestas_examenes_junio_2026.pdf', tipo: 'plantilla', verificado: true },
+    ],
+    pagina: 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo',
+    fecha: 'Junio de 2026',
+    estadoPlantilla: 'definitiva',
+    fechaComprobacion: '9 de diciembre de 2026',
+    verificado: true,
+    tipo: 'oficial',
+    fuenteId: 'dgmm',
+  },
+  {
+    id: 'dgmm-2026-11',
+    comunidad: 'Estado (DGMM)',
+    administracion: 'Dirección General de la Marina Mercante',
+    anio: 2026,
+    convocatoria: 'Noviembre 2026',
+    titulacion: 'PNB, PER, PY y CY',
+    modelo: 'Convocatoria estatal (todas las titulaciones)',
+    documentos: [
+      { etiqueta: 'Cuestionario', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados-examenes-recreo_noviembre-2026.pdf', tipo: 'cuestionario', verificado: true },
+      { etiqueta: 'Plantilla oficial', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas-respuestas-examenes_noviembre-2026.pdf', tipo: 'plantilla', verificado: true },
+    ],
+    pagina: 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo',
+    fecha: 'Noviembre de 2026',
+    estadoPlantilla: 'definitiva',
+    fechaComprobacion: '9 de diciembre de 2026',
+    verificado: true,
+    tipo: 'oficial',
+    fuenteId: 'dgmm',
+  },
+  {
+    id: 'dgmm-2025-04',
+    comunidad: 'Estado (DGMM)',
+    administracion: 'Dirección General de la Marina Mercante',
+    anio: 2025,
+    convocatoria: 'Abril 2025',
+    titulacion: 'PNB, PER, PY y CY',
+    modelo: 'Convocatoria estatal (todas las titulaciones)',
+    documentos: [
+      { etiqueta: 'Cuestionario', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_abril_2025.pdf', tipo: 'cuestionario', verificado: true },
+      { etiqueta: 'Plantilla oficial (rev. 1)', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas-examenes_abril-2025_(rev-1).pdf', tipo: 'plantilla', verificado: true },
+      { etiqueta: 'Modificación de plantilla (PER/PNB)', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/modificacion-plantilla-respuestas-examenes-per---pnb-02-y-04_abril-2025_vi.pdf', tipo: 'correccion', verificado: true },
+    ],
+    pagina: 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo',
+    fecha: 'Abril de 2025',
+    estadoPlantilla: 'rectificada',
+    nota: 'La plantilla de PER/PNB se modificó tras la convocatoria; comprueba la versión revisada.',
+    fechaComprobacion: '9 de diciembre de 2026',
+    verificado: true,
+    tipo: 'oficial',
+    fuenteId: 'dgmm',
+  },
+  {
+    id: 'dgmm-2025-06',
+    comunidad: 'Estado (DGMM)',
+    administracion: 'Dirección General de la Marina Mercante',
+    anio: 2025,
+    convocatoria: 'Junio 2025',
+    titulacion: 'PNB, PER, PY y CY',
+    modelo: 'Convocatoria estatal (todas las titulaciones)',
+    documentos: [
+      { etiqueta: 'Cuestionario', url: 'https://www.transportes.gob.es/recursos_mfom/comodin/recursos/enunciados_examenes_junio_2025.pdf', tipo: 'cuestionario', verificado: true },
+      { etiqueta: 'Plantilla oficial', url: 'https://www.transportes.gob.es/recursos_mfom/comodin/recursos/plantilla_respuestas_examenes_junio_2025.pdf', tipo: 'plantilla', verificado: true },
+    ],
+    pagina: 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo',
+    fecha: 'Junio de 2025',
+    estadoPlantilla: 'definitiva',
+    fechaComprobacion: '9 de diciembre de 2026',
+    verificado: true,
+    tipo: 'oficial',
+    fuenteId: 'dgmm',
+  },
+  {
+    id: 'dgmm-2025-11',
+    comunidad: 'Estado (DGMM)',
+    administracion: 'Dirección General de la Marina Mercante',
+    anio: 2025,
+    convocatoria: 'Noviembre 2025',
+    titulacion: 'PNB, PER, PY y CY',
+    modelo: 'Convocatoria estatal (todas las titulaciones)',
+    documentos: [
+      { etiqueta: 'Cuestionario', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_noviembre_2025.pdf', tipo: 'cuestionario', verificado: true },
+      { etiqueta: 'Plantilla oficial', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantilla_respuestas_noviembre_2025.pdf', tipo: 'plantilla', verificado: true },
+    ],
+    pagina: 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo',
+    fecha: 'Noviembre de 2025',
+    estadoPlantilla: 'definitiva',
+    fechaComprobacion: '9 de diciembre de 2026',
+    verificado: true,
+    tipo: 'oficial',
+    fuenteId: 'dgmm',
+  },
+  {
+    id: 'dgmm-2024-04',
+    comunidad: 'Estado (DGMM)',
+    administracion: 'Dirección General de la Marina Mercante',
+    anio: 2024,
+    convocatoria: 'Abril 2024',
+    titulacion: 'PNB, PER, PY y CY',
+    modelo: 'Convocatoria estatal (todas las titulaciones)',
+    documentos: [
+      { etiqueta: 'Cuestionario', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_titulos_recreo_abril_2024.pdf', tipo: 'cuestionario', verificado: true },
+      { etiqueta: 'Plantilla oficial', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/plantillas_respuestas_examenes_titulos_recreo_abril_2024.pdf', tipo: 'plantilla', verificado: true },
+    ],
+    pagina: 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo',
+    fecha: 'Abril de 2024',
+    estadoPlantilla: 'definitiva',
+    fechaComprobacion: '9 de diciembre de 2026',
+    verificado: true,
+    tipo: 'oficial',
+    fuenteId: 'dgmm',
+  },
+  {
+    id: 'dgmm-2024-06',
+    comunidad: 'Estado (DGMM)',
+    administracion: 'Dirección General de la Marina Mercante',
+    anio: 2024,
+    convocatoria: 'Junio 2024',
+    titulacion: 'PNB, PER, PY y CY',
+    modelo: 'Convocatoria estatal (todas las titulaciones)',
+    documentos: [
+      { etiqueta: 'Cuestionario', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/enunciados_examenes_titulos_recreo_junio_2024.pdf', tipo: 'cuestionario', verificado: true },
+      { etiqueta: 'Plantilla oficial', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/plantillas_respuestas_examenes_titulos_recreo_junio_2024.pdf', tipo: 'plantilla', verificado: true },
+    ],
+    pagina: 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo',
+    fecha: 'Junio de 2024',
+    estadoPlantilla: 'definitiva',
+    fechaComprobacion: '9 de diciembre de 2026',
+    verificado: true,
+    tipo: 'oficial',
+    fuenteId: 'dgmm',
+  },
+  {
+    id: 'dgmm-2024-11',
+    comunidad: 'Estado (DGMM)',
+    administracion: 'Dirección General de la Marina Mercante',
+    anio: 2024,
+    convocatoria: 'Noviembre 2024',
+    titulacion: 'PNB, PER, PY y CY',
+    modelo: 'Convocatoria estatal (todas las titulaciones)',
+    documentos: [
+      { etiqueta: 'Cuestionario', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/enunciados_examenes_recreo_noviembre_2024.pdf', tipo: 'cuestionario', verificado: true },
+      { etiqueta: 'Plantilla oficial', url: 'https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes_y_formacion/plantillas_examenes_noviembre_2024.pdf', tipo: 'plantilla', verificado: true },
+    ],
+    pagina: 'https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo',
+    fecha: 'Noviembre de 2024',
+    estadoPlantilla: 'definitiva',
+    fechaComprobacion: '9 de diciembre de 2026',
+    verificado: true,
+    tipo: 'oficial',
+    fuenteId: 'dgmm',
+  },
+]
+
 export const examenesHistoricos: ExamenHistorico[] = [
   ...examenesAndalucia,
   ...examenesOtrasComunidades,
+  ...examenesDGMM,
 ]
 
 export const ULTIMA_COMPROBACION = '9 de diciembre de 2026'
@@ -430,3 +642,115 @@ export const indiceOficial = `${PAGINAS}/cuestionarios-examenes.html`
 export const titulacionesHistoricas = Array.from(
   new Set(examenesHistoricos.map((examen) => examen.titulacion))
 )
+
+export type FiltrosHistorico = {
+  comunidad?: string
+  anio?: string
+  titulacion?: string
+  convocatoria?: string
+  modelo?: string
+  estadoPlantilla?: string
+  texto?: string
+}
+
+const TODAS = 'Todas'
+
+export function filtrarExamenes(
+  examenes: ExamenHistorico[],
+  filtros: FiltrosHistorico
+): ExamenHistorico[] {
+  const texto = (filtros.texto ?? '').trim().toLowerCase()
+  return examenes.filter((examen) => {
+    if (filtros.comunidad && filtros.comunidad !== TODAS && examen.comunidad !== filtros.comunidad) {
+      return false
+    }
+    if (filtros.anio && filtros.anio !== TODAS && String(examen.anio) !== filtros.anio) {
+      return false
+    }
+    if (filtros.titulacion && filtros.titulacion !== TODAS && examen.titulacion !== filtros.titulacion) {
+      return false
+    }
+    if (filtros.convocatoria && filtros.convocatoria !== TODAS && examen.convocatoria !== filtros.convocatoria) {
+      return false
+    }
+    if (filtros.modelo && filtros.modelo !== TODAS && examen.modelo !== filtros.modelo) {
+      return false
+    }
+    if (
+      filtros.estadoPlantilla &&
+      filtros.estadoPlantilla !== TODAS &&
+      (examen.estadoPlantilla ?? '') !== filtros.estadoPlantilla
+    ) {
+      return false
+    }
+    if (texto) {
+      const campos = [
+        examen.comunidad,
+        examen.administracion ?? '',
+        examen.titulacion,
+        examen.modelo,
+        examen.convocatoria,
+        examen.nota ?? '',
+        examen.sede ?? '',
+        examen.fecha ?? '',
+        ...examen.documentos.map((d) => d.etiqueta),
+      ]
+        .join(' ')
+        .toLowerCase()
+      if (!campos.includes(texto)) return false
+    }
+    return true
+  })
+}
+
+export function buscarExamenes(examenes: ExamenHistorico[], texto: string): ExamenHistorico[] {
+  return filtrarExamenes(examenes, { texto })
+}
+
+export function comunidadesConArchivo(examenes: ExamenHistorico[]): string[] {
+  return Array.from(new Set(examenes.map((examen) => examen.comunidad))).sort()
+}
+
+export function titulacionesDelArchivo(examenes: ExamenHistorico[]): string[] {
+  return Array.from(new Set(examenes.map((examen) => examen.titulacion))).sort()
+}
+
+export function aniosDelArchivo(examenes: ExamenHistorico[]): string[] {
+  return Array.from(new Set(examenes.map((examen) => String(examen.anio)))).sort()
+}
+
+export function convocatoriasDelArchivo(examenes: ExamenHistorico[]): string[] {
+  return Array.from(new Set(examenes.map((examen) => examen.convocatoria))).sort()
+}
+
+export function modelosDelArchivo(examenes: ExamenHistorico[]): string[] {
+  return Array.from(new Set(examenes.map((examen) => examen.modelo))).sort()
+}
+
+export function estadosPlantillaDelArchivo(examenes: ExamenHistorico[]): string[] {
+  return Array.from(
+    new Set(examenes.map((examen) => examen.estadoPlantilla).filter(Boolean) as string[])
+  ).sort()
+}
+
+export function detectarDuplicados(examenes: ExamenHistorico[]): string[] {
+  const vistosIds = new Set<string>()
+  const vistosCuestionarios = new Set<string>()
+  const duplicados: string[] = []
+  for (const examen of examenes) {
+    if (vistosIds.has(examen.id)) duplicados.push(`id:${examen.id}`)
+    vistosIds.add(examen.id)
+    for (const documento of examen.documentos) {
+      // Una plantilla puede ser compartida por varios módulos de la misma
+      // convocatoria (caso real en Galicia); no se considera duplicado.
+      // Solo los cuestionarios deben ser únicos.
+      if (documento.etiqueta === 'Cuestionario') {
+        if (vistosCuestionarios.has(documento.url)) {
+          duplicados.push(`cuestionario:${documento.url}`)
+        }
+        vistosCuestionarios.add(documento.url)
+      }
+    }
+  }
+  return duplicados
+}

@@ -1,0 +1,359 @@
+// Investigador automático: recorre las fuentes del registro, descubre
+// documentos, descarga los nuevos, extrae metadatos y mantiene un historial de
+// ejecuciones. No publica nada: deja los documentos en una cola de revisión.
+import { huella } from './lib/archivos.mjs'
+import { resumirPdf } from './lib/pdf.mjs'
+import {
+  clasificarDocumento,
+  deducirAnio,
+  deducirModulo,
+  deducirTitulacion,
+  esDocumentoRelevante,
+} from './lib/nombres.mjs'
+import { descargar, extraerEnlaces, textoPlano, tituloHtml } from './lib/red.mjs'
+
+export const ESTADOS_DOCUMENTO = [
+  'detectado',
+  'descargado',
+  'verificado',
+  'inaccesible',
+  'desaparecido',
+]
+
+export const VERSION_ESTADO = 1
+const MAXIMO_EJECUCIONES = 60
+const MAXIMO_DOCUMENTOS_POR_FUENTE = 400
+const MAXIMO_COLA = 500
+
+export function estadoVacio() {
+  return {
+    version: VERSION_ESTADO,
+    actualizado: null,
+    ejecuciones: [],
+    fuentes: {},
+  }
+}
+
+function esPdfUrl(url) {
+  try {
+    return new URL(url).pathname.toLowerCase().endsWith('.pdf')
+  } catch {
+    return false
+  }
+}
+
+// Descubre los PDF de una página y los clasifica. No descarga nada.
+export function analizarPagina(html, base) {
+  const enlaces = extraerEnlaces(html, base)
+  const documentos = []
+  const vistos = new Set()
+  for (const url of enlaces) {
+    if (!esPdfUrl(url) || vistos.has(url)) continue
+    vistos.add(url)
+    documentos.push({
+      url,
+      tipo: clasificarDocumento(url),
+      titulacion: deducirTitulacion(url),
+      anio: deducirAnio(url),
+      modulo: deducirModulo(url),
+      relevante: esDocumentoRelevante(url),
+    })
+  }
+  return {
+    hash: huella(textoPlano(html)),
+    titulo: tituloHtml(html),
+    documentos,
+  }
+}
+
+function documentoBase(doc, anterior, ahora) {
+  return {
+    url: doc.url,
+    tipo: doc.tipo,
+    titulacion: doc.titulacion,
+    anio: doc.anio,
+    modulo: doc.modulo,
+    pdf: true,
+    bytes: anterior?.bytes ?? null,
+    huella: anterior?.huella ?? null,
+    paginas: anterior?.paginas ?? null,
+    palabras: anterior?.palabras ?? null,
+    estado: anterior?.estado ?? 'detectado',
+    detectado: anterior?.detectado ?? ahora,
+    comprobado: anterior?.comprobado ?? null,
+    error: anterior?.error ?? null,
+  }
+}
+
+// Investiga una sola fuente. Devuelve el resultado sin modificar el estado:
+// quien llama decide si guarda los cambios (nunca se guarda un fallo como
+// comprobación correcta).
+export async function investigarFuente(
+  fuente,
+  anterior = null,
+  {
+    fetchImpl = fetch,
+    dormir,
+    descargarDocumentos = true,
+    maxDocumentos = 6,
+    ahora = new Date().toISOString(),
+  } = {}
+) {
+  let pagina
+  try {
+    pagina = await descargar(fuente.url, { fetchImpl, dormir })
+  } catch (error) {
+    return {
+      fuenteId: fuente.id,
+      ok: false,
+      error: error instanceof Error ? error.message : String(error),
+      estado: anterior?.estado === 'desaparecido' ? 'desaparecido' : 'inaccesible',
+    }
+  }
+
+  const { hash, titulo, documentos } = analizarPagina(pagina.cuerpo, pagina.urlFinal)
+  const previos = new Map((anterior?.documentos ?? []).map((doc) => [doc.url, doc]))
+  const urlsActuales = new Set(documentos.map((doc) => doc.url))
+
+  const finales = documentos.map((doc) => documentoBase(doc, previos.get(doc.url), ahora))
+  const nuevos = []
+  let descargasRestantes = descargarDocumentos ? maxDocumentos : 0
+
+  for (let i = 0; i < finales.length; i += 1) {
+    const documento = finales[i]
+    const doc = documentos[i]
+    if (previos.has(documento.url)) continue
+
+    nuevos.push(documento)
+    if (!doc.relevante || descargasRestantes <= 0) continue
+    descargasRestantes -= 1
+
+    try {
+      const binario = await descargar(documento.url, { fetchImpl, dormir, tipo: 'binario' })
+      documento.bytes = binario.bytes.byteLength
+      documento.huella = huella(Buffer.from(binario.bytes), 24)
+      documento.comprobado = ahora
+      try {
+        const resumen = resumirPdf(binario.bytes)
+        documento.paginas = resumen.paginas
+        documento.palabras = resumen.palabras
+        documento.estado = resumen.palabras > 0 ? 'verificado' : 'descargado'
+      } catch (error) {
+        documento.estado = 'descargado'
+        documento.error = `PDF ilegible: ${error instanceof Error ? error.message : String(error)}`
+      }
+    } catch (error) {
+      documento.estado = 'inaccesible'
+      documento.error = error instanceof Error ? error.message : String(error)
+      documento.comprobado = ahora
+    }
+  }
+
+  const desaparecidos = (anterior?.documentos ?? [])
+    .filter((doc) => !urlsActuales.has(doc.url))
+    .map((doc) => ({ ...doc, estado: 'desaparecido' }))
+
+  const conservados = finales.concat(
+    // Un documento que ya no aparece se conserva marcado: puede ser un cambio
+    // de URL o una retirada real. No se borra sin revisión.
+    desaparecidos
+  )
+
+  return {
+    fuenteId: fuente.id,
+    ok: true,
+    hash,
+    titulo,
+    comprobado: ahora,
+    documentos: conservados.slice(0, MAXIMO_DOCUMENTOS_POR_FUENTE),
+    nuevos,
+    desaparecidos,
+    cambio: Boolean(anterior && anterior.hash !== hash),
+  }
+}
+
+// Ejecuta la investigación sobre varias fuentes y devuelve el estado nuevo, el
+// informe y la cola de documentos pendientes de revisión.
+export async function ejecutarInvestigacion(
+  fuentes,
+  estado = estadoVacio(),
+  {
+    fetchImpl = fetch,
+    dormir,
+    descargarDocumentos = true,
+    maxDocumentos = 6,
+    pausaMs = 0,
+    ahora = new Date().toISOString(),
+    cola = { version: 1, documentos: [] },
+    ids = null,
+  } = {}
+) {
+  const nuevoEstado = {
+    version: VERSION_ESTADO,
+    actualizado: ahora.slice(0, 10),
+    ejecuciones: [...(estado.ejecuciones ?? [])],
+    fuentes: { ...(estado.fuentes ?? {}) },
+  }
+  const seleccion = ids ? fuentes.filter((fuente) => ids.includes(fuente.id)) : fuentes
+  const resultados = []
+
+  for (const fuente of seleccion) {
+    const resultado = await investigarFuente(fuente, nuevoEstado.fuentes[fuente.id] ?? null, {
+      fetchImpl,
+      dormir,
+      descargarDocumentos,
+      maxDocumentos,
+      ahora,
+    })
+    resultados.push({ ...resultado, nombre: fuente.url })
+
+    if (resultado.ok) {
+      nuevoEstado.fuentes[fuente.id] = {
+        nombre: fuente.id,
+        url: fuente.url,
+        hash: resultado.hash,
+        titulo: resultado.titulo,
+        comprobado: resultado.comprobado,
+        documentos: resultado.documentos,
+        estado: 'accesible',
+      }
+    } else {
+      // Un fallo no cambia la huella ni la fecha de la última comprobación
+      // correcta. Solo se anota el error.
+      const previo = nuevoEstado.fuentes[fuente.id]
+      nuevoEstado.fuentes[fuente.id] = {
+        ...(previo ?? {
+          nombre: fuente.id,
+          url: fuente.url,
+          hash: null,
+          documentos: [],
+          comprobado: null,
+        }),
+        estado: 'inaccesible',
+        ultimoError: resultado.error,
+        ultimoIntento: ahora,
+      }
+    }
+
+    if (pausaMs > 0 && fuente !== seleccion[seleccion.length - 1]) {
+      await (dormir ?? new Promise((resolver) => setTimeout(resolver, pausaMs)))(pausaMs)
+    }
+  }
+
+  const nuevos = resultados.flatMap((resultado) =>
+    (resultado.nuevos ?? [])
+      .filter((documento) => documento.estado !== 'inaccesible')
+      .map((documento) => ({
+        fuenteId: resultado.fuenteId,
+        url: documento.url,
+        tipo: documento.tipo,
+        titulacion: documento.titulacion,
+        anio: documento.anio,
+        modulo: documento.modulo,
+        estado: 'pendiente',
+        detectado: ahora.slice(0, 10),
+        comprobado: documento.comprobado,
+      }))
+  )
+
+  const urlsEnCola = new Set((cola.documentos ?? []).map((documento) => documento.url))
+  const colaFinal = {
+    version: 1,
+    actualizado: ahora.slice(0, 10),
+    documentos: [
+      ...nuevos.filter((documento) => !urlsEnCola.has(documento.url)),
+      ...(cola.documentos ?? []),
+    ].slice(0, MAXIMO_COLA),
+  }
+
+  const ejecucion = {
+    inicio: ahora,
+    fin: new Date().toISOString(),
+    fuentes: resultados.length,
+    correctas: resultados.filter((resultado) => resultado.ok).length,
+    errores: resultados.filter((resultado) => !resultado.ok).length,
+    documentosNuevos: nuevos.length,
+    desaparecidos: resultados.reduce((suma, resultado) => suma + (resultado.desaparecidos?.length ?? 0), 0),
+    modo: descargarDocumentos ? 'completo' : 'solo-metadatos',
+  }
+  nuevoEstado.ejecuciones = [ejecucion, ...nuevoEstado.ejecuciones].slice(0, MAXIMO_EJECUCIONES)
+
+  return {
+    estado: nuevoEstado,
+    cola: colaFinal,
+    resultados,
+    informe: generarInforme(resultados, ejecucion, ahora),
+  }
+}
+
+export function generarInforme(resultados, ejecucion, ahora) {
+  const errores = resultados.filter((resultado) => !resultado.ok)
+  const nuevos = resultados.flatMap((resultado) =>
+    (resultado.nuevos ?? []).map((documento) => ({ ...documento, fuenteId: resultado.fuenteId }))
+  )
+  const desaparecidos = resultados.flatMap((resultado) =>
+    (resultado.desaparecidos ?? []).map((documento) => ({ ...documento, fuenteId: resultado.fuenteId }))
+  )
+  const lineas = [
+    `# Informe del investigador · ${ahora.slice(0, 10)}`,
+    '',
+    `Fuentes revisadas: ${ejecucion.fuentes}. Correctas: ${ejecucion.correctas}. Con error: ${ejecucion.errores}.`,
+    `Documentos nuevos: ${nuevos.length}. Desaparecidos: ${desaparecidos.length}.`,
+    `Modo: ${ejecucion.modo === 'completo' ? 'metadatos y descarga' : 'solo metadatos'}.`,
+    '',
+  ]
+
+  if (nuevos.length > 0) {
+    lineas.push('## Documentos nuevos')
+    for (const documento of nuevos) {
+      lineas.push(
+        `- **${documento.fuenteId}** · ${documento.tipo} · ${documento.titulacion ?? 'titulación sin determinar'} · ${documento.estado}. ${documento.url}`
+      )
+    }
+    lineas.push('')
+  }
+
+  if (desaparecidos.length > 0) {
+    lineas.push('## Documentos que ya no aparecen')
+    for (const documento of desaparecidos) {
+      lineas.push(`- **${documento.fuenteId}** · ${documento.titulo ?? documento.url}. ${documento.url}`)
+    }
+    lineas.push('')
+  }
+
+  if (errores.length > 0) {
+    lineas.push('## Errores de acceso')
+    for (const error of errores) {
+      lineas.push(`- **${error.fuenteId}**: ${error.error}`)
+    }
+    lineas.push('')
+  }
+
+  lineas.push(
+    '## Qué ocurre después',
+    '',
+    '1. Los documentos nuevos esperan en la cola de revisión.',
+    '2. El analizador solo usa documentos verificados y fuentes que permitan el análisis de texto.',
+    '3. Nada se publica en esta fase: la publicación controlada es un paso aparte.',
+    ''
+  )
+
+  return lineas.join('\n')
+}
+
+export function resumenEstado(estado) {
+  const fuentes = Object.values(estado.fuentes ?? {})
+  const documentos = fuentes.flatMap((fuente) => fuente.documentos ?? [])
+  const porEstado = {}
+  for (const documento of documentos) {
+    porEstado[documento.estado] = (porEstado[documento.estado] ?? 0) + 1
+  }
+  return {
+    fuentes: fuentes.length,
+    accesibles: fuentes.filter((fuente) => fuente.estado === 'accesible').length,
+    inaccesibles: fuentes.filter((fuente) => fuente.estado === 'inaccesible').length,
+    documentos: documentos.length,
+    porEstado,
+    ultimaEjecucion: estado.ejecuciones?.[0]?.inicio ?? null,
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-10",
+  "fuentes": {
+    "total": 19,
+    "comprobadas": 3,
+    "accesibles": 3,
+    "inaccesibles": 0,
+    "errores": []
+  },
+  "investigacion": {
+    "ultima": "2026-12-10T14:58:11.411Z",
+    "documentos": 312,
+    "porEstado": {
+      "detectado": 288,
+      "verificado": 21,
+      "descargado": 3
+    },
+    "nuevasEjecuciones": 0,
+    "ejecuciones": [
+      {
+        "inicio": "2026-12-10T14:58:11.411Z",
+        "fuentes": 1,
+        "errores": 0,
+        "documentosNuevos": 0,
+        "modo": "completo"
+      },
+      {
+        "inicio": "2026-12-10T14:57:26.271Z",
+        "fuentes": 1,
+        "errores": 0,
+        "documentosNuevos": 0,
+        "modo": "completo"
+      },
+      {
+        "inicio": "2026-12-10T14:56:17.896Z",
+        "fuentes": 3,
+        "errores": 0,
+        "documentosNuevos": 312,
+        "modo": "completo"
+      }
+    ]
+  },
+  "archivo": {
+    "documentos": 312,
+    "publicables": 24,
+    "parejas": 16,
+    "rectificadas": 3,
+    "porEstado": {
+      "detectado": 274,
+      "verificado-contenido": 21,
+      "verificado-metadatos": 3,
+      "rectificado": 14
+    },
+    "porTerritorio": {
+      "Andalucía": 1,
+      "Galicia": 219,
+      "Estado": 92
+    },
+    "porTitulacion": {
+      "sin determinar": 189,
+      "PNB": 41,
+      "PER": 66,
+      "PY": 12,
+      "CY": 4
+    }
+  },
+  "analisis": {
+    "actualizado": "2026-12-10",
+    "documentos": 6,
+    "preguntas": 1025,
+    "suficiente": true,
+    "aviso": null,
+    "conceptos": [
+      {
+        "unidadId": "nomenclatura",
+        "apariciones": 204,
+        "documentos": 6,
+        "coberturaPreguntas": 0.199,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 100,
+        "nivel": "alta"
+      },
+      {
+        "unidadId": "teoria-navegacion",
+        "apariciones": 181,
+        "documentos": 6,
+        "coberturaPreguntas": 0.1766,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 100,
+        "nivel": "alta"
+      },
+      {
+        "unidadId": "maniobra",
+        "apariciones": 85,
+        "documentos": 6,
+        "coberturaPreguntas": 0.0829,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 100,
+        "nivel": "alta"
+      },
+      {
+        "unidadId": "ripa",
+        "apariciones": 82,
+        "documentos": 6,
+        "coberturaPreguntas": 0.08,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 100,
+        "nivel": "alta"
+      },
+      {
+        "unidadId": "balizamiento",
+        "apariciones": 65,
+        "documentos": 6,
+        "coberturaPreguntas": 0.0634,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 100,
+        "nivel": "alta"
+      },
+      {
+        "unidadId": "amarre-fondeo",
+        "apariciones": 62,
+        "documentos": 6,
+        "coberturaPreguntas": 0.0605,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 100,
+        "nivel": "alta"
+      },
+      {
+        "unidadId": "py-nav-carta",
+        "apariciones": 37,
+        "documentos": 5,
+        "coberturaPreguntas": 0.0361,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 92,
+        "nivel": "media"
+      },
+      {
+        "unidadId": "meteorologia",
+        "apariciones": 37,
+        "documentos": 4,
+        "coberturaPreguntas": 0.0361,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 83,
+        "nivel": "media"
+      },
+      {
+        "unidadId": "carta-navegacion",
+        "apariciones": 33,
+        "documentos": 5,
+        "coberturaPreguntas": 0.0322,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 92,
+        "nivel": "media"
+      },
+      {
+        "unidadId": "seguridad",
+        "apariciones": 26,
+        "documentos": 6,
+        "coberturaPreguntas": 0.0254,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 100,
+        "nivel": "alta"
+      },
+      {
+        "unidadId": "py-nav-teoria",
+        "apariciones": 26,
+        "documentos": 4,
+        "coberturaPreguntas": 0.0254,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 83,
+        "nivel": "media"
+      },
+      {
+        "unidadId": "cy-nav-calculo",
+        "apariciones": 13,
+        "documentos": 3,
+        "coberturaPreguntas": 0.0127,
+        "ultimaFecha": "2026-12-10T14:58:11.411Z",
+        "antiguedadMeses": 0,
+        "confianza": 75,
+        "nivel": "media"
+      }
+    ],
+    "huecos": [
+      {
+        "unidadId": "teoria-navegacion",
+        "cuotaExamen": 0.1766,
+        "cuotaBanco": 0.0545,
+        "preguntasBanco": 15,
+        "hueco": 0.12203991130820399
+      },
+      {
+        "unidadId": "nomenclatura",
+        "cuotaExamen": 0.199,
+        "cuotaBanco": 0.1309,
+        "preguntasBanco": 36,
+        "hueco": 0.06811529933481153
+      },
+      {
+        "unidadId": "maniobra",
+        "cuotaExamen": 0.0829,
+        "cuotaBanco": 0.0509,
+        "preguntasBanco": 14,
+        "hueco": 0.032017738359201776
+      },
+      {
+        "unidadId": "cy-meteorologia",
+        "cuotaExamen": 0.0107,
+        "cuotaBanco": 0,
+        "preguntasBanco": 0,
+        "hueco": 0.010731707317073172
+      }
+    ],
+    "cobertura": {
+      "porTerritorio": {
+        "Estado": 6
+      },
+      "porTitulacion": {
+        "sin determinar": 6
+      },
+      "documentosConTitulacion": 0
+    }
+  },
+  "publicacion": {
+    "publicadas": 7,
+    "actualizado": "2026-12-10",
+    "cuarentena": 1,
+    "aprobadasEnUltimaAuditoria": 7,
+    "operaciones": [
+      {
+        "fecha": "2026-12-10T14:59:10.270Z",
+        "tipo": "publicacion",
+        "preguntas": 7,
+        "motivo": "Preguntas originales con tarjeta revisada que han superado el auditor."
+      }
+    ]
+  }
+}

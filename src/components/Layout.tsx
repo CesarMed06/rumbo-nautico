@@ -29,10 +29,12 @@ function guardarPreferencia(clave: string, valor: string) {
 const secciones = [
   { to: '/titulacion/per', texto: 'Aprender' },
   { to: '/practica', texto: 'Practicar' },
+  { to: '/adaptativo', texto: 'Adaptativa' },
   { to: '/historico', texto: 'Exámenes oficiales' },
   { to: '/atribuciones', texto: 'Atribuciones' },
   { to: '/escuelas', texto: 'Centros' },
   { to: '/herramientas', texto: 'Herramientas' },
+  { to: '/inteligencia', texto: 'Motor' },
   { to: '/progreso', texto: 'Mi progreso' },
 ]
 

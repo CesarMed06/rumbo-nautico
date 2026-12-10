@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "nota": "Los patrones se aplican al texto normalizado (minúsculas, sin tildes). Clasifican para estadísticas internas; no son un temario ni una fuente normativa.",
+  "unidades": [
+    {
+      "id": "nomenclatura",
+      "titulo": "Nomenclatura náutica",
+      "patrones": ["proa", "popa", "estribor", "babor", "eslora", "manga", "calado", "obra viva", "cubierta", "quilla"]
+    },
+    {
+      "id": "amarre-fondeo",
+      "titulo": "Amarre y fondeo",
+      "patrones": ["fondeo", "ancla", "cadena", "amarrar", "amarre", "noray", "boya", "garreo", "seno"]
+    },
+    {
+      "id": "seguridad",
+      "titulo": "Seguridad en la mar",
+      "patrones": ["chaleco", "salvavidas", "extintor", "aro salvavidas", "bengala", "hombre al agua", "mascarilla", "arranque"]
+    },
+    {
+      "id": "legislacion",
+      "titulo": "Legislación",
+      "patrones": ["real decreto", "registro", "matricula", "permiso de navegacion", "seguro obligatorio", "capitania", "orden", "sancion"]
+    },
+    {
+      "id": "balizamiento",
+      "titulo": "Balizamiento",
+      "patrones": ["boya", "baliza", "verde", "roja", "amarilla", "cardinal", "peligro aislado", "marca especial", "enfilacion"]
+    },
+    {
+      "id": "ripa",
+      "titulo": "Reglamento Internacional para Prevenir Abordajes",
+      "patrones": ["abordaje", "vuelta encontrada", "caer a estribor", "cruzar", "alcance", "prioridad", "luces", "marcas", "senal", "buque de propulsion mecanica", "velero"]
+    },
+    {
+      "id": "maniobra",
+      "titulo": "Maniobra",
+      "patrones": ["atraque", "desatraque", "amarrar", "timon", "helice", "efecto evolutivo", "viento", "corriente", "remolque"]
+    },
+    {
+      "id": "emergencias",
+      "titulo": "Emergencias",
+      "patrones": ["mayday", "pan pan", "socorro", "incendio", "via de agua", "abandono del buque", "radiobaliza", "vhs", "canal 16"]
+    },
+    {
+      "id": "meteorologia",
+      "titulo": "Meteorología",
+      "patrones": ["anticiclon", "borrasca", "isobara", "viento", "nubosidad", "niebla", "presion atmosferica", "frente", "marejada"]
+    },
+    {
+      "id": "teoria-navegacion",
+      "titulo": "Teoría de navegación",
+      "patrones": ["latitud", "longitud", "rumbo", "demora", "declinacion magnetica", "desvio", "corriente", "derrota", "millas", "nudo"]
+    },
+    {
+      "id": "carta-navegacion",
+      "titulo": "Carta de navegación",
+      "patrones": ["carta", "sonda", "escala", "faros", "veril", "bajo", "simbologia", "derrotero"]
+    },
+    {
+      "id": "py-nav-carta",
+      "titulo": "Carta náutica · Patrón de Yate",
+      "patrones": ["situacion de estima", "correccion total", "rumbo verdadero", "demora verdadera", "triangulo de posicion", "meridiano"]
+    },
+    {
+      "id": "py-nav-teoria",
+      "titulo": "Navegación astronómica",
+      "patrones": ["declinacion", "altura del sol", "meridiana", "astro", "almanaque", "sextante", "posicion astronomica"]
+    },
+    {
+      "id": "cy-nav-calculo",
+      "titulo": "Cálculos de Capitán de Yate",
+      "patrones": ["orto", "ocaso", "crepusculo", "hora civil", "hora legal", "angulo horario", "arco semidiurno"]
+    },
+    {
+      "id": "cy-meteorologia",
+      "titulo": "Meteorología · Capitán de Yate",
+      "patrones": ["gradiente", "geostrofico", "borrasca tropical", "olas", "mar de fondo", "prediccion", "mapa"]
+    },
+    {
+      "id": "cy-ingles",
+      "titulo": "Inglés náutico",
+      "patrones": ["which", "what is", "the vessel", "should", "must", "heading", "bearing"]
+    }
+  ]
+}

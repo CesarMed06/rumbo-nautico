@@ -1,0 +1,101 @@
+{
+  "actualizado": "2026-12-10T15:14:47.673Z",
+  "casos": [
+    {
+      "id": "segunda-ejecucion",
+      "descripcion": "La segunda pasada no duplica documentos ni vuelve a encolarlos",
+      "resultado": "pasa",
+      "detalle": "2 nuevos → 0 nuevos"
+    },
+    {
+      "id": "fuente-inaccesible",
+      "descripcion": "Un 404 conserva huella y fecha y se anota como error",
+      "resultado": "pasa",
+      "detalle": "{\"hash\":\"huella-vieja\",\"estado\":\"inaccesible\"}"
+    },
+    {
+      "id": "documento-repetido",
+      "descripcion": "Dos enlaces iguales producen un solo documento",
+      "resultado": "pasa",
+      "detalle": "2 documentos"
+    },
+    {
+      "id": "pdf-reemplazado",
+      "descripcion": "Un PDF nuevo en la misma URL actualiza su huella",
+      "resultado": "falla",
+      "detalle": "la huella antigua se conserva: cambio no detectado"
+    },
+    {
+      "id": "defecto-respuesta-incorrecta",
+      "descripcion": "El auditor bloquea respuesta-incorrecta",
+      "resultado": "pasa",
+      "detalle": ""
+    },
+    {
+      "id": "defecto-explicacion-contradictoria",
+      "descripcion": "El auditor bloquea explicacion-contradictoria",
+      "resultado": "pasa",
+      "detalle": ""
+    },
+    {
+      "id": "defecto-opciones-repetidas",
+      "descripcion": "El auditor bloquea opciones-repetidas",
+      "resultado": "pasa",
+      "detalle": ""
+    },
+    {
+      "id": "defecto-duplicado",
+      "descripcion": "El auditor bloquea duplicado",
+      "resultado": "pasa",
+      "detalle": ""
+    },
+    {
+      "id": "defecto-fuente-insuficiente",
+      "descripcion": "El auditor bloquea fuente-insuficiente",
+      "resultado": "pasa",
+      "detalle": ""
+    },
+    {
+      "id": "defecto-unidad-inexistente",
+      "descripcion": "El auditor bloquea unidad-inexistente",
+      "resultado": "pasa",
+      "detalle": ""
+    },
+    {
+      "id": "defecto-calculo-alterado",
+      "descripcion": "El auditor bloquea calculo-alterado",
+      "resultado": "pasa",
+      "detalle": ""
+    },
+    {
+      "id": "defecto-normativa-antigua",
+      "descripcion": "El auditor detecta normativa-antigua (no implementado)",
+      "resultado": "falla",
+      "detalle": "sin errores"
+    },
+    {
+      "id": "publicador-no-verifica",
+      "descripcion": "El publicador rechaza una pregunta en cuarentena por sí mismo",
+      "resultado": "falla",
+      "detalle": "la publicó sin auditar: solo el CLI audita antes"
+    },
+    {
+      "id": "reversion",
+      "descripcion": "La reversión quita solo la última publicación y deja historial",
+      "resultado": "pasa",
+      "detalle": "2 → 1"
+    },
+    {
+      "id": "reversion-doble",
+      "descripcion": "Una segunda reversión no borra preguntas de una publicación anterior",
+      "resultado": "pasa",
+      "detalle": "1 → 1"
+    },
+    {
+      "id": "estado-corrupto",
+      "descripcion": "Un estado corrupto se detecta y no se sustituye por uno vacío en silencio",
+      "resultado": "falla",
+      "detalle": "leerJson devuelve el valor por defecto: el motor puede continuar con estado vacío"
+    }
+  ]
+}

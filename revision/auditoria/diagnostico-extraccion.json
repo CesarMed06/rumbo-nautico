@@ -1,0 +1,194 @@
+{
+  "documento": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados-examenes-recreo_noviembre-2026.pdf",
+  "detectadas": 234,
+  "unicasPorOpciones": 134,
+  "unicasPorEnunciado": 134,
+  "numerosDistintos": 48,
+  "numeroMaximo": 983,
+  "preguntasConNumeroImposible": 8,
+  "numerosRepetidos": [
+    [
+      7,
+      4
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      9,
+      3
+    ],
+    [
+      10,
+      5
+    ],
+    [
+      21,
+      7
+    ],
+    [
+      3,
+      7
+    ],
+    [
+      6,
+      14
+    ],
+    [
+      18,
+      9
+    ],
+    [
+      19,
+      5
+    ],
+    [
+      20,
+      9
+    ],
+    [
+      23,
+      6
+    ],
+    [
+      24,
+      5
+    ],
+    [
+      27,
+      5
+    ],
+    [
+      28,
+      6
+    ],
+    [
+      30,
+      8
+    ],
+    [
+      31,
+      8
+    ],
+    [
+      32,
+      5
+    ],
+    [
+      34,
+      6
+    ],
+    [
+      38,
+      4
+    ],
+    [
+      40,
+      3
+    ]
+  ],
+  "clustersDuplicados": 64,
+  "mayorCluster": 5,
+  "ejemplosClusters": [
+    {
+      "repeticiones": 5,
+      "numeros": [
+        15,
+        14,
+        14,
+        14,
+        14
+      ],
+      "prefijos": [
+        "segundos (Q(6) +LF(1)). ¿Por dónde deberemos naveg",
+        "aparece por nuestra proa una luz blanca con un cen",
+        "aparece por nuestra proa una luz blanca con un cen",
+        "aparece por nuestra proa una luz blanca con un cen",
+        "aparece por nuestra proa una luz blanca con un cen"
+      ]
+    },
+    {
+      "repeticiones": 4,
+      "numeros": [
+        2,
+        3,
+        2,
+        3
+      ],
+      "prefijos": [
+        "Los guardines son:",
+        "Los guardines son:",
+        "Los guardines son:",
+        "Los guardines son:"
+      ]
+    },
+    {
+      "repeticiones": 4,
+      "numeros": [
+        6,
+        6,
+        6,
+        6
+      ],
+      "prefijos": [
+        "para colgar defensas se denomina:",
+        "El nudo en forma de vuelta mordida, fácil de desha",
+        "para colgar defensas se denomina:",
+        "El nudo en forma de vuelta mordida, fácil de desha"
+      ]
+    },
+    {
+      "repeticiones": 4,
+      "numeros": [
+        34,
+        24,
+        34,
+        24
+      ],
+      "prefijos": [
+        "del RIPA, Señales de maniobra y advertencia, cua",
+        "buques se encuentran a la vista uno del otro en un",
+        "del RIPA, Señales de maniobra y advertencia, cua",
+        "buques se encuentran a la vista uno del otro en un"
+      ]
+    },
+    {
+      "repeticiones": 4,
+      "numeros": [
+        6,
+        21,
+        6,
+        21
+      ],
+      "prefijos": [
+        "del RIPA, Velocidad de seguridad, si navegamos e",
+        "será la velocidad de seguridad?",
+        "del RIPA, Velocidad de seguridad, si navegamos e",
+        "será la velocidad de seguridad?"
+      ]
+    }
+  ],
+  "ejemplosNumeroImposible": [
+    {
+      "numero": 264,
+      "enunciado": "millas. Se pide calcular la situación de estima de llegada."
+    },
+    {
+      "numero": 250,
+      "enunciado": "metros de longitud, en horario diurno, con un remolcador de "
+    },
+    {
+      "numero": 100,
+      "enunciado": "metros exhibirá:"
+    },
+    {
+      "numero": 250,
+      "enunciado": "metros de longitud, en horario diurno, con un remolcador de "
+    },
+    {
+      "numero": 983,
+      "enunciado": "milibares, determine la sonda en el momento de la primera ba"
+    }
+  ]
+}

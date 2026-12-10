@@ -1,0 +1,136 @@
+{
+  "actualizado": "2026-12-10T15:15:16.454Z",
+  "resultados": [
+    {
+      "id": "murcia",
+      "url": "https://www.carm.es/web/pagina?IDCONTENIDO=74737&IDTIPO=100&RASTRO=c394$m8859,12137,9503",
+      "estado": 200,
+      "tipo": "text/html;charset=UTF-8",
+      "bytes": 40153,
+      "pdf": 0,
+      "internas": 0,
+      "ms": 901
+    },
+    {
+      "id": "andalucia",
+      "url": "https://www.juntadeandalucia.es/organismos/culturaydeporte/areas/deporte/formacion-investigacion-innovacion/titulaciones-nauticas/paginas/cuestionarios-examenes.html",
+      "estado": 200,
+      "tipo": "text/html; charset=UTF-8",
+      "bytes": 103362,
+      "pdf": 1,
+      "internas": 37,
+      "ms": 1187
+    },
+    {
+      "id": "cataluna",
+      "url": "https://agricultura.gencat.cat/ca/ambits/nautica-busseig/nautica-esbarjo/consultar-notes-examens/examens-solucions/index.html",
+      "estado": 200,
+      "tipo": "text/html;charset=UTF-8",
+      "bytes": 654635,
+      "pdf": 1,
+      "internas": 10,
+      "ms": 1420
+    },
+    {
+      "id": "valencia",
+      "url": "https://mediambient.gva.es/es/web/actividades-nauticas/titulos-de-embarcaciones/examenes/convocatorias-y-resultados/plantillas-de-examenes",
+      "estado": 200,
+      "tipo": "text/html;charset=UTF-8",
+      "bytes": 96402,
+      "pdf": 0,
+      "internas": 11,
+      "ms": 1101
+    },
+    {
+      "id": "baleares",
+      "url": "https://www.caib.es/sites/transportmaritim/es/material_examenes/",
+      "estado": 200,
+      "tipo": "text/html;charset=UTF-8",
+      "bytes": 56561,
+      "pdf": 0,
+      "internas": 45,
+      "ms": 1514
+    },
+    {
+      "id": "asturias",
+      "url": "https://pesca.asturias.es/modelos-de-ex%C3%A1menes",
+      "estado": null,
+      "error": "fetch failed",
+      "ms": 10071
+    },
+    {
+      "id": "galicia",
+      "url": "https://mar.xunta.gal/es/formacion/informacion-del-alumnado/titulaciones-de-recreo",
+      "estado": 200,
+      "tipo": "text/html; charset=UTF-8",
+      "bytes": 140975,
+      "pdf": 219,
+      "internas": 8,
+      "ms": 701
+    },
+    {
+      "id": "euskadi",
+      "url": "https://www.euskadi.eus/titulaciones-nauticas-deportivas-2026/web01-tramite/es",
+      "estado": 200,
+      "tipo": "text/html; charset=ISO-8859-1",
+      "bytes": 31877,
+      "pdf": 15,
+      "internas": 1,
+      "ms": 1170
+    },
+    {
+      "id": "cantabria",
+      "url": "https://sede.cantabria.es/sede/catalogo-de-tramites/tramite/participacion-en-los-examenes-para-la-obtencion-de-titulaciones-para-el-gobierno-de-embarcaciones-de-recreo/422",
+      "estado": null,
+      "error": "fetch failed",
+      "ms": 10489
+    },
+    {
+      "id": "dgmm-examenes",
+      "url": "https://www.transportes.gob.es/marina-mercante/titulaciones/titulaciones-de-recreo/examenes/examenes-para-la-obtencion-de-titulaciones-de-recreo",
+      "estado": 200,
+      "tipo": "text/html; charset=utf-8",
+      "bytes": 81254,
+      "pdf": 92,
+      "internas": 11,
+      "ms": 237
+    },
+    {
+      "id": "melilla",
+      "url": "https://melillaciudaddeldeporte.es/titulaciones-nauticas",
+      "estado": null,
+      "error": "fetch failed",
+      "ms": 466
+    },
+    {
+      "id": "canarias",
+      "url": "https://www.gobiernodecanarias.org/pesca/temas/titulaciones-nauticas/",
+      "estado": 200,
+      "tipo": "text/html;charset=UTF-8",
+      "bytes": 201714,
+      "pdf": 167,
+      "internas": 2,
+      "ms": 1225
+    },
+    {
+      "id": "aemet",
+      "url": "https://www.aemet.es/es/eltiempo/prediccion/maritima",
+      "estado": 200,
+      "tipo": "text/html;charset=ISO-8859-15",
+      "bytes": 410555,
+      "pdf": 0,
+      "internas": 1,
+      "ms": 47
+    },
+    {
+      "id": "boe",
+      "url": "https://www.boe.es/buscar/",
+      "estado": 200,
+      "tipo": "text/html; charset=UTF-8",
+      "bytes": 15781,
+      "pdf": 0,
+      "internas": 0,
+      "ms": 502
+    }
+  ]
+}

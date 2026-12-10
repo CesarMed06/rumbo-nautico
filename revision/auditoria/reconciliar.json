@@ -1,0 +1,338 @@
+{
+  "actualizado": "2026-12-10T15:12:50.732Z",
+  "documentosCatalo": 386,
+  "sumaEstados": 386,
+  "porEstado": {
+    "detectado": 342,
+    "verificado-contenido": 27,
+    "verificado-metadatos": 3,
+    "rectificado": 14
+  },
+  "parejas": 24,
+  "rectificadas": 3,
+  "publicables": 30,
+  "documentosSeleccionados": [
+    {
+      "id": "doc-de8891ff81fc",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados-examenes-recreo_noviembre-2026.pdf",
+      "territorio": "Estado",
+      "titulacion": null,
+      "paginas": 168,
+      "caracteres": 141515,
+      "preguntasDetectadas": 234,
+      "preguntasUnicas": 134,
+      "repetidasInternas": 73,
+      "enunciadosCortos": 36,
+      "numeros": {
+        "minimo": 1,
+        "maximo": 983,
+        "distintos": 48
+      }
+    },
+    {
+      "id": "doc-9479fdcdc39c",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_junio_2026.pdf",
+      "territorio": "Estado",
+      "titulacion": null,
+      "paginas": 54,
+      "caracteres": 52115,
+      "preguntasDetectadas": 69,
+      "preguntasUnicas": 46,
+      "repetidasInternas": 22,
+      "enunciadosCortos": 10,
+      "numeros": {
+        "minimo": 1,
+        "maximo": 45,
+        "distintos": 35
+      }
+    },
+    {
+      "id": "doc-f1356c7084e7",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_abril_2026.pdf",
+      "territorio": "Estado",
+      "titulacion": null,
+      "paginas": 147,
+      "caracteres": 114886,
+      "preguntasDetectadas": 210,
+      "preguntasUnicas": 133,
+      "repetidasInternas": 55,
+      "enunciadosCortos": 21,
+      "numeros": {
+        "minimo": 1,
+        "maximo": 996,
+        "distintos": 45
+      }
+    },
+    {
+      "id": "doc-53dd99255dd0",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_noviembre_2025.pdf",
+      "territorio": "Estado",
+      "titulacion": null,
+      "paginas": 136,
+      "caracteres": 130806,
+      "preguntasDetectadas": 234,
+      "preguntasUnicas": 124,
+      "repetidasInternas": 74,
+      "enunciadosCortos": 40,
+      "numeros": {
+        "minimo": 1,
+        "maximo": 45,
+        "distintos": 44
+      }
+    },
+    {
+      "id": "doc-26917e508865",
+      "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/enunciados_examenes_junio_2025.pdf",
+      "territorio": "Estado",
+      "titulacion": null,
+      "paginas": 46,
+      "caracteres": 52540,
+      "preguntasDetectadas": 78,
+      "preguntasUnicas": 42,
+      "repetidasInternas": 30,
+      "enunciadosCortos": 14,
+      "numeros": {
+        "minimo": 1,
+        "maximo": 44,
+        "distintos": 32
+      }
+    },
+    {
+      "id": "doc-a4a30b80ed0a",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_abril_2025.pdf",
+      "territorio": "Estado",
+      "titulacion": null,
+      "paginas": 128,
+      "caracteres": 136002,
+      "preguntasDetectadas": 200,
+      "preguntasUnicas": 93,
+      "repetidasInternas": 73,
+      "enunciadosCortos": 22,
+      "numeros": {
+        "minimo": 1,
+        "maximo": 45,
+        "distintos": 42
+      }
+    }
+  ],
+  "totalPreguntasDetectadas": 1025,
+  "totalPreguntasUnicasPorDocumento": 572,
+  "preguntasOficialesUnicasGlobal": 561,
+  "repetidasEntreDocumentos": 464,
+  "bancoVisible": 282,
+  "generadas": [
+    {
+      "id": "gen-distancia-velocidad-tiempo-sj5bma",
+      "tarjetaId": "distancia-velocidad-tiempo",
+      "semilla": 1725213970,
+      "reconstruidaIgual": true,
+      "opciones": [
+        "12 millas",
+        "36 millas",
+        "42 millas",
+        "48 millas"
+      ],
+      "correcta": 1,
+      "explicaciones": [
+        "No es correcto: sumar velocidad y tiempo no da una distancia. Hay que multiplicar.",
+        "Correcto: 6 nudos × 6 h = 36 millas.",
+        "No es correcto: añade una hora de más al producto.",
+        "No es correcto: suma datos que no forman parte de la fórmula."
+      ],
+      "fuente": "Conversión de unidades náuticas · 1 nudo = 1 milla náutica por hora",
+      "conceptos": [
+        "distancia = velocidad × tiempo",
+        "nudo = milla por hora"
+      ],
+      "enunciado": "Una embarcación navega a 6 nudos durante 6 horas. ¿Qué distancia recorre?",
+      "similitudMaximaOficial": 0.14285714285714285,
+      "similitudMaximaBanco": 0.6666666666666666,
+      "mejorBancoId": "py-teo-03"
+    },
+    {
+      "id": "gen-tiempo-en-minutos-b5lu47",
+      "tarjetaId": "tiempo-en-minutos",
+      "semilla": 674544823,
+      "reconstruidaIgual": true,
+      "opciones": [
+        "45 minutos",
+        "15 minutos",
+        "60 minutos",
+        "30 minutos"
+      ],
+      "correcta": 3,
+      "explicaciones": [
+        "No es correcto: añade un cuarto de hora al resultado.",
+        "No es correcto: el tiempo se obtiene dividiendo la distancia entre la velocidad.",
+        "No es correcto: duplica el tiempo calculado.",
+        "Correcto: 5 millas entre 10 nudos son 0.50 h, es decir, 30 minutos."
+      ],
+      "fuente": "Conversión de unidades náuticas · 1 hora = 60 minutos",
+      "conceptos": [
+        "tiempo = distancia / velocidad",
+        "conversión de horas a minutos"
+      ],
+      "enunciado": "¿Cuánto tarda una embarcación a 10 nudos en recorrer 5 millas?",
+      "similitudMaximaOficial": 0.14285714285714285,
+      "similitudMaximaBanco": 0.18181818181818182,
+      "mejorBancoId": "tn10-x02"
+    },
+    {
+      "id": "gen-milla-nautica-metros-10zpkjn",
+      "tarjetaId": "milla-nautica-metros",
+      "semilla": 2236761923,
+      "reconstruidaIgual": true,
+      "opciones": [
+        "22224 metros",
+        "22324 metros",
+        "12000 metros",
+        "19308 metros"
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: 12 × 1 852 = 22224 metros.",
+        "No es correcto: añade 100 m al resultado de la equivalencia.",
+        "No es correcto: usa 1 000 m por milla, que es una aproximación de kilómetro.",
+        "No es correcto: 1 609 m es una milla terrestre, no una náutica."
+      ],
+      "fuente": "Definición de milla náutica · 1 milla náutica = 1 852 m",
+      "conceptos": [
+        "1 milla náutica = 1 852 metros"
+      ],
+      "enunciado": "¿A cuántos metros equivalen 12 millas náuticas?",
+      "similitudMaximaOficial": 0.16666666666666666,
+      "similitudMaximaBanco": 0.1,
+      "mejorBancoId": "gen-tiempo-en-minutos-b5lu47"
+    },
+    {
+      "id": "gen-escala-carta-ofwtds",
+      "tarjetaId": "escala-carta",
+      "semilla": 1477913536,
+      "reconstruidaIgual": true,
+      "opciones": [
+        "200000 metros",
+        "200 metros",
+        "2000 metros",
+        "20000 metros"
+      ],
+      "correcta": 2,
+      "explicaciones": [
+        "No es correcto: no ha pasado los centímetros a metros.",
+        "No es correcto: se ha equivocado al pasar de centímetros a metros.",
+        "Correcto: 4 cm × 50000 = 200000 cm = 2000 m.",
+        "No es correcto: multiplica por diez el resultado."
+      ],
+      "fuente": "Uso de la carta náutica · escala 1:E",
+      "conceptos": [
+        "escala de la carta",
+        "distancia real a partir de una medida"
+      ],
+      "enunciado": "En una carta a escala 1:50000 mides 4 cm entre dos puntos. ¿Qué distancia real hay?",
+      "similitudMaximaOficial": 0.1875,
+      "similitudMaximaBanco": 0.4444444444444444,
+      "mejorBancoId": "c11-x04"
+    },
+    {
+      "id": "gen-consumo-combustible-1l32akz",
+      "tarjetaId": "consumo-combustible",
+      "semilla": 3451717907,
+      "reconstruidaIgual": true,
+      "opciones": [
+        "21 litros",
+        "14 litros",
+        "16 litros",
+        "9 litros"
+      ],
+      "correcta": 1,
+      "explicaciones": [
+        "No es correcto: cuenta una hora más de navegación.",
+        "Correcto: 7 l/h × 2 h = 14 litros.",
+        "No es correcto: añade litros de más al producto.",
+        "No es correcto: suma el consumo y las horas en vez de multiplicar."
+      ],
+      "fuente": "Cálculo de autonomía · consumo en litros por hora",
+      "conceptos": [
+        "consumo por hora",
+        "combustible necesario"
+      ],
+      "enunciado": "Un motor consume 7 litros por hora. ¿Cuánto combustible gasta en 2 horas?",
+      "similitudMaximaOficial": 0.1,
+      "similitudMaximaBanco": 0.09090909090909091,
+      "mejorBancoId": "py-teo-01"
+    },
+    {
+      "id": "gen-rumbo-reciproco-1jbo731",
+      "tarjetaId": "rumbo-reciproco",
+      "semilla": 3345244381,
+      "reconstruidaIgual": true,
+      "opciones": [
+        "238°",
+        "248°",
+        "328°",
+        "148°"
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: 058° ± 180° = 238°.",
+        "No es correcto: el recíproco está a 180°, no a 90° ni a 190°.",
+        "No es correcto: el recíproco está a 180°, no a 90° ni a 190°.",
+        "No es correcto: el recíproco está a 180°, no a 90° ni a 190°."
+      ],
+      "fuente": "Rumbos y demoras · círculo de 360°",
+      "conceptos": [
+        "rumbo recíproco",
+        "círculo completo de 360 grados"
+      ],
+      "enunciado": "Si navegas al rumbo 058°, ¿cuál es tu rumbo recíproco?",
+      "similitudMaximaOficial": 0.25,
+      "similitudMaximaBanco": 0.2,
+      "mejorBancoId": "tn10-x03"
+    },
+    {
+      "id": "gen-velocidad-media-1mqjyfh",
+      "tarjetaId": "velocidad-media",
+      "semilla": 3551639309,
+      "reconstruidaIgual": true,
+      "opciones": [
+        "14 nudos",
+        "6 nudos",
+        "7 nudos",
+        "10 nudos"
+      ],
+      "correcta": 1,
+      "explicaciones": [
+        "No es correcto: suma el tiempo a la distancia.",
+        "Correcto: 12 millas ÷ 2 h = 6 nudos.",
+        "No es correcto: añade un nudo al resultado de la división.",
+        "No es correcto: resta el tiempo a la distancia."
+      ],
+      "fuente": "Conversión de unidades náuticas · 1 nudo = 1 milla por hora",
+      "conceptos": [
+        "velocidad media",
+        "millas por hora"
+      ],
+      "enunciado": "Una embarcación recorre 12 millas en 2 horas. ¿Cuál es su velocidad media?",
+      "similitudMaximaOficial": 0.21428571428571427,
+      "similitudMaximaBanco": 0.2727272727272727,
+      "mejorBancoId": "gen-distancia-velocidad-tiempo-sj5bma"
+    }
+  ],
+  "generadasMaxSimilitudOficial": 0.25,
+  "generadasMaxSimilitudBanco": 0.6666666666666666,
+  "estadoDocumentos": {
+    "andalucia": {
+      "detectado": 69,
+      "verificado": 6
+    },
+    "galicia": {
+      "detectado": 213,
+      "verificado": 4,
+      "descargado": 2
+    },
+    "dgmm-examenes": {
+      "verificado": 17,
+      "detectado": 74,
+      "descargado": 1
+    }
+  }
+}

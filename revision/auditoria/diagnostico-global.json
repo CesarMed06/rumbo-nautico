@@ -1,0 +1,76 @@
+{
+  "actualizado": "2026-12-10T15:14:52.655Z",
+  "documentos": [
+    {
+      "id": "doc-de8891ff81fc",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados-examenes-recreo_noviembre-2026.pdf",
+      "pagina": "enunciados-examenes-recreo_noviembre-2026.pdf",
+      "detectadas": 234,
+      "unicasPorOpciones": 134,
+      "repetidas": 100,
+      "numerosImposibles": 8,
+      "numeroMaximo": 983,
+      "numerosDistintos": 48
+    },
+    {
+      "id": "doc-9479fdcdc39c",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_junio_2026.pdf",
+      "pagina": "enunciados_examenes_recreo_junio_2026.pdf",
+      "detectadas": 69,
+      "unicasPorOpciones": 48,
+      "repetidas": 21,
+      "numerosImposibles": 0,
+      "numeroMaximo": 45,
+      "numerosDistintos": 35
+    },
+    {
+      "id": "doc-f1356c7084e7",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_abril_2026.pdf",
+      "pagina": "enunciados_examenes_abril_2026.pdf",
+      "detectadas": 210,
+      "unicasPorOpciones": 138,
+      "repetidas": 72,
+      "numerosImposibles": 3,
+      "numeroMaximo": 996,
+      "numerosDistintos": 45
+    },
+    {
+      "id": "doc-53dd99255dd0",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_noviembre_2025.pdf",
+      "pagina": "enunciados_examenes_noviembre_2025.pdf",
+      "detectadas": 234,
+      "unicasPorOpciones": 143,
+      "repetidas": 91,
+      "numerosImposibles": 0,
+      "numeroMaximo": 45,
+      "numerosDistintos": 44
+    },
+    {
+      "id": "doc-26917e508865",
+      "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/enunciados_examenes_junio_2025.pdf",
+      "pagina": "enunciados_examenes_junio_2025.pdf",
+      "detectadas": 78,
+      "unicasPorOpciones": 44,
+      "repetidas": 34,
+      "numerosImposibles": 0,
+      "numeroMaximo": 44,
+      "numerosDistintos": 32
+    },
+    {
+      "id": "doc-a4a30b80ed0a",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_abril_2025.pdf",
+      "pagina": "enunciados_examenes_recreo_abril_2025.pdf",
+      "detectadas": 200,
+      "unicasPorOpciones": 115,
+      "repetidas": 85,
+      "numerosImposibles": 0,
+      "numeroMaximo": 45,
+      "numerosDistintos": 42
+    }
+  ],
+  "totalDetectadas": 1025,
+  "totalUnicasPorDocumento": 622,
+  "unicasGlobalesPorOpciones": 615,
+  "repetidasEnVariosDocumentos": 6,
+  "metodo": "Conjunto normalizado de las cuatro opciones. No depende del prefijo del enunciado."
+}

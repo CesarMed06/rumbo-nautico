@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-10",
+  "nota": "Registro de proveedores compatibles con la API de chat completions de OpenAI. Los precios cambian y no se copian aquí: cada proveedor debe confirmarse en su web antes de usarlo en producción. Todas las claves viven en variables de entorno o en los secretos de Actions, nunca en el repositorio.",
+  "proveedores": [
+    {
+      "id": "openai",
+      "nombre": "OpenAI",
+      "tipo": "api-compatible",
+      "urlBase": "https://api.openai.com/v1",
+      "requiereClave": true,
+      "estado": "no-configurado",
+      "modelos": [
+        {
+          "id": "gpt-4o-mini",
+          "contexto": 128000,
+          "coste": "consultar la página de precios del proveedor"
+        }
+      ],
+      "limitesConocidos": "Los límites de uso dependen del plan de la cuenta. No se supone uso gratuito ilimitado."
+    },
+    {
+      "id": "compatible",
+      "nombre": "Cualquier API compatible con OpenAI",
+      "tipo": "api-compatible",
+      "urlBase": null,
+      "requiereClave": true,
+      "estado": "no-configurado",
+      "modelos": [],
+      "limitesConocidos": "Se configura con NAUTEMA_IA_BASE_URL y NAUTEMA_IA_MODELO."
+    },
+    {
+      "id": "local",
+      "nombre": "Modelo local en el equipo del desarrollador",
+      "tipo": "local",
+      "urlBase": "http://127.0.0.1:11434/v1",
+      "requiereClave": false,
+      "estado": "solo-desarrollo",
+      "modelos": [],
+      "limitesConocidos": "No se usa en GitHub Actions: depende de un equipo encendido. Solo para pruebas locales."
+    }
+  ]
+}

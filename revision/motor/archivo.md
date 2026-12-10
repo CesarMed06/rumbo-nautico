@@ -1,21 +1,24 @@
 # Archivo nacional · 2026-12-10
 
-Documentos catalogados: 386.
-Documentos publicables como metadatos: 30.
-Parejas cuestionario/plantilla: 24 (3 con rectificación).
+Documentos catalogados: 746.
+Documentos publicables como metadatos: 44.
+Parejas cuestionario/plantilla: 28 (0 con rectificación).
 
 ## Por estado
 
-- detectado: 342
-- rectificado: 14
-- verificado-contenido: 27
-- verificado-metadatos: 3
+- detectado: 692
+- verificado-contenido: 44
+- verificado-metadatos: 10
 
 ## Por territorio
 
 - Andalucía: 75
-- Estado: 92
-- Galicia: 219
+- Canarias: 167
+- Cataluña: 28
+- Ceuta: 27
+- Estado: 99
+- Galicia: 332
+- País Vasco: 18
 
 ## Límites
 

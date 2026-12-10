@@ -1,23 +1,15 @@
 {
   "version": 1,
-  "actualizado": "2026-12-10T14:59:01.305Z",
+  "actualizado": "2026-12-10T15:45:53.926Z",
   "resumen": {
-    "total": 8,
-    "aprobadas": 7,
+    "total": 1,
+    "aprobadas": 0,
     "cuarentena": 1,
     "motivos": [
       "cuarentena"
     ]
   },
-  "aprobadas": [
-    "gen-distancia-velocidad-tiempo-sj5bma",
-    "gen-tiempo-en-minutos-b5lu47",
-    "gen-milla-nautica-metros-10zpkjn",
-    "gen-escala-carta-ofwtds",
-    "gen-consumo-combustible-1l32akz",
-    "gen-rumbo-reciproco-1jbo731",
-    "gen-velocidad-media-1mqjyfh"
-  ],
+  "aprobadas": [],
   "cuarentena": [
     {
       "id": "gen-ripa-vuelta-encontrada-1mvbnrj",

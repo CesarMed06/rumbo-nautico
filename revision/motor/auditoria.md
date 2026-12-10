@@ -1,6 +1,6 @@
 # Auditoría de preguntas generadas
 
-Generadas: 8. Aprobadas: 7. Cuarentena: 1.
+Generadas: 1. Aprobadas: 0. Cuarentena: 1.
 
 ## Cuarentena
 

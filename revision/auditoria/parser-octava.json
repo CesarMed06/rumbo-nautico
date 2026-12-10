@@ -1,0 +1,421 @@
+{
+  "actualizado": "2026-12-10T15:43:42.002Z",
+  "metodo": "PDF descargado, líneas reconstruidas por coordenadas, numeración consecutiva y cuatro opciones; unicidad por conjunto normalizado de opciones.",
+  "totales": {
+    "extraidas": 1838,
+    "unicas": 1089,
+    "unicasGlobales": 1070,
+    "duplicadasInternas": 749,
+    "duplicadasEntreDocumentos": 19
+  },
+  "documentos": [
+    {
+      "nombre": "enunciados-examenes-recreo_noviembre-2026.pdf",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados-examenes-recreo_noviembre-2026.pdf",
+      "paginas": 168,
+      "caracteres": 188860,
+      "extraidas": 392,
+      "validas": 392,
+      "dudosas": 0,
+      "unicas": 227,
+      "duplicadasInternas": 165,
+      "confianza": {
+        "alta": 391,
+        "media": 1
+      },
+      "sinClasificar": 23,
+      "secuencias": [
+        {
+          "secuencia": 1,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 2,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 3,
+          "preguntas": 38,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 4,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 5,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 6,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 7,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 8,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 9,
+          "preguntas": 27,
+          "desde": 1,
+          "hasta": 27
+        },
+        {
+          "secuencia": 10,
+          "preguntas": 27,
+          "desde": 1,
+          "hasta": 27
+        }
+      ],
+      "maximoNumero": 45,
+      "error": null
+    },
+    {
+      "nombre": "enunciados_examenes_recreo_junio_2026.pdf",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_junio_2026.pdf",
+      "paginas": 54,
+      "caracteres": 82024,
+      "extraidas": 142,
+      "validas": 142,
+      "dudosas": 0,
+      "unicas": 98,
+      "duplicadasInternas": 44,
+      "confianza": {
+        "alta": 141,
+        "media": 1
+      },
+      "sinClasificar": 7,
+      "secuencias": [
+        {
+          "secuencia": 1,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 2,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 3,
+          "preguntas": 25,
+          "desde": 1,
+          "hasta": 27
+        },
+        {
+          "secuencia": 4,
+          "preguntas": 27,
+          "desde": 1,
+          "hasta": 27
+        }
+      ],
+      "maximoNumero": 45,
+      "error": null
+    },
+    {
+      "nombre": "enunciados_examenes_abril_2026.pdf",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_abril_2026.pdf",
+      "paginas": 147,
+      "caracteres": 170874,
+      "extraidas": 394,
+      "validas": 394,
+      "dudosas": 0,
+      "unicas": 234,
+      "duplicadasInternas": 160,
+      "confianza": {
+        "alta": 394,
+        "media": 0
+      },
+      "sinClasificar": 26,
+      "secuencias": [
+        {
+          "secuencia": 1,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 2,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 3,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 4,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 5,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 6,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 7,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 8,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 9,
+          "preguntas": 27,
+          "desde": 1,
+          "hasta": 27
+        },
+        {
+          "secuencia": 10,
+          "preguntas": 27,
+          "desde": 1,
+          "hasta": 27
+        }
+      ],
+      "maximoNumero": 45,
+      "error": null
+    },
+    {
+      "nombre": "enunciados_examenes_noviembre_2025.pdf",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_noviembre_2025.pdf",
+      "paginas": 136,
+      "caracteres": 175673,
+      "extraidas": 392,
+      "validas": 392,
+      "dudosas": 0,
+      "unicas": 226,
+      "duplicadasInternas": 166,
+      "confianza": {
+        "alta": 390,
+        "media": 2
+      },
+      "sinClasificar": 24,
+      "secuencias": [
+        {
+          "secuencia": 1,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 2,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 3,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 4,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 5,
+          "preguntas": 44,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 6,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 7,
+          "preguntas": 44,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 8,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 9,
+          "preguntas": 27,
+          "desde": 1,
+          "hasta": 27
+        },
+        {
+          "secuencia": 10,
+          "preguntas": 27,
+          "desde": 1,
+          "hasta": 27
+        }
+      ],
+      "maximoNumero": 45,
+      "error": null
+    },
+    {
+      "nombre": "enunciados_examenes_junio_2025.pdf",
+      "url": "https://www.transportes.gob.es/recursos_mfom/comodin/recursos/enunciados_examenes_junio_2025.pdf",
+      "paginas": 46,
+      "caracteres": 82404,
+      "extraidas": 132,
+      "validas": 132,
+      "dudosas": 0,
+      "unicas": 87,
+      "duplicadasInternas": 45,
+      "confianza": {
+        "alta": 125,
+        "media": 7
+      },
+      "sinClasificar": 7,
+      "secuencias": [
+        {
+          "secuencia": 1,
+          "preguntas": 44,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 2,
+          "preguntas": 42,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 3,
+          "preguntas": 23,
+          "desde": 1,
+          "hasta": 27
+        },
+        {
+          "secuencia": 4,
+          "preguntas": 23,
+          "desde": 1,
+          "hasta": 27
+        }
+      ],
+      "maximoNumero": 45,
+      "error": null
+    },
+    {
+      "nombre": "enunciados_examenes_recreo_abril_2025.pdf",
+      "url": "https://cdn.transportes.gob.es/portal-web-transportes/maritimo/examenes-teoricos/enunciados_examenes_recreo_abril_2025.pdf",
+      "paginas": 128,
+      "caracteres": 174022,
+      "extraidas": 386,
+      "validas": 386,
+      "dudosas": 0,
+      "unicas": 217,
+      "duplicadasInternas": 169,
+      "confianza": {
+        "alta": 382,
+        "media": 4
+      },
+      "sinClasificar": 26,
+      "secuencias": [
+        {
+          "secuencia": 1,
+          "preguntas": 38,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 2,
+          "preguntas": 38,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 3,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 4,
+          "preguntas": 40,
+          "desde": 1,
+          "hasta": 40
+        },
+        {
+          "secuencia": 5,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 6,
+          "preguntas": 43,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 7,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 8,
+          "preguntas": 45,
+          "desde": 1,
+          "hasta": 45
+        },
+        {
+          "secuencia": 9,
+          "preguntas": 25,
+          "desde": 1,
+          "hasta": 27
+        },
+        {
+          "secuencia": 10,
+          "preguntas": 27,
+          "desde": 1,
+          "hasta": 27
+        }
+      ],
+      "maximoNumero": 45,
+      "error": null
+    }
+  ]
+}

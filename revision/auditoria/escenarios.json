@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10T15:14:47.673Z",
+  "actualizado": "2026-12-10T15:47:30.027Z",
   "casos": [
     {
       "id": "segunda-ejecucion",
@@ -22,8 +22,8 @@
     {
       "id": "pdf-reemplazado",
       "descripcion": "Un PDF nuevo en la misma URL actualiza su huella",
-      "resultado": "falla",
-      "detalle": "la huella antigua se conserva: cambio no detectado"
+      "resultado": "pasa",
+      "detalle": "huella actualizada"
     },
     {
       "id": "defecto-respuesta-incorrecta",
@@ -69,15 +69,21 @@
     },
     {
       "id": "defecto-normativa-antigua",
-      "descripcion": "El auditor detecta normativa-antigua (no implementado)",
-      "resultado": "falla",
-      "detalle": "sin errores"
+      "descripcion": "El auditor bloquea normativa-antigua",
+      "resultado": "pasa",
+      "detalle": ""
     },
     {
       "id": "publicador-no-verifica",
       "descripcion": "El publicador rechaza una pregunta en cuarentena por sí mismo",
-      "resultado": "falla",
-      "detalle": "la publicó sin auditar: solo el CLI audita antes"
+      "resultado": "pasa",
+      "detalle": "Publicación rechazada: 1 pregunta(s) no superan la auditoría."
+    },
+    {
+      "id": "publicador-reaudita",
+      "descripcion": "El publicador bloquea una respuesta alterada aunque la llamada diga que está aprobada",
+      "resultado": "pasa",
+      "detalle": "Publicación rechazada: 1 pregunta(s) no superan la auditoría."
     },
     {
       "id": "reversion",
@@ -93,9 +99,15 @@
     },
     {
       "id": "estado-corrupto",
-      "descripcion": "Un estado corrupto se detecta y no se sustituye por uno vacío en silencio",
-      "resultado": "falla",
-      "detalle": "leerJson devuelve el valor por defecto: el motor puede continuar con estado vacío"
+      "descripcion": "Un estado corrupto se detecta, falla y conserva una copia",
+      "resultado": "pasa",
+      "detalle": "El archivo revision/auditoria/corrupto.json está dañado. Se conserva una copia en revision/auditoria/corrupto.json.corrupto-1796917649920."
+    },
+    {
+      "id": "bloqueo-simultaneo",
+      "descripcion": "Dos ejecuciones no escriben a la vez",
+      "resultado": "pasa",
+      "detalle": "máximo 1 procesos dentro"
     }
   ]
 }

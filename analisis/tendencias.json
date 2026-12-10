@@ -2,7 +2,7 @@
   "version": 1,
   "actualizado": "2026-12-10",
   "documentosAnalizados": 6,
-  "totalPreguntas": 1025,
+  "totalPreguntas": 1089,
   "suficiente": true,
   "minimoDocumentos": 4,
   "minimoPreguntas": 20,
@@ -18,9 +18,9 @@
   "conceptos": [
     {
       "unidadId": "nomenclatura",
-      "apariciones": 204,
+      "apariciones": 183,
       "documentos": 6,
-      "coberturaPreguntas": 0.199,
+      "coberturaPreguntas": 0.168,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
       "confianza": 100,
@@ -28,9 +28,19 @@
     },
     {
       "unidadId": "teoria-navegacion",
-      "apariciones": 181,
+      "apariciones": 180,
       "documentos": 6,
-      "coberturaPreguntas": 0.1766,
+      "coberturaPreguntas": 0.1653,
+      "ultimaFecha": "2026-12-10T14:58:11.411Z",
+      "antiguedadMeses": 0,
+      "confianza": 100,
+      "nivel": "alta"
+    },
+    {
+      "unidadId": "ripa",
+      "apariciones": 114,
+      "documentos": 6,
+      "coberturaPreguntas": 0.1047,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
       "confianza": 100,
@@ -40,17 +50,7 @@
       "unidadId": "maniobra",
       "apariciones": 85,
       "documentos": 6,
-      "coberturaPreguntas": 0.0829,
-      "ultimaFecha": "2026-12-10T14:58:11.411Z",
-      "antiguedadMeses": 0,
-      "confianza": 100,
-      "nivel": "alta"
-    },
-    {
-      "unidadId": "ripa",
-      "apariciones": 82,
-      "documentos": 6,
-      "coberturaPreguntas": 0.08,
+      "coberturaPreguntas": 0.0781,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
       "confianza": 100,
@@ -58,9 +58,9 @@
     },
     {
       "unidadId": "balizamiento",
-      "apariciones": 65,
+      "apariciones": 80,
       "documentos": 6,
-      "coberturaPreguntas": 0.0634,
+      "coberturaPreguntas": 0.0735,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
       "confianza": 100,
@@ -68,9 +68,39 @@
     },
     {
       "unidadId": "amarre-fondeo",
-      "apariciones": 62,
+      "apariciones": 68,
       "documentos": 6,
-      "coberturaPreguntas": 0.0605,
+      "coberturaPreguntas": 0.0624,
+      "ultimaFecha": "2026-12-10T14:58:11.411Z",
+      "antiguedadMeses": 0,
+      "confianza": 100,
+      "nivel": "alta"
+    },
+    {
+      "unidadId": "seguridad",
+      "apariciones": 55,
+      "documentos": 6,
+      "coberturaPreguntas": 0.0505,
+      "ultimaFecha": "2026-12-10T14:58:11.411Z",
+      "antiguedadMeses": 0,
+      "confianza": 100,
+      "nivel": "alta"
+    },
+    {
+      "unidadId": "meteorologia",
+      "apariciones": 50,
+      "documentos": 6,
+      "coberturaPreguntas": 0.0459,
+      "ultimaFecha": "2026-12-10T14:58:11.411Z",
+      "antiguedadMeses": 0,
+      "confianza": 100,
+      "nivel": "alta"
+    },
+    {
+      "unidadId": "carta-navegacion",
+      "apariciones": 41,
+      "documentos": 6,
+      "coberturaPreguntas": 0.0376,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
       "confianza": 100,
@@ -79,78 +109,38 @@
     {
       "unidadId": "py-nav-carta",
       "apariciones": 37,
-      "documentos": 5,
-      "coberturaPreguntas": 0.0361,
-      "ultimaFecha": "2026-12-10T14:58:11.411Z",
-      "antiguedadMeses": 0,
-      "confianza": 92,
-      "nivel": "media"
-    },
-    {
-      "unidadId": "meteorologia",
-      "apariciones": 37,
       "documentos": 4,
-      "coberturaPreguntas": 0.0361,
+      "coberturaPreguntas": 0.034,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
       "confianza": 83,
       "nivel": "media"
     },
     {
-      "unidadId": "carta-navegacion",
-      "apariciones": 33,
-      "documentos": 5,
-      "coberturaPreguntas": 0.0322,
+      "unidadId": "py-nav-teoria",
+      "apariciones": 30,
+      "documentos": 4,
+      "coberturaPreguntas": 0.0275,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
-      "confianza": 92,
+      "confianza": 83,
       "nivel": "media"
     },
     {
-      "unidadId": "seguridad",
-      "apariciones": 26,
+      "unidadId": "emergencias",
+      "apariciones": 14,
       "documentos": 6,
-      "coberturaPreguntas": 0.0254,
+      "coberturaPreguntas": 0.0129,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
       "confianza": 100,
       "nivel": "alta"
     },
     {
-      "unidadId": "py-nav-teoria",
-      "apariciones": 26,
-      "documentos": 4,
-      "coberturaPreguntas": 0.0254,
-      "ultimaFecha": "2026-12-10T14:58:11.411Z",
-      "antiguedadMeses": 0,
-      "confianza": 83,
-      "nivel": "media"
-    },
-    {
       "unidadId": "cy-nav-calculo",
-      "apariciones": 13,
+      "apariciones": 14,
       "documentos": 3,
-      "coberturaPreguntas": 0.0127,
-      "ultimaFecha": "2026-12-10T14:58:11.411Z",
-      "antiguedadMeses": 0,
-      "confianza": 75,
-      "nivel": "media"
-    },
-    {
-      "unidadId": "emergencias",
-      "apariciones": 11,
-      "documentos": 5,
-      "coberturaPreguntas": 0.0107,
-      "ultimaFecha": "2026-12-10T14:58:11.411Z",
-      "antiguedadMeses": 0,
-      "confianza": 92,
-      "nivel": "media"
-    },
-    {
-      "unidadId": "cy-meteorologia",
-      "apariciones": 11,
-      "documentos": 3,
-      "coberturaPreguntas": 0.0107,
+      "coberturaPreguntas": 0.0129,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
       "confianza": 75,
@@ -158,43 +148,70 @@
     },
     {
       "unidadId": "legislacion",
-      "apariciones": 9,
-      "documentos": 3,
-      "coberturaPreguntas": 0.0088,
+      "apariciones": 13,
+      "documentos": 4,
+      "coberturaPreguntas": 0.0119,
       "ultimaFecha": "2026-12-10T14:58:11.411Z",
       "antiguedadMeses": 0,
-      "confianza": 72,
+      "confianza": 83,
       "nivel": "media"
+    },
+    {
+      "unidadId": "cy-meteorologia",
+      "apariciones": 9,
+      "documentos": 5,
+      "coberturaPreguntas": 0.0083,
+      "ultimaFecha": "2026-12-10T14:58:11.411Z",
+      "antiguedadMeses": 0,
+      "confianza": 89,
+      "nivel": "media"
+    },
+    {
+      "unidadId": "cy-ingles",
+      "apariciones": 3,
+      "documentos": 1,
+      "coberturaPreguntas": 0.0028,
+      "ultimaFecha": "2026-12-10T14:58:11.411Z",
+      "antiguedadMeses": 0,
+      "confianza": 37,
+      "nivel": "baja"
     }
   ],
   "huecos": [
     {
       "unidadId": "teoria-navegacion",
-      "cuotaExamen": 0.1766,
-      "cuotaBanco": 0.0545,
-      "preguntasBanco": 15,
-      "hueco": 0.12203991130820399
+      "cuotaExamen": 0.1653,
+      "cuotaBanco": 0.0745,
+      "preguntasBanco": 21,
+      "hueco": 0.09082117109196414
     },
     {
       "unidadId": "nomenclatura",
-      "cuotaExamen": 0.199,
-      "cuotaBanco": 0.1309,
+      "cuotaExamen": 0.168,
+      "cuotaBanco": 0.1277,
       "preguntasBanco": 36,
-      "hueco": 0.06811529933481153
+      "hueco": 0.040384502666901134
     },
     {
-      "unidadId": "maniobra",
-      "cuotaExamen": 0.0829,
-      "cuotaBanco": 0.0509,
-      "preguntasBanco": 14,
-      "hueco": 0.032017738359201776
+      "unidadId": "ripa",
+      "cuotaExamen": 0.1047,
+      "cuotaBanco": 0.0709,
+      "preguntasBanco": 20,
+      "hueco": 0.03376120977668366
     },
     {
       "unidadId": "cy-meteorologia",
-      "cuotaExamen": 0.0107,
+      "cuotaExamen": 0.0083,
       "cuotaBanco": 0,
       "preguntasBanco": 0,
-      "hueco": 0.010731707317073172
+      "hueco": 0.008264462809917356
+    },
+    {
+      "unidadId": "cy-ingles",
+      "cuotaExamen": 0.0028,
+      "cuotaBanco": 0,
+      "preguntasBanco": 0,
+      "hueco": 0.0027548209366391185
     }
   ],
   "avisos": [

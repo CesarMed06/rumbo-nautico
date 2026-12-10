@@ -4,10 +4,10 @@
 import { readFile, writeFile, unlink } from 'node:fs/promises'
 import { deflateSync } from 'node:zlib'
 import { auditarLote, auditarPregunta } from '../../engine/auditor.mjs'
+import { conBloqueo, escribirJson, ErrorIntegridad, leerJson } from '../../engine/lib/archivos.mjs'
 import { tarjetaPorId } from '../../engine/conocimiento.mjs'
 import { construirPregunta } from '../../engine/generador.mjs'
 import { investigarFuente, ejecutarInvestigacion, estadoVacio } from '../../engine/investigador.mjs'
-import { leerJson } from '../../engine/lib/archivos.mjs'
 import { semillaDe } from '../../engine/lib/aleatorio.mjs'
 import { aplicarPublicacion, datosVacios, revertirUltimaPublicacion, historialVacio } from '../../engine/publicador.mjs'
 
@@ -139,14 +139,14 @@ const defectuosas = [
   ['fuente-insuficiente', () => auditar({ fuente: 'Apuntes' }), 'fuente'],
   ['unidad-inexistente', () => auditar({ unidadId: 'inventada' }), 'unidad'],
   ['calculo-alterado', () => auditar({ opciones: pregunta.opciones.map((texto, i) => (i === pregunta.correcta ? texto.replace(/\d+/, (n) => String(Number(n) + 1)) : texto)) }), 'recalculo'],
-  ['normativa-antigua', () => auditar({ fechaComprobacion: '2015-01-01' }), null],
+  ['normativa-antigua', () => auditar({ fechaComprobacion: '2015-01-01' }), 'vigencia'],
 ]
 for (const [id, ejecutar, esperada] of defectuosas) {
   const informe = ejecutar()
   const detectada = informe.errores.some((error) => error.startsWith(`${esperada}:`))
   anotar(
     `defecto-${id}`,
-    esperada ? `El auditor bloquea ${id}` : `El auditor detecta ${id} (no implementado)`,
+    `El auditor bloquea ${id}`,
     detectada ? 'pasa' : 'falla',
     detectada ? '' : informe.errores.join(' | ') || 'sin errores'
   )
@@ -158,18 +158,37 @@ const lote = auditarLote(
   { mapa }
 )
 const enCuarentena = lote.cuarentena[0]?.pregunta
-const publicacionDirecta = aplicarPublicacion(datosVacios(), [enCuarentena])
+let publicacionDirecta = null
+let errorPublicacion = null
+try {
+  publicacionDirecta = aplicarPublicacion(datosVacios(), [enCuarentena], { mapa })
+} catch (error) {
+  errorPublicacion = error
+}
 anotar(
   'publicador-no-verifica',
   'El publicador rechaza una pregunta en cuarentena por sí mismo',
-  publicacionDirecta.operacion === null && publicacionDirecta.datos.preguntas.length === 0 ? 'pasa' : 'falla',
-  publicacionDirecta.operacion ? 'la publicó sin auditar: solo el CLI audita antes' : ''
+  errorPublicacion && publicacionDirecta === null ? 'pasa' : 'falla',
+  errorPublicacion ? errorPublicacion.message : 'la publicó sin auditar'
+)
+let publicacionDefectuosa = null
+try {
+  publicacionDefectuosa = aplicarPublicacion(datosVacios(), [{ ...pregunta, correcta: (pregunta.correcta + 1) % 4 }], { mapa })
+} catch (error) {
+  publicacionDefectuosa = error
+}
+anotar(
+  'publicador-reaudita',
+  'El publicador bloquea una respuesta alterada aunque la llamada diga que está aprobada',
+  publicacionDefectuosa instanceof Error ? 'pasa' : 'falla',
+  publicacionDefectuosa?.message ?? 'publicada'
 )
 
 // 7. Historial y reversión.
-const uno = aplicarPublicacion(datosVacios(), [pregunta], { ahora: '2026-12-01T10:00:00.000Z' })
+const uno = aplicarPublicacion(datosVacios(), [pregunta], { ahora: '2026-12-01T10:00:00.000Z', mapa })
 const dos = aplicarPublicacion(uno.datos, [construirPregunta(tarjetaPorId('milla-nautica-metros'), semillaDe('auditoria|milla'))], {
   ahora: '2026-12-02T10:00:00.000Z',
+  mapa,
 })
 const historial = { ...historialVacio(), operaciones: [dos.operacion, uno.operacion] }
 const reversion = revertirUltimaPublicacion(dos.datos, historial, { ahora: '2026-12-03T10:00:00.000Z' })
@@ -187,16 +206,43 @@ anotar(
   `${reversion.datos.preguntas.length} → ${reversionDoble.datos.preguntas.length}`
 )
 
-// 8. Estado corrupto: el lector devuelve el valor por defecto en silencio.
+// 8. Estado corrupto: debe fallar y conservar copia.
 await writeFile('revision/auditoria/corrupto.json', '{ esto no es json')
-const leido = await leerJson('revision/auditoria/corrupto.json', { version: 0, fuentes: {} })
+let errorCorrupto = null
+try {
+  await leerJson('revision/auditoria/corrupto.json', { version: 0, fuentes: {} })
+} catch (error) {
+  errorCorrupto = error
+}
+const copias = (await import('node:fs/promises')).readdir('revision/auditoria')
+const hayCopia = (await copias).some((nombre) => nombre.startsWith('corrupto.json.corrupto-'))
 await unlink('revision/auditoria/corrupto.json')
 anotar(
   'estado-corrupto',
-  'Un estado corrupto se detecta y no se sustituye por uno vacío en silencio',
-  leido.version === 0 ? 'falla' : 'pasa',
-  'leerJson devuelve el valor por defecto: el motor puede continuar con estado vacío'
+  'Un estado corrupto se detecta, falla y conserva una copia',
+  errorCorrupto instanceof ErrorIntegridad && hayCopia ? 'pasa' : 'falla',
+  errorCorrupto?.message ?? 'se leyó como vacío'
 )
+
+// 9. Bloqueo entre ejecuciones simultáneas.
+let dentro = 0
+let maximo = 0
+const tarea = () =>
+  conBloqueo('escenario', async () => {
+    dentro += 1
+    maximo = Math.max(maximo, dentro)
+    await new Promise((resolver) => setTimeout(resolver, 50))
+    dentro -= 1
+  }, { esperaMs: 10 })
+await Promise.all([tarea(), tarea()])
+anotar(
+  'bloqueo-simultaneo',
+  'Dos ejecuciones no escriben a la vez',
+  maximo === 1 ? 'pasa' : 'falla',
+  `máximo ${maximo} procesos dentro`
+)
+
+// 10. Segunda pasada y PDF reemplazado ya se comprobaron arriba.
 
 await writeFile('revision/auditoria/escenarios.json', JSON.stringify({ actualizado: new Date().toISOString(), casos }, null, 2) + '\n')
 const fallos = casos.filter((caso) => caso.resultado === 'falla').length

@@ -8,7 +8,7 @@ Web gratuita, sin cuentas y sin anuncios para preparar las titulaciones náutica
 
 - Cinco titulaciones: Licencia de Navegación, PNB, PER, Patrón de Yate y Capitán de Yate.
 - Teoría completa del PER y del PNB; los dos módulos oficiales de PY y CY con su temario.
-- Banco de 275 preguntas con cuatro explicaciones por pregunta.
+- Banco de 275 preguntas escritas a mano con cuatro explicaciones por pregunta, más las preguntas originales que publica el motor tras la auditoría.
 - Tests por unidad con progreso independiente para cada titulación.
 - Simulacros con la distribución y los criterios del RD 875/2014: PER, PNB, prueba complementaria del PER, y los módulos genérico y de navegación de PY y CY.
 - Archivo nacional de exámenes: 19 territorios, con enlace al archivo oficial, cobertura y estado de cada comunidad.
@@ -38,6 +38,8 @@ npm run build
 
 GitHub Actions instala con `npm ci` y caché de npm, ejecuta TypeScript, el inspector del banco, todos los tests, el build y las pruebas de navegador en cada push a `main` y en cada pull request.
 
+El motor autónomo se documenta en [`docs/MOTOR.md`](docs/MOTOR.md). Se ejecuta con `npm run motor` y sus comandos (`fuentes`, `investigar`, `archivo`, `analizar`, `generar`, `auditar`, `publicar`, `panel`, `todo`). La publicación es una simulación salvo que se añada `--confirmar`, y nada llega a `main` sin autorización.
+
 React 18, TypeScript y Vite. Las rutas se cargan bajo demanda para que la portada no descargue todo el banco de preguntas. El progreso se guarda solo en el navegador (`localStorage`), con validación de datos, exportación e importación atómica.
 
 ## Calidad del contenido
@@ -61,6 +63,7 @@ Las propuestas viven en `revision/preguntas/propuestas.json`, fuera de la aplica
 ## Automatización
 
 - `.github/workflows/normativa.yml` comprueba cada lunes las fuentes normativas de `normativa/fuentes.json` y abre una incidencia si cambian.
+- `.github/workflows/motor.yml` ejecuta a diario el motor autónomo: investiga 19 fuentes, archiva documentos, analiza exámenes, genera preguntas originales y las audita. Sube informes como artefacto y no publica ni hace commit.
 - `.github/workflows/examenes.yml` revisa cada lunes los portales de exámenes de `normativa/examenes-fuentes.json`, detecta PDF nuevos, los deja en `revision/examenes/pendientes.json` y abre una incidencia. No publica preguntas.
 - `.github/dependabot.yml` vigila las dependencias npm y las acciones de GitHub.
 - `npm run build` y las pruebas de Playwright cubren TypeScript, el banco, el build y los recorridos principales.

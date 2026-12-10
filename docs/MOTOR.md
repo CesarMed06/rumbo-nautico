@@ -1,0 +1,225 @@
+# Motor autónomo de NAUTEMA
+
+Documentación de la séptima tanda. El motor investiga fuentes oficiales, mantiene el archivo,
+analiza exámenes, genera preguntas originales y publica solo lo que supera un auditor.
+
+## Principios
+
+1. **No inventar.** Sin fuente verificable no hay pregunta publicada. Si falta un dato, se dice.
+2. **Dos vías.** Lo verificado se publica; lo dudoso va a cuarentena y no se muestra.
+3. **Sin claves en el navegador.** Todo el motor se ejecuta en Node o en GitHub Actions.
+4. **Sin servicios de pago obligatorios.** El motor funciona con Node 20 y los paquetes del proyecto.
+5. **Trazabilidad.** Cada documento, ejecución y publicación queda registrada con fecha y huella.
+6. **Derechos.** De los documentos oficiales se guardan enlaces, metadatos y agregados. No se copia
+   el contenido de los exámenes a la web.
+
+## Arquitectura
+
+```
+registro de fuentes (19)
+        │
+        ▼
+investigador ──► estado + cola de documentos + informe
+        │
+        ▼
+archivo nacional ──► estados, parejas cuestionario/plantilla, publicables
+        │
+        ▼
+analizador ──► frecuencias por unidad, cobertura, confianza, huecos
+        │
+        ▼
+generador ──► preguntas originales con semilla reproducible
+        │
+        ▼
+auditor ──► aprobadas / cuarentena
+        │
+        ▼
+publicador ──► banco publicado + historial reversible
+        │
+        ▼
+panel /inteligencia y práctica adaptativa
+```
+
+## Módulos
+
+| Archivo | Función |
+| --- | --- |
+| `engine/fuentes.mjs` | Valida el registro central y resume estados. |
+| `engine/lib/red.mjs` | Descargas con agente de navegador, reintentos y límites. |
+| `engine/lib/pdf.mjs` | Lector de PDF sin dependencias: texto, páginas y metadatos. |
+| `engine/lib/nombres.mjs` | Clasifica documentos por nombre y URL. |
+| `engine/investigador.mjs` | Descubre PDF, descarga, compara y registra ejecuciones. |
+| `engine/archivo.mjs` | Estados documentales, parejas y publicabilidad. |
+| `engine/analizador.mjs` | Extrae preguntas para estadísticas internas y calcula tendencias. |
+| `engine/conocimiento.mjs` | Tarjetas de conocimiento revisado. |
+| `engine/generador.mjs` | Genera preguntas originales con semilla reproducible. |
+| `engine/auditor.mjs` | Comprobaciones deterministas y recálculo. |
+| `engine/publicador.mjs` | Publicación, límite, huellas, historial y reversión. |
+| `scripts/motor.mjs` | Interfaz de línea de comandos. |
+
+## Comandos
+
+```bash
+node scripts/motor.mjs fuentes       # valida el registro
+node scripts/motor.mjs investigar    # recorre las fuentes
+node scripts/motor.mjs archivo       # reconstruye el catálogo
+node scripts/motor.mjs analizar      # analiza exámenes permitidos
+node scripts/motor.mjs generar       # crea candidatas y las audita
+node scripts/motor.mjs auditar       # repite la auditoría
+node scripts/motor.mjs publicar      # simulación
+node scripts/motor.mjs publicar --confirmar
+node scripts/motor.mjs revertir --confirmar
+node scripts/motor.mjs panel         # resumen para /inteligencia
+node scripts/motor.mjs todo          # investigar + archivo + analizar + generar + auditar + panel
+```
+
+Opciones: `--fuente id` (repetible), `--max N` y `--sin-descargas`.
+
+## Registro de fuentes
+
+`normativa/registro-fuentes.json` contiene 19 fuentes: DGMM, las 17 comunidades, Ceuta, Melilla,
+BOE, AEMET, Salvamento Marítimo, Puertos del Estado e Instituto Hidrográfico.
+
+Cada fuente declara organismo, territorio, categorías, titulaciones, URL principal y alternativas,
+método, frecuencia, estado, fiabilidad, huella y `analisisTexto`. **Una fuente localizada no es un
+documento verificado.** El estado real lo escribe el investigador en `normativa/motor-estado.json`.
+
+`analisisTexto` solo está activo en la DGMM y significa: usar el texto para estadísticas internas,
+sin reproducir enunciados. El resto de fuentes queda en `false` hasta revisar sus condiciones.
+
+## Estados
+
+- Documento: `detectado`, `descargado`, `verificado`, `inaccesible`, `desaparecido`.
+- Archivo: `detectado`, `verificado-contenido`, `verificado-metadatos`, `emparejado`, `rectificado`,
+  `provisional`, `pendiente`, `inaccesible`, `desaparecido`.
+
+Un fallo de red no actualiza la huella ni la fecha de última comprobación correcta. Un documento que
+deja de aparecer se conserva como `desaparecido` hasta que una persona confirme la retirada.
+
+## Emparejamiento
+
+Dos documentos se emparejan si coinciden año, mes (cuando existe), titulación, módulo y modelo,
+deducidos del nombre y la ruta. Si hay una corrección en el grupo, la plantilla se marca
+`rectificado`. Una plantilla puede ser común a dos módulos, como ocurre en Galicia con Patrón de
+Yate.
+
+## Analizador
+
+`analisis/mapa-conceptos.json` asigna patrones a cada unidad. El analizador:
+
+1. Extrae preguntas numeradas con cuatro opciones del texto del PDF.
+2. Clasifica cada pregunta por la unidad con más coincidencias ponderadas.
+3. Publica solo agregados: recuentos, cobertura, antigüedad y confianza.
+
+Fórmula de confianza (0–100):
+
+```
+0,5 × presencia en documentos
++ 0,3 × min(1, apariciones / 10)
++ 0,2 × frescura (1 si ≤ 18 meses; 0,6 si ≤ 36; 0,3 si más)
+```
+
+Nivel `alta` exige confianza ≥ 70 y al menos 6 documentos. Con menos de 4 documentos o menos de
+20 preguntas, el informe declara **datos insuficientes** y no presenta tendencias.
+
+Los huecos comparan la cuota de una unidad en los exámenes con su cuota en el banco propio. Una
+frecuencia no es una predicción y la web lo dice junto a cada tabla.
+
+## Generador
+
+Cada tarjeta de `engine/conocimiento.mjs` declara unidad, titulaciones, conceptos, dificultad,
+fuente, referencia y una función `generar(rng)` que **calcula** la respuesta. La semilla se deriva
+del día y de la tarjeta, así que la misma ejecución produce la misma pregunta.
+
+Solo las tarjetas con `revisado: true` pueden publicarse. En esta tanda son siete tarjetas de
+cálculo y conversión (distancia, tiempo, millas, escala, consumo, rumbo recíproco y velocidad
+media). La tarjeta de vuelta encontrada del RIPA está sin revisar y va siempre a cuarentena: afecta
+a seguridad y debe contrastarse con el texto vigente.
+
+Tope: 2 preguntas por tarjeta y 10 por ejecución. El generador descarta enunciados con similitud
+≥ 0,82 frente al banco.
+
+## Auditor
+
+Comprueba, sin usar la confianza que declara el generador:
+
+- cuatro opciones distintas, sin cifras repetidas y sin trampas del tipo «todas las anteriores»;
+- una sola explicación marcada «Correcto», en la posición correcta;
+- fuente verificable y explicación general suficiente;
+- **recálculo**: regenera la pregunta con su semilla y compara enunciado, opciones, respuesta y fuente;
+- unidad existente en el mapa de conceptos;
+- duplicados semánticos frente al banco;
+- tarjeta revisada; si no, cuarentena.
+
+Cualquier error bloquea la publicación. Los avisos no bloquean, pero se revisan.
+
+## Publicación
+
+`publicar` simula por defecto. Con `--confirmar`:
+
+1. vuelve a auditar las candidatas;
+2. omite las ya publicadas y respeta el límite de 400;
+3. escribe `src/data/preguntas/generadas.json`;
+4. añade una operación a `publicacion/historial.json` con totales y huellas antes/después;
+5. actualiza el resumen del panel.
+
+`revertir --confirmar` quita las preguntas de la última publicación y deja otra operación en el
+historial. La app carga el banco generado desde JSON: no hay que recompilar las preguntas escritas a
+mano.
+
+**No hay publicación real en `main` ni despliegue en esta tanda.** El flujo de GitHub Actions
+ejecuta el motor, guarda artefactos y no hace commit. Para activarlo hace falta autorización
+expresa y un paso de commit protegido.
+
+## Adaptación al estudiante
+
+`src/services/adaptativo.ts` calcula el dominio por unidad con el historial local:
+
+```
+dominio = (aciertos − 0,25 × respuestas) / (0,75 × respuestas)
+```
+
+Necesita 5 respuestas para dar nivel y 12 para confianza alta. La selección pondera más las
+unidades débiles, las preguntas falladas y las no vistas recientemente. Todo ocurre en el navegador;
+no se envía nada.
+
+## Automatización y coste
+
+`.github/workflows/motor.yml` se ejecuta a diario: investiga, archiva, analiza, genera, audita y
+sube informes como artefacto. No publica ni modifica el repositorio.
+
+- **GitHub Actions:** incluido en el plan gratuito; en repositorios públicos, los minutos de
+  ejecución estándar no se cobran. El trabajo tiene un límite de 30 minutos y usa caché para el
+  estado.
+- **Vercel:** el plan gratuito sirve un sitio estático con límites de ancho de banda y builds. Esta
+  tanda no despliega.
+- **APIs de IA:** no se usan. No hay ninguna clave. El auditor funciona sin modelo externo.
+- **Dependencias nuevas:** ninguna. El lector de PDF usa `node:zlib`.
+
+## Límites actuales
+
+- El análisis de texto solo está activo en la DGMM. Las comunidades quedan como metadatos hasta
+  revisar sus condiciones.
+- La clasificación llega a unidad, no a concepto fino. Las preguntas mezcladas de la DGMM no se
+  separan por titulación en las estadísticas.
+- Tres fuentes siguen inaccesibles desde la red del proyecto: Asturias, Cantabria y Melilla.
+- Las tarjetas de conocimiento son pocas y conservadoras. Añadir tarjetas exige fuente y revisión.
+- No hay integración de IA. Si se añade, debe ser opcional, fuera del navegador y con la clave en
+  secretos del repositorio, nunca en el frontend.
+- Playwright no se pudo ejecutar en la máquina de desarrollo de esta tanda.
+
+## Cómo añadir una fuente
+
+1. Añádela a `normativa/registro-fuentes.json` con todos los campos.
+2. Ejecuta `node scripts/motor.mjs fuentes`.
+3. Ejecuta `node scripts/motor.mjs investigar --fuente nueva`.
+4. Revisa `revision/motor/informe.md` y la cola.
+5. No actives `analisisTexto` sin comprobar las condiciones de uso.
+
+## Cómo añadir una tarjeta de conocimiento
+
+1. Copia una tarjeta de `engine/conocimiento.mjs`.
+2. Escribe fuente y referencia verificables.
+3. Calcula la respuesta en código y genera cuatro opciones distintas.
+4. Deja `revisado: false` hasta que una persona contraste el contenido.
+5. Ejecuta `node scripts/motor.mjs generar` y revisa la auditoría.

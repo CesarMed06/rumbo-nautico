@@ -32,6 +32,11 @@ export function clasificarDocumento(url) {
   const nombre = nombreArchivo(url)
   if (!nombre) return 'desconocido'
 
+  // Los documentos administrativos se descartan antes que los exámenes:
+  // «solicitud de revisión de examen» no es un cuestionario.
+  if (/(certificado|listado|listaxe|admitid|notas|cualifica|horario|tasas|bases|calendario|resultado|resolucion|solicitud|fechas|plazos)/.test(nombre)) {
+    return 'informativo'
+  }
   if (/(anulaci|impugnaci|rectificaci)/.test(nombre)) return 'anulacion'
   if (/(modificaci|correcc).*(plantilla|soluc|respuesta)|(plantilla|soluc).*(modificaci|rectific)/.test(nombre)) {
     return 'correccion'
@@ -40,10 +45,7 @@ export function clasificarDocumento(url) {
     return 'plantilla'
   }
   if (/(enunciado|cuestionario|examen|exame|prueba|modelo)/.test(nombre)) return 'cuestionario'
-  if (/(convocatoria|calendario|fechas|plazos|matricula)/.test(nombre)) return 'convocatoria'
-  if (/(certificado|listado|admitid|notas|cualifica|horario|tasas|bases|resultado|resolucion|solicitud)/.test(nombre)) {
-    return 'informativo'
-  }
+  if (/(convocatoria|matricula)/.test(nombre)) return 'convocatoria'
   return 'desconocido'
 }
 

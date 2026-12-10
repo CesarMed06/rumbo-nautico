@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-10",
+  "operaciones": [
+    {
+      "id": "op-20261210145910",
+      "fecha": "2026-12-10T14:59:10.270Z",
+      "tipo": "publicacion",
+      "ids": [
+        "gen-distancia-velocidad-tiempo-sj5bma",
+        "gen-tiempo-en-minutos-b5lu47",
+        "gen-milla-nautica-metros-10zpkjn",
+        "gen-escala-carta-ofwtds",
+        "gen-consumo-combustible-1l32akz",
+        "gen-rumbo-reciproco-1jbo731",
+        "gen-velocidad-media-1mqjyfh"
+      ],
+      "antes": {
+        "total": 0,
+        "huella": "4f53cda18c2baa0c"
+      },
+      "despues": {
+        "total": 7,
+        "huella": "2b5c3659ccdc2875"
+      },
+      "motivo": "Preguntas originales con tarjeta revisada que han superado el auditor."
+    }
+  ]
+}

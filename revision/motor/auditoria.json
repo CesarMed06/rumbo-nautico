@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-10T14:59:01.305Z",
+  "resumen": {
+    "total": 8,
+    "aprobadas": 7,
+    "cuarentena": 1,
+    "motivos": [
+      "cuarentena"
+    ]
+  },
+  "aprobadas": [
+    "gen-distancia-velocidad-tiempo-sj5bma",
+    "gen-tiempo-en-minutos-b5lu47",
+    "gen-milla-nautica-metros-10zpkjn",
+    "gen-escala-carta-ofwtds",
+    "gen-consumo-combustible-1l32akz",
+    "gen-rumbo-reciproco-1jbo731",
+    "gen-velocidad-media-1mqjyfh"
+  ],
+  "cuarentena": [
+    {
+      "id": "gen-ripa-vuelta-encontrada-1mvbnrj",
+      "tarjetaId": "ripa-vuelta-encontrada",
+      "errores": [
+        "cuarentena: el conocimiento de esta tarjeta no está revisado."
+      ]
+    }
+  ]
+}

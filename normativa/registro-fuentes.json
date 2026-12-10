@@ -200,8 +200,8 @@
       "ultimaComprobacion": null,
       "ultimoCambio": null,
       "huella": null,
-      "analisisTexto": false,
-      "notas": "Archivo estatal de 2016 en adelante. Exige un agente de navegador estándar; con agentes de bot devuelve 404."
+      "analisisTexto": true,
+      "notas": "Archivo estatal de 2016 en adelante. Exige un agente de navegador estándar; con agentes de bot devuelve 404. El texto se usa solo para estadísticas internas: no se reproduce en la web."
     },
     {
       "id": "ceuta",

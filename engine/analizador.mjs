@@ -7,26 +7,58 @@ const MINIMO_DOCUMENTOS = 4
 const MINIMO_PREGUNTAS = 20
 
 // Separa el texto de un examen en preguntas numeradas con cuatro opciones.
+// El texto de un PDF llega en una sola tirada de palabras: no se puede confiar
+// en los saltos de línea, así que se localizan los números y las marcas a), b),
+// c) y d) dentro del texto continuo.
 export function extraerPreguntas(texto) {
-  const limpio = String(texto ?? '').replace(/\r/g, '\n')
-  const bloques = []
-  const regex = /(?:^|\n)\s*(\d{1,3})[.)]?\s+([\s\S]*?)(?=(?:\n\s*\d{1,3}[.)]?\s+)|$)/g
-  let coincidencia
-  while ((coincidencia = regex.exec(limpio)) !== null) {
-    const cuerpo = coincidencia[2]
-    const partes = cuerpo.split(/\n?\s*([a-d])\)\s*/i)
-    // partes = [enunciado, 'a', textoA, 'b', textoB, ...]
-    if (partes.length < 8) continue
+  const limpio = String(texto ?? '')
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
 
-    const enunciado = partes[0].replace(/\s+/g, ' ').trim()
-    const opciones = []
-    for (let i = 2; i < partes.length && opciones.length < 4; i += 2) {
-      opciones.push(partes[i].replace(/\s+/g, ' ').trim())
+  const numeros = [...limpio.matchAll(/(?:^|\s)(\d{1,3})[.)]?\s+/g)]
+  const bloques = []
+
+  for (let i = 0; i < numeros.length; i += 1) {
+    const inicio = numeros[i].index + numeros[i][0].length
+    const fin = i + 1 < numeros.length ? numeros[i + 1].index : limpio.length
+    const bloque = limpio.slice(inicio, fin)
+    if (bloque.length < 20) continue
+
+    const marcas = [...bloque.matchAll(/(?:^|\s)([a-d])\)\s+/g)]
+    if (marcas.length < 4) continue
+    // Busca una secuencia a, b, c, d en orden.
+    let secuencia = null
+    for (let j = 0; j + 3 < marcas.length; j += 1) {
+      if (
+        marcas[j][1].toLowerCase() === 'a' &&
+        marcas[j + 1][1].toLowerCase() === 'b' &&
+        marcas[j + 2][1].toLowerCase() === 'c' &&
+        marcas[j + 3][1].toLowerCase() === 'd'
+      ) {
+        secuencia = j
+        break
+      }
     }
-    if (enunciado.length < 15 || opciones.length !== 4 || opciones.some((opcion) => opcion.length < 1)) {
+    if (secuencia === null) continue
+
+    const enunciado = bloque.slice(0, marcas[secuencia].index).trim()
+    const opciones = []
+    for (let j = secuencia; j < secuencia + 4; j += 1) {
+      const desde = marcas[j].index + marcas[j][0].length
+      const hasta = j + 1 < secuencia + 4 ? marcas[j + 1].index : bloque.length
+      opciones.push(bloque.slice(desde, hasta).trim())
+    }
+
+    if (
+      enunciado.length < 15 ||
+      opciones.length !== 4 ||
+      opciones.some((opcion) => opcion.length < 1) ||
+      /^[a-d]\)/i.test(enunciado)
+    ) {
       continue
     }
-    bloques.push({ numero: Number(coincidencia[1]), enunciado, opciones })
+    bloques.push({ numero: Number(numeros[i][1]), enunciado, opciones })
   }
   return bloques
 }

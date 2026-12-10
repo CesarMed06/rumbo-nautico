@@ -120,12 +120,27 @@ export async function investigarFuente(
   let descargasRestantes = descargarDocumentos ? maxDocumentos : 0
 
   for (let i = 0; i < finales.length; i += 1) {
-    const documento = finales[i]
-    const doc = documentos[i]
-    if (previos.has(documento.url)) continue
+    if (!previos.has(finales[i].url)) nuevos.push(finales[i])
+  }
 
-    nuevos.push(documento)
-    if (!doc.relevante || descargasRestantes <= 0) continue
+  // Primero los cuestionarios recientes y las plantillas: son los documentos
+  // que alimentan el archivo y el análisis. Los avisos y trámites esperan.
+  const prioridad = { cuestionario: 0, plantilla: 1, correccion: 2, anulacion: 3 }
+  const colaDescargas = finales
+    .map((documento, indice) => ({ documento, doc: documentos[indice] }))
+    .filter(
+      ({ documento, doc }) =>
+        doc.relevante &&
+        (!previos.has(documento.url) || documento.estado === 'detectado')
+    )
+    .sort((a, b) => {
+      const tipo = (prioridad[a.doc.tipo] ?? 9) - (prioridad[b.doc.tipo] ?? 9)
+      if (tipo !== 0) return tipo
+      return (b.doc.anio ?? 0) - (a.doc.anio ?? 0)
+    })
+
+  for (const { documento } of colaDescargas) {
+    if (descargasRestantes <= 0) break
     descargasRestantes -= 1
 
     try {
@@ -236,7 +251,8 @@ export async function ejecutarInvestigacion(
     }
 
     if (pausaMs > 0 && fuente !== seleccion[seleccion.length - 1]) {
-      await (dormir ?? new Promise((resolver) => setTimeout(resolver, pausaMs)))(pausaMs)
+      if (dormir) await dormir(pausaMs)
+      else await new Promise((resolver) => setTimeout(resolver, pausaMs))
     }
   }
 

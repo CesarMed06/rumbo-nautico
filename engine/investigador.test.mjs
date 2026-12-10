@@ -89,6 +89,23 @@ describe('investigador', () => {
     expect(resultado.nuevos.find((doc) => doc.tipo === 'informativo').estado).toBe('detectado')
   })
 
+  it('sigue un nivel de páginas internas de convocatoria', async () => {
+    const indice = '<html><head><title>Archivo</title></head><body><a href="/2026/pruebas-nauticas-1.html">1.ª convocatoria</a></body></html>'
+    const subpagina =
+      '<html><head><title>1.ª convocatoria</title></head><body><a href="/2026/PER_modelo_A.pdf">PER</a><a href="/2026/SOL_PER_modelo_A.pdf">Solución</a></body></html>'
+    const fetchImpl = fetchDoble(
+      {
+        [FUENTE.url]: indice,
+        'https://www.transportes.gob.es/2026/pruebas-nauticas-1.html': subpagina,
+      },
+      { 'https://www.transportes.gob.es/2026/PER_modelo_A.pdf': pdf() }
+    )
+    const resultado = await investigarFuente(FUENTE, null, { fetchImpl, dormir: async () => {} })
+    expect(resultado.paginas).toBe(2)
+    expect(resultado.nuevos).toHaveLength(2)
+    expect(resultado.nuevos.find((documento) => documento.tipo === 'cuestionario').titulacion).toBe('PER')
+  })
+
   it('no repite documentos ni pierde los ya conocidos', async () => {
     const primera = await investigarFuente(FUENTE, null, { fetchImpl: fetchDoble({ [FUENTE.url]: PAGINA }), dormir: async () => {} })
     const segunda = await investigarFuente(FUENTE, {

@@ -88,6 +88,56 @@ function documentoBase(doc, anterior, ahora) {
 // Investiga una sola fuente. Devuelve el resultado sin modificar el estado:
 // quien llama decide si guarda los cambios (nunca se guarda un fallo como
 // comprobación correcta).
+// Páginas internas que suelen contener los documentos de una convocatoria.
+function esPaginaCandidata(url, base) {
+  try {
+    const candidata = new URL(url)
+    const origen = new URL(base)
+    if (candidata.origin !== origen.origin) return false
+    if (candidata.pathname.toLowerCase().endsWith('.pdf')) return false
+    if (candidata.href === origen.href) return false
+    return /(cuestionario|examen|examenes|prueba|convocatoria|titulacion)/i.test(
+      decodeURIComponent(candidata.pathname)
+    )
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Sigue un nivel de páginas internas de la misma sede. Muchos portales publican
+ * un índice y dejan los PDF en páginas de convocatoria: sin este paso solo se
+ * vería el enlace del índice.
+ */
+async function paginasDeLaFuente(pagina, { fetchImpl, dormir, maxPaginas }) {
+  const paginas = [{ html: pagina.cuerpo, base: pagina.urlFinal }]
+  const visitadas = new Set([pagina.urlFinal, pagina.urlFinal.replace(/\/$/, '')])
+  const avisos = []
+
+  if (maxPaginas <= 0) return { paginas, avisos }
+
+  const candidatas = extraerEnlaces(pagina.cuerpo, pagina.urlFinal)
+    .filter((url) => esPaginaCandidata(url, pagina.urlFinal))
+    .filter((url) => !visitadas.has(url))
+    .slice(0, maxPaginas)
+
+  for (const url of candidatas) {
+    try {
+      const subpagina = await descargar(url, { fetchImpl, dormir })
+      paginas.push({ html: subpagina.cuerpo, base: subpagina.urlFinal })
+      visitadas.add(url)
+      visitadas.add(subpagina.urlFinal)
+    } catch (error) {
+      avisos.push({
+        url,
+        error: error instanceof Error ? error.message : String(error),
+      })
+    }
+  }
+
+  return { paginas, avisos }
+}
+
 export async function investigarFuente(
   fuente,
   anterior = null,
@@ -96,6 +146,7 @@ export async function investigarFuente(
     dormir,
     descargarDocumentos = true,
     maxDocumentos = 6,
+    maxPaginas = 5,
     ahora = new Date().toISOString(),
   } = {}
 ) {
@@ -111,7 +162,22 @@ export async function investigarFuente(
     }
   }
 
-  const { hash, titulo, documentos } = analizarPagina(pagina.cuerpo, pagina.urlFinal)
+  const internas = await paginasDeLaFuente(pagina, { fetchImpl, dormir, maxPaginas })
+  const documentosPorUrl = new Map()
+  let hashFuente = ''
+  let titulo = ''
+
+  for (const interna of internas.paginas) {
+    const analizada = analizarPagina(interna.html, interna.base)
+    hashFuente += `${analizada.hash}|`
+    if (!titulo) titulo = analizada.titulo
+    for (const documento of analizada.documentos) {
+      if (!documentosPorUrl.has(documento.url)) documentosPorUrl.set(documento.url, documento)
+    }
+  }
+
+  const hash = huella(hashFuente)
+  const documentos = Array.from(documentosPorUrl.values())
   const previos = new Map((anterior?.documentos ?? []).map((doc) => [doc.url, doc]))
   const urlsActuales = new Set(documentos.map((doc) => doc.url))
 
@@ -183,6 +249,8 @@ export async function investigarFuente(
     documentos: conservados.slice(0, MAXIMO_DOCUMENTOS_POR_FUENTE),
     nuevos,
     desaparecidos,
+    paginas: internas.paginas.length,
+    avisosPaginas: internas.avisos,
     cambio: Boolean(anterior && anterior.hash !== hash),
   }
 }

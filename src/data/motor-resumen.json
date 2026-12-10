@@ -9,15 +9,22 @@
     "errores": []
   },
   "investigacion": {
-    "ultima": "2026-12-10T14:58:11.411Z",
-    "documentos": 312,
+    "ultima": "2026-12-10T15:06:24.748Z",
+    "documentos": 386,
     "porEstado": {
-      "detectado": 288,
-      "verificado": 21,
+      "detectado": 356,
+      "verificado": 27,
       "descargado": 3
     },
-    "nuevasEjecuciones": 0,
+    "nuevasEjecuciones": 74,
     "ejecuciones": [
+      {
+        "inicio": "2026-12-10T15:06:24.748Z",
+        "fuentes": 1,
+        "errores": 0,
+        "documentosNuevos": 74,
+        "modo": "completo"
+      },
       {
         "inicio": "2026-12-10T14:58:11.411Z",
         "fuentes": 1,
@@ -42,27 +49,27 @@
     ]
   },
   "archivo": {
-    "documentos": 312,
-    "publicables": 24,
-    "parejas": 16,
+    "documentos": 386,
+    "publicables": 30,
+    "parejas": 24,
     "rectificadas": 3,
     "porEstado": {
-      "detectado": 274,
-      "verificado-contenido": 21,
+      "detectado": 342,
+      "verificado-contenido": 27,
       "verificado-metadatos": 3,
       "rectificado": 14
     },
     "porTerritorio": {
-      "Andalucía": 1,
+      "Andalucía": 75,
       "Galicia": 219,
       "Estado": 92
     },
     "porTitulacion": {
-      "sin determinar": 189,
-      "PNB": 41,
-      "PER": 66,
-      "PY": 12,
-      "CY": 4
+      "sin determinar": 190,
+      "PNB": 57,
+      "PER": 90,
+      "PY": 29,
+      "CY": 20
     }
   },
   "analisis": {

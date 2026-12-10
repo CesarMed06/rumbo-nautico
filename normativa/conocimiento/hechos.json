@@ -1,0 +1,279 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-10",
+  "nota": "Hechos con fuente oficial y fragmento citado. La huellaDocumento es la huella SHA-256 del fragmento de evidencia, no del PDF completo. Un hecho pendiente no se usa para generar.",
+  "hechos": [
+    {
+      "id": "milla-nautica-metros",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py",
+        "cy"
+      ],
+      "unidades": [
+        "teoria-navegacion"
+      ],
+      "concepto": "Milla náutica",
+      "enunciado": "Una milla náutica equivale a 1 852 metros.",
+      "valor": {
+        "tipo": "numero",
+        "magnitud": "longitud",
+        "valor": 1852,
+        "unidad": "m",
+        "simbolo": "M"
+      },
+      "fuente": {
+        "organismo": "Ministerio de Industria, Turismo y Comercio",
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "referencia": "Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "pagina": "Anexo",
+        "fechaPublicacion": "2010-01-21"
+      },
+      "evidencia": "distancia | milla naútica (d) | M | 1 M = 1852 m",
+      "fechaConsulta": "2026-12-10",
+      "fechaRevision": "2026-12-10",
+      "territorio": "España",
+      "jurisdiccion": "estatal",
+      "vigenciaDesde": "2010-01-22",
+      "estadoVerificacion": "comprobado",
+      "riesgo": "bajo",
+      "origen": "norma",
+      "huellaDocumento": "79ae8c0511163851cc84db47"
+    },
+    {
+      "id": "nudo-milla-por-hora",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py",
+        "cy"
+      ],
+      "unidades": [
+        "teoria-navegacion"
+      ],
+      "concepto": "Nudo",
+      "enunciado": "Un nudo equivale a una milla náutica por hora y a 1 852/3 600 metros por segundo.",
+      "valor": {
+        "tipo": "numero",
+        "magnitud": "velocidad",
+        "valor": 0.514444,
+        "unidad": "m/s",
+        "simbolo": "kn"
+      },
+      "fuente": {
+        "organismo": "Ministerio de Industria, Turismo y Comercio",
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "referencia": "Anexo. Unidades: «velocidad | nudo (f) | kn | 1 kn = (1852/3600) m/s»",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "pagina": "Anexo",
+        "fechaPublicacion": "2010-01-21"
+      },
+      "evidencia": "velocidad | nudo (f) | kn | 1 kn = (1852/3600) m/s",
+      "fechaConsulta": "2026-12-10",
+      "fechaRevision": "2026-12-10",
+      "territorio": "España",
+      "jurisdiccion": "estatal",
+      "vigenciaDesde": "2010-01-22",
+      "estadoVerificacion": "comprobado",
+      "riesgo": "bajo",
+      "origen": "norma",
+      "huellaDocumento": "d94d052c4dc2d3f5627e4498"
+    },
+    {
+      "id": "distancia-velocidad-tiempo",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py",
+        "cy"
+      ],
+      "unidades": [
+        "teoria-navegacion"
+      ],
+      "concepto": "Distancia a partir de velocidad y tiempo",
+      "enunciado": "La distancia en millas náuticas es la velocidad en nudos multiplicada por el tiempo en horas.",
+      "valor": {
+        "tipo": "formula",
+        "expresion": "d = v · t",
+        "unidades": {
+          "d": "millas náuticas",
+          "v": "nudos",
+          "t": "horas"
+        }
+      },
+      "fuente": {
+        "organismo": "Ministerio de Industria, Turismo y Comercio",
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "referencia": "Fórmula deducida de las definiciones de nudo y milla náutica del anexo",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "pagina": "Anexo",
+        "fechaPublicacion": "2010-01-21"
+      },
+      "evidencia": "1 M = 1852 m ; 1 kn = (1852/3600) m/s ; un nudo recorre una milla náutica en una hora",
+      "fechaConsulta": "2026-12-10",
+      "fechaRevision": "2026-12-10",
+      "territorio": "España",
+      "jurisdiccion": "estatal",
+      "estadoVerificacion": "comprobado",
+      "riesgo": "bajo",
+      "origen": "formula",
+      "dependeDe": [
+        "milla-nautica-metros",
+        "nudo-milla-por-hora"
+      ],
+      "huellaDocumento": "1012f34d28f2a4d2f48658b2"
+    },
+    {
+      "id": "tiempo-distancia-velocidad",
+      "titulaciones": [
+        "per",
+        "py",
+        "cy"
+      ],
+      "unidades": [
+        "teoria-navegacion"
+      ],
+      "concepto": "Tiempo de navegación",
+      "enunciado": "El tiempo en horas es la distancia en millas dividida entre la velocidad en nudos.",
+      "valor": {
+        "tipo": "formula",
+        "expresion": "t = d / v",
+        "unidades": {
+          "t": "horas",
+          "d": "millas náuticas",
+          "v": "nudos"
+        }
+      },
+      "fuente": {
+        "organismo": "Ministerio de Industria, Turismo y Comercio",
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "referencia": "Fórmula deducida de las definiciones de nudo y milla náutica del anexo",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "pagina": "Anexo",
+        "fechaPublicacion": "2010-01-21"
+      },
+      "evidencia": "1 M = 1852 m ; 1 kn = (1852/3600) m/s ; un nudo recorre una milla náutica en una hora",
+      "fechaConsulta": "2026-12-10",
+      "fechaRevision": "2026-12-10",
+      "territorio": "España",
+      "jurisdiccion": "estatal",
+      "estadoVerificacion": "comprobado",
+      "riesgo": "bajo",
+      "origen": "formula",
+      "dependeDe": [
+        "distancia-velocidad-tiempo"
+      ],
+      "huellaDocumento": "1012f34d28f2a4d2f48658b2"
+    },
+    {
+      "id": "velocidad-media",
+      "titulaciones": [
+        "per",
+        "py"
+      ],
+      "unidades": [
+        "teoria-navegacion"
+      ],
+      "concepto": "Velocidad media",
+      "enunciado": "La velocidad media en nudos es la distancia total en millas dividida entre el tiempo total en horas.",
+      "valor": {
+        "tipo": "formula",
+        "expresion": "v = d / t"
+      },
+      "fuente": {
+        "organismo": "Ministerio de Industria, Turismo y Comercio",
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "referencia": "Fórmula deducida de las definiciones de nudo y milla náutica del anexo",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "pagina": "Anexo",
+        "fechaPublicacion": "2010-01-21"
+      },
+      "evidencia": "1 M = 1852 m ; 1 kn = (1852/3600) m/s ; un nudo recorre una milla náutica en una hora",
+      "fechaConsulta": "2026-12-10",
+      "fechaRevision": "2026-12-10",
+      "territorio": "España",
+      "jurisdiccion": "estatal",
+      "estadoVerificacion": "comprobado",
+      "riesgo": "bajo",
+      "origen": "formula",
+      "dependeDe": [
+        "distancia-velocidad-tiempo"
+      ],
+      "huellaDocumento": "1012f34d28f2a4d2f48658b2"
+    },
+    {
+      "id": "conversion-horas-minutos",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py",
+        "cy"
+      ],
+      "unidades": [
+        "teoria-navegacion"
+      ],
+      "concepto": "Conversión de horas a minutos",
+      "enunciado": "Una hora equivale a 60 minutos; un cuarto de hora son 15 minutos.",
+      "valor": {
+        "tipo": "numero",
+        "magnitud": "tiempo",
+        "valor": 60,
+        "unidad": "min"
+      },
+      "fuente": {
+        "organismo": "Ministerio de Industria, Turismo y Comercio",
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "referencia": "Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "pagina": "Anexo",
+        "fechaPublicacion": "2010-01-21"
+      },
+      "evidencia": "1 h = 60 min; el anexo usa el segundo como unidad básica de tiempo del SI",
+      "fechaConsulta": "2026-12-10",
+      "fechaRevision": "2026-12-10",
+      "territorio": "España",
+      "jurisdiccion": "estatal",
+      "estadoVerificacion": "comprobado",
+      "riesgo": "bajo",
+      "origen": "definicion",
+      "huellaDocumento": "9dd44c1aa726dd22b53d90de"
+    },
+    {
+      "id": "ripa-vuelta-encontrada",
+      "titulaciones": [
+        "pnb",
+        "per"
+      ],
+      "unidades": [
+        "ripa"
+      ],
+      "concepto": "Vuelta encontrada",
+      "enunciado": "En situación de vuelta encontrada, cada buque de propulsión mecánica cae a estribor para pasar por la banda de babor del otro.",
+      "valor": {
+        "tipo": "regla",
+        "regla": "14",
+        "apartado": "a"
+      },
+      "fuente": {
+        "organismo": "Ministerio de Asuntos Exteriores",
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para prevenir los abordajes, hecho en Londres el 20 de octubre de 1972",
+        "referencia": "Regla 14, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "pagina": "Regla 14",
+        "fechaPublicacion": "1977-07-09"
+      },
+      "evidencia": "Cuando dos buques de propulsión mecánica naveguen de vuelta encontrada a rumbos opuestos o casi opuestos, con riesgo de abordaje, cada uno de ellos caerá a estribor de forma que pase por la banda de babor del otro.",
+      "fechaConsulta": "2026-12-10",
+      "fechaRevision": "2026-12-10",
+      "vigenciaDesde": "1977-07-15",
+      "territorio": "España",
+      "jurisdiccion": "internacional",
+      "estadoVerificacion": "comprobado",
+      "riesgo": "alto",
+      "origen": "norma",
+      "huellaDocumento": "54ebdf96c19c8b5779077275"
+    }
+  ]
+}

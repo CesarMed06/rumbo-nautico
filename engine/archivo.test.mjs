@@ -91,6 +91,42 @@ describe('archivo nacional', () => {
     expect(archivo.documentos.filter((documento) => documento.estado === 'rectificado')).toHaveLength(2)
   })
 
+  it('no marca rectificado si la corrección no está verificada', () => {
+    const archivo = construirArchivo(
+      estadoCon([
+        doc('https://cdn.transportes.gob.es/2026/04/PER_modelo_A.pdf'),
+        doc('https://cdn.transportes.gob.es/2026/04/SOL_PER_modelo_A.pdf', { tipo: 'plantilla' }),
+        doc('https://cdn.transportes.gob.es/2026/04/modificacion_plantilla_PER_modelo_A.pdf', {
+          tipo: 'correccion',
+          estado: 'detectado',
+          paginas: null,
+          huella: null,
+        }),
+      ]),
+      REGISTRO
+    )
+    expect(archivo.parejas[0].rectificada).toBe(false)
+    expect(archivo.parejas[0].rectificacionPendiente).toBe(true)
+    const plantilla = archivo.documentos.find((documento) => documento.tipo === 'plantilla')
+    expect(plantilla.estado).toBe('verificado-contenido')
+    expect(plantilla.estadoRevision).toBe('emparejado')
+    expect(archivo.resumen.rectificadas).toBe(0)
+  })
+
+  it('separa verificación, disponibilidad y publicación', () => {
+    const archivo = construirArchivo(
+      estadoCon([doc('https://cdn.transportes.gob.es/2026/04/PER_modelo_A.pdf')]),
+      REGISTRO
+    )
+    expect(archivo.documentos[0]).toMatchObject({
+      estadoDisponibilidad: 'disponible',
+      estadoVerificacion: 'contenido',
+      estadoRevision: 'pendiente',
+      estadoPublicacion: 'publicable',
+      version: 1,
+    })
+  })
+
   it('no empareja titulaciones distintas', () => {
     const parejas = emparejarDocumentos([
       { url: 'https://cdn.gob.es/2026/04/PER_modelo_A.pdf', tipo: 'cuestionario', estado: 'verificado' },

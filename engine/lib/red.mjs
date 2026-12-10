@@ -90,6 +90,8 @@ export async function descargar(
         tipo: tipoContenido,
         estado: respuesta.status,
         urlFinal: respuesta.url || url,
+        etag: respuesta.headers.get('etag'),
+        ultimaModificacion: respuesta.headers.get('last-modified'),
       }
     } catch (error) {
       // Un error de red o de tiempo de espera sí se reintenta.

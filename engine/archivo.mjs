@@ -66,13 +66,17 @@ function idDocumento(url) {
 function documentoDelArchivo(documento, fuente, ahora) {
   const estado = estadoDocumental(documento)
   const oficial = esDominioOficial(documento.url)
+  const disponible = estado !== 'inaccesible' && estado !== 'desaparecido'
+  const verificado = estado === 'verificado-contenido'
   const motivos = []
   if (!oficial) motivos.push('El dominio no está en la lista de organismos oficiales.')
   if (estado === 'inaccesible') motivos.push('El documento no se ha podido descargar.')
   if (estado === 'desaparecido') motivos.push('El documento ya no aparece en su portal.')
   if (estado === 'detectado') motivos.push('Solo hay un enlace: falta descargar y comprobar el PDF.')
   if (!documento.huella) motivos.push('No hay huella del contenido.')
+  if (!verificado && disponible) motivos.push('El contenido del PDF no está verificado.')
 
+  const publicable = oficial && disponible && verificado
   return {
     id: idDocumento(documento.url),
     url: documento.url,
@@ -84,6 +88,15 @@ function documentoDelArchivo(documento, fuente, ahora) {
     anio: documento.anio,
     modulo: documento.modulo,
     estado,
+    // Estados separados: disponibilidad, verificación, revisión y publicación.
+    estadoDisponibilidad: disponible ? 'disponible' : estado,
+    estadoVerificacion: verificado ? 'contenido' : estado === 'verificado-metadatos' ? 'metadatos' : 'sin-verificar',
+    estadoRevision: 'pendiente',
+    estadoPublicacion: publicable ? 'publicable' : 'no-publicable',
+    version: documento.version ?? (documento.huella ? 1 : 0),
+    versiones: documento.versiones ?? [],
+    cambios: documento.cambios ?? [],
+    reemplazado: documento.reemplazado === true,
     paginas: documento.paginas ?? null,
     bytes: documento.bytes ?? null,
     huella: documento.huella ?? null,
@@ -93,7 +106,7 @@ function documentoDelArchivo(documento, fuente, ahora) {
     error: documento.error ?? null,
     parejaId: null,
     incidencias: [],
-    publicable: estado !== 'inaccesible' && estado !== 'desaparecido' && estado !== 'detectado' && oficial,
+    publicable,
     motivos,
     actualizado: ahora,
   }
@@ -124,7 +137,13 @@ export function emparejarDocumentos(documentos) {
     )
     const confianza =
       verificados.length === 1 + plantillas.length + correcciones.length ? 'alta' : 'media'
-    const rectificada = correcciones.length > 0
+    // Una corrección solo acredita rectificación si los tres documentos están
+    // verificados por contenido. Un enlace o una plantilla sin PDF no basta.
+    const rectificada =
+      correcciones.length > 0 &&
+      cuestionario.estado === 'verificado-contenido' &&
+      plantillas.every((documento) => documento.estado === 'verificado-contenido') &&
+      correcciones.every((documento) => documento.estado === 'verificado-contenido')
 
     const pareja = {
       clave,
@@ -133,17 +152,37 @@ export function emparejarDocumentos(documentos) {
       correccionIds: correcciones.map((documento) => documento.id),
       confianza,
       rectificada,
+      rectificacionPendiente: correcciones.length > 0 && !rectificada,
+      motivo: rectificada
+        ? 'Corrección oficial verificada.'
+        : correcciones.length > 0
+          ? 'Hay corrección, pero falta verificar el PDF.'
+          : '',
     }
     parejas.push(pareja)
 
     cuestionario.parejaId = plantillas[0].id
+    cuestionario.estadoRevision = 'emparejado'
     for (const plantilla of plantillas) {
       plantilla.parejaId = cuestionario.id
-      if (rectificada) plantilla.estado = 'rectificado'
+      plantilla.estadoRevision = 'emparejado'
     }
     for (const correccion of correcciones) {
       correccion.parejaId = cuestionario.id
-      correccion.estado = 'rectificado'
+      correccion.estadoRevision = 'emparejado'
+    }
+
+    if (rectificada) {
+      for (const documento of [...plantillas, ...correcciones]) {
+        documento.estadoRevision = 'rectificado'
+        documento.estado = 'rectificado'
+        documento.estadoPublicacion = 'publicable'
+        documento.motivos = documento.motivos.filter((motivo) => !/contenido del PDF/.test(motivo))
+      }
+    } else if (correcciones.length > 0) {
+      for (const documento of [...plantillas, ...correcciones]) {
+        documento.rectificacionPendiente = true
+      }
     }
   }
 
@@ -184,6 +223,8 @@ export function construirArchivo(estado, registro, { ahora = new Date().toISOStr
       publicables: documentos.filter((documento) => documento.publicable).length,
       parejas: parejas.length,
       rectificadas: parejas.filter((pareja) => pareja.rectificada).length,
+      rectificacionesPendientes: parejas.filter((pareja) => pareja.rectificacionPendiente).length,
+      reemplazados: documentos.filter((documento) => documento.reemplazado).length,
       porEstado,
       porTipo,
       porTitulacion,

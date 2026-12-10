@@ -82,7 +82,42 @@ function documentoBase(doc, anterior, ahora) {
     detectado: anterior?.detectado ?? ahora,
     comprobado: anterior?.comprobado ?? null,
     error: anterior?.error ?? null,
+    version: anterior?.version ?? (anterior?.huella ? 1 : 0),
+    versiones: anterior?.versiones ?? [],
+    cambios: anterior?.cambios ?? [],
+    reemplazado: false,
+    etag: anterior?.etag ?? null,
+    ultimaModificacion: anterior?.ultimaModificacion ?? null,
   }
+}
+
+// Guarda la versión anterior antes de sustituirla. Así un PDF reemplazado en
+// la misma URL deja rastro y se puede comparar o recuperar.
+function registrarVersion(documento, anterior, nuevaHuella, ahora) {
+  if (!anterior?.huella) {
+    documento.version = Math.max(1, documento.version)
+    return
+  }
+  if (anterior.huella === nuevaHuella) {
+    documento.version = Math.max(1, anterior.version ?? 1)
+    return
+  }
+  documento.version = Math.max(1, anterior.version ?? 1) + 1
+  documento.reemplazado = true
+  documento.versiones = [
+    ...(anterior.versiones ?? []),
+    {
+      version: anterior.version ?? 1,
+      huella: anterior.huella,
+      bytes: anterior.bytes ?? null,
+      paginas: anterior.paginas ?? null,
+      comprobado: anterior.comprobado ?? null,
+    },
+  ].slice(-5)
+  documento.cambios = [
+    ...(anterior.cambios ?? []),
+    { fecha: ahora, huellaAnterior: anterior.huella, huellaNueva: nuevaHuella },
+  ].slice(-10)
 }
 
 // Investiga una sola fuente. Devuelve el resultado sin modificar el estado:
@@ -189,31 +224,37 @@ export async function investigarFuente(
     if (!previos.has(finales[i].url)) nuevos.push(finales[i])
   }
 
-  // Primero los cuestionarios recientes y las plantillas: son los documentos
-  // que alimentan el archivo y el análisis. Los avisos y trámites esperan.
+  // Primero los cuestionarios recientes y las plantillas. Después, los ya
+  // conocidos con comprobación más antigua: se revalidan por contenido aunque
+  // la URL y las cabeceras no cambien.
   const prioridad = { cuestionario: 0, plantilla: 1, correccion: 2, anulacion: 3 }
   const colaDescargas = finales
     .map((documento, indice) => ({ documento, doc: documentos[indice] }))
-    .filter(
-      ({ documento, doc }) =>
-        doc.relevante &&
-        (!previos.has(documento.url) || documento.estado === 'detectado')
-    )
+    .filter(({ doc }) => doc.relevante)
     .sort((a, b) => {
-      const tipo = (prioridad[a.doc.tipo] ?? 9) - (prioridad[b.doc.tipo] ?? 9)
-      if (tipo !== 0) return tipo
-      return (b.doc.anio ?? 0) - (a.doc.anio ?? 0)
+      const nuevoA = previos.has(a.documento.url) ? 1 : 0
+      const nuevoB = previos.has(b.documento.url) ? 1 : 0
+      if (nuevoA !== nuevoB) return nuevoA - nuevoB
+      if (nuevoA === 0) {
+        const tipo = (prioridad[a.doc.tipo] ?? 9) - (prioridad[b.doc.tipo] ?? 9)
+        if (tipo !== 0) return tipo
+        return (b.doc.anio ?? 0) - (a.doc.anio ?? 0)
+      }
+      return String(a.documento.comprobado ?? '').localeCompare(String(b.documento.comprobado ?? ''))
     })
 
   for (const { documento } of colaDescargas) {
     if (descargasRestantes <= 0) break
     descargasRestantes -= 1
+    const anteriorDescarga = previos.get(documento.url)
 
     try {
       const binario = await descargar(documento.url, { fetchImpl, dormir, tipo: 'binario' })
+      const nuevaHuella = huella(Buffer.from(binario.bytes), 24)
       documento.bytes = binario.bytes.byteLength
-      documento.huella = huella(Buffer.from(binario.bytes), 24)
       documento.comprobado = ahora
+      documento.etag = binario.etag ?? null
+      documento.ultimaModificacion = binario.ultimaModificacion ?? null
       try {
         const resumen = resumirPdf(binario.bytes)
         documento.paginas = resumen.paginas
@@ -223,10 +264,14 @@ export async function investigarFuente(
         documento.estado = 'descargado'
         documento.error = `PDF ilegible: ${error instanceof Error ? error.message : String(error)}`
       }
+      registrarVersion(documento, anteriorDescarga, nuevaHuella, ahora)
+      documento.huella = nuevaHuella
     } catch (error) {
-      documento.estado = 'inaccesible'
+      // Un fallo no borra la versión válida anterior ni su huella.
+      documento.estado = anteriorDescarga?.estado && anteriorDescarga.estado !== 'detectado' ? anteriorDescarga.estado : 'inaccesible'
       documento.error = error instanceof Error ? error.message : String(error)
-      documento.comprobado = ahora
+      documento.ultimoIntento = ahora
+      documento.comprobado = anteriorDescarga?.comprobado ?? null
     }
   }
 

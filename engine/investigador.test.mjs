@@ -213,4 +213,32 @@ describe('investigador', () => {
     expect(resumen.documentos).toBe(3)
     expect(resumen.ultimaEjecucion).toBe('2026-12-10T08:00:00.000Z')
   })
+
+  it('detecta un PDF sustituido en la misma URL y conserva la versión anterior', async () => {
+    const primero = await investigarFuente(FUENTE, null, {
+      fetchImpl: fetchDoble({ [FUENTE.url]: PAGINA }, { 'https://www.transportes.gob.es/2026/enunciados_examenes_abril_2026.pdf': pdf() }),
+      dormir: async () => {},
+    })
+    const url = 'https://www.transportes.gob.es/2026/enunciados_examenes_abril_2026.pdf'
+    const nuevo = (() => {
+      const contenido = deflateSync(Buffer.from('BT (Version dos del examen) Tj ET', 'latin1'))
+      return Buffer.concat([
+        Buffer.from('%PDF-1.4\n1 0 obj\n<< /Type /Page >>\nendobj\n2 0 obj\n<< /Length ', 'latin1'),
+        Buffer.from(String(contenido.length)),
+        Buffer.from(' /Filter /FlateDecode >>\nstream\n'),
+        contenido,
+        Buffer.from('\nendstream\nendobj\n%%EOF\n'),
+      ])
+    })()
+    const segunda = await investigarFuente(FUENTE, primero, {
+      fetchImpl: fetchDoble({ [FUENTE.url]: PAGINA }, { [url]: nuevo }),
+      dormir: async () => {},
+    })
+    const documento = segunda.documentos.find((doc) => doc.url === url)
+    expect(documento.reemplazado).toBe(true)
+    expect(documento.version).toBe(2)
+    expect(documento.cambios).toHaveLength(1)
+    expect(documento.versiones[0].huella).toHaveLength(24)
+    expect(documento.huella).not.toBe(primero.documentos.find((doc) => doc.url === url).huella)
+  })
 })

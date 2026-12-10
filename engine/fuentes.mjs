@@ -46,6 +46,11 @@ function listaTexto(valor) {
   return Array.isArray(valor) ? valor.filter((item) => typeof item === 'string' && item.trim()) : []
 }
 
+// Un dominio autorizado es un nombre DNS, sin esquema, ruta ni puerto.
+function dominiosValidos(valor) {
+  return listaTexto(valor).filter((dominio) => /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(dominio))
+}
+
 // Devuelve errores (bloquean la carga) y avisos (no bloquean, pero conviene
 // corregirlos). Un registro con errores no debe usarse en una ejecución.
 export function validarRegistro(datos) {
@@ -113,6 +118,17 @@ export function validarRegistro(datos) {
       }
     }
 
+    for (const dominio of listaTexto(fuente.dominiosPermitidos)) {
+      if (!dominiosValidos([dominio]).length) {
+        fallo('dominiosPermitidos', `Dominio no válido: «${dominio}».`)
+      }
+    }
+    for (const dominio of listaTexto(fuente.dominiosCdn)) {
+      if (!dominiosValidos([dominio]).length) {
+        fallo('dominiosCdn', `CDN no válida: «${dominio}».`)
+      }
+    }
+
     const categorias = listaTexto(fuente.categorias)
     if (categorias.length === 0) {
       fallo('categorias', 'Indica al menos una categoría de información.')
@@ -176,6 +192,8 @@ export function normalizarFuente(fuente) {
     ultimoCambio: fuente.ultimoCambio ?? null,
     huella: fuente.huella ?? null,
     analisisTexto: fuente.analisisTexto === true,
+    dominiosPermitidos: dominiosValidos(fuente.dominiosPermitidos).map((dominio) => dominio.toLowerCase()),
+    dominiosCdn: dominiosValidos(fuente.dominiosCdn).map((dominio) => dominio.toLowerCase()),
     notas: textoLimpio(fuente.notas),
   }
 }

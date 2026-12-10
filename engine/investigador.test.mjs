@@ -12,6 +12,7 @@ const FUENTE = {
   id: 'dgmm-examenes',
   url: 'https://www.transportes.gob.es/examenes',
   analisisTexto: false,
+  dominiosCdn: ['cdn.gob.es'],
 }
 
 function pdf() {

@@ -25,6 +25,29 @@ const MAXIMO_EJECUCIONES = 60
 const MAXIMO_DOCUMENTOS_POR_FUENTE = 400
 const MAXIMO_COLA = 500
 
+function hostDe(url) {
+  try {
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, '')
+  } catch {
+    return ''
+  }
+}
+
+/**
+ * Lista blanca de la fuente. Si no se ha declarado una lista propia, se
+ * autoriza el host de la fuente y sus URL alternativas. Los CDN externos solo
+ * entran si la fuente los declara de forma expresa.
+ */
+export function politicaDeFuente(fuente) {
+  const propios = [hostDe(fuente.url), ...(fuente.urlsAlternativas ?? []).map(hostDe)].filter(Boolean)
+  const permitidos = fuente.dominiosPermitidos?.length ? fuente.dominiosPermitidos : propios
+  return {
+    permitidos: [...new Set(permitidos)],
+    cdn: [...new Set(fuente.dominiosCdn ?? [])],
+    permitirHttp: false,
+  }
+}
+
 export function estadoVacio() {
   return {
     version: VERSION_ESTADO,
@@ -144,7 +167,7 @@ function esPaginaCandidata(url, base) {
  * un índice y dejan los PDF en páginas de convocatoria: sin este paso solo se
  * vería el enlace del índice.
  */
-async function paginasDeLaFuente(pagina, { fetchImpl, dormir, maxPaginas }) {
+async function paginasDeLaFuente(pagina, { fetchImpl, dormir, maxPaginas, politica, registrarRechazo }) {
   const paginas = [{ html: pagina.cuerpo, base: pagina.urlFinal }]
   const visitadas = new Set([pagina.urlFinal, pagina.urlFinal.replace(/\/$/, '')])
   const avisos = []
@@ -158,7 +181,7 @@ async function paginasDeLaFuente(pagina, { fetchImpl, dormir, maxPaginas }) {
 
   for (const url of candidatas) {
     try {
-      const subpagina = await descargar(url, { fetchImpl, dormir })
+      const subpagina = await descargar(url, { fetchImpl, dormir, politica, registrarRechazo })
       paginas.push({ html: subpagina.cuerpo, base: subpagina.urlFinal })
       visitadas.add(url)
       visitadas.add(subpagina.urlFinal)
@@ -185,19 +208,29 @@ export async function investigarFuente(
     ahora = new Date().toISOString(),
   } = {}
 ) {
+  const politica = politicaDeFuente(fuente)
+  const rechazos = []
+  const registrarRechazo = (rechazo) => rechazos.push(rechazo)
   let pagina
   try {
-    pagina = await descargar(fuente.url, { fetchImpl, dormir })
+    pagina = await descargar(fuente.url, { fetchImpl, dormir, politica, registrarRechazo })
   } catch (error) {
     return {
       fuenteId: fuente.id,
       ok: false,
       error: error instanceof Error ? error.message : String(error),
       estado: anterior?.estado === 'desaparecido' ? 'desaparecido' : 'inaccesible',
+      rechazos,
     }
   }
 
-  const internas = await paginasDeLaFuente(pagina, { fetchImpl, dormir, maxPaginas })
+  const internas = await paginasDeLaFuente(pagina, {
+    fetchImpl,
+    dormir,
+    maxPaginas,
+    politica,
+    registrarRechazo,
+  })
   const documentosPorUrl = new Map()
   let hashFuente = ''
   let titulo = ''
@@ -249,7 +282,13 @@ export async function investigarFuente(
     const anteriorDescarga = previos.get(documento.url)
 
     try {
-      const binario = await descargar(documento.url, { fetchImpl, dormir, tipo: 'binario' })
+      const binario = await descargar(documento.url, {
+        fetchImpl,
+        dormir,
+        tipo: 'binario',
+        politica,
+        registrarRechazo,
+      })
       const nuevaHuella = huella(Buffer.from(binario.bytes), 24)
       documento.bytes = binario.bytes.byteLength
       documento.comprobado = ahora
@@ -296,6 +335,7 @@ export async function investigarFuente(
     desaparecidos,
     paginas: internas.paginas.length,
     avisosPaginas: internas.avisos,
+    rechazos,
     cambio: Boolean(anterior && anterior.hash !== hash),
   }
 }
@@ -395,6 +435,10 @@ export async function ejecutarInvestigacion(
     ].slice(0, MAXIMO_COLA),
   }
 
+  const rechazos = resultados.flatMap((resultado) =>
+    (resultado.rechazos ?? []).map((rechazo) => ({ fuenteId: resultado.fuenteId, ...rechazo }))
+  )
+
   const ejecucion = {
     inicio: ahora,
     fin: new Date().toISOString(),
@@ -403,6 +447,7 @@ export async function ejecutarInvestigacion(
     errores: resultados.filter((resultado) => !resultado.ok).length,
     documentosNuevos: nuevos.length,
     desaparecidos: resultados.reduce((suma, resultado) => suma + (resultado.desaparecidos?.length ?? 0), 0),
+    rechazos: rechazos.length,
     modo: descargarDocumentos ? 'completo' : 'solo-metadatos',
   }
   nuevoEstado.ejecuciones = [ejecucion, ...nuevoEstado.ejecuciones].slice(0, MAXIMO_EJECUCIONES)
@@ -411,11 +456,11 @@ export async function ejecutarInvestigacion(
     estado: nuevoEstado,
     cola: colaFinal,
     resultados,
-    informe: generarInforme(resultados, ejecucion, ahora),
+    informe: generarInforme(resultados, ejecucion, ahora, rechazos),
   }
 }
 
-export function generarInforme(resultados, ejecucion, ahora) {
+export function generarInforme(resultados, ejecucion, ahora, rechazos = []) {
   const errores = resultados.filter((resultado) => !resultado.ok)
   const nuevos = resultados.flatMap((resultado) =>
     (resultado.nuevos ?? []).map((documento) => ({ ...documento, fuenteId: resultado.fuenteId }))
@@ -446,6 +491,14 @@ export function generarInforme(resultados, ejecucion, ahora) {
     lineas.push('## Documentos que ya no aparecen')
     for (const documento of desaparecidos) {
       lineas.push(`- **${documento.fuenteId}** · ${documento.titulo ?? documento.url}. ${documento.url}`)
+    }
+    lineas.push('')
+  }
+
+  if (rechazos.length > 0) {
+    lineas.push('## Descargas rechazadas por seguridad')
+    for (const rechazo of rechazos) {
+      lineas.push(`- **${rechazo.fuenteId}**: ${rechazo.motivo}. ${rechazo.url}`)
     }
     lineas.push('')
   }

@@ -11,7 +11,7 @@
 //   node scripts/motor.mjs estado
 //   node scripts/motor.mjs todo
 import { execFile } from 'node:child_process'
-import { readdir, readFile } from 'node:fs/promises'
+import { copyFile, mkdir, readdir, readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
@@ -35,6 +35,7 @@ import {
   ruta,
 } from '../engine/lib/archivos.mjs'
 import { extraerTextoPdf } from '../engine/lib/pdf.mjs'
+import { elegirEstado, ejecucionValida, prepararEstado } from '../engine/lib/cache-estado.mjs'
 import { descargar } from '../engine/lib/red.mjs'
 import {
   aplicarPublicacion,
@@ -507,11 +508,23 @@ async function comandoPanel() {
 async function comandoTodo() {
   const inicio = new Date()
   const fases = []
+  const estadoPrevio = await leerJson('normativa/motor-estado.json', null)
+  const colaPrevia = await leerJson('revision/motor/documentos.json', null)
+  await mkdir(ruta('.motor'), { recursive: true })
+  if (estadoPrevio) await copyFile(ruta('normativa/motor-estado.json'), ruta('.motor/estado-antes.json'))
+  if (colaPrevia) await copyFile(ruta('revision/motor/documentos.json'), ruta('.motor/cola-antes.json'))
+
   const ejecutarFase = async (nombre, tarea) => {
     const desde = Date.now()
     try {
       await tarea()
       fases.push({ fase: nombre, estado: 'correcta', ms: Date.now() - desde })
+      await escribirJson(`revision/motor/ejecuciones/${inicio.toISOString().slice(0, 16).replace(/[:T]/g, '-')}.json`, {
+        version: 1,
+        inicio: inicio.toISOString(),
+        estado: 'en-curso',
+        fases,
+      })
     } catch (error) {
       fases.push({
         fase: nombre,
@@ -546,8 +559,29 @@ async function comandoTodo() {
         '',
       ].join('\n')
     )
+    await escribirJson('revision/motor/ultima-ejecucion.json', {
+      version: 1,
+      inicio: inicio.toISOString(),
+      fin: new Date().toISOString(),
+      estado: 'correcta',
+      publicacion: 'desactivada',
+      fases,
+    })
     console.log(`Pipeline completo en ${Date.now() - inicio.getTime()} ms. Sin publicación automática.`)
   } catch (error) {
+    // Una pasada fallida no puede dejar un estado nuevo como si fuera válido:
+    // se recupera el estado anterior y se anota el fallo.
+    if (estadoPrevio) await copyFile(ruta('.motor/estado-antes.json'), ruta('normativa/motor-estado.json')).catch(() => {})
+    if (colaPrevia) await copyFile(ruta('.motor/cola-antes.json'), ruta('revision/motor/documentos.json')).catch(() => {})
+    await escribirJson('revision/motor/ultima-ejecucion.json', {
+      version: 1,
+      inicio: inicio.toISOString(),
+      fin: new Date().toISOString(),
+      estado: 'fallida',
+      publicacion: 'desactivada',
+      error: error instanceof Error ? error.message : String(error),
+      fases,
+    }).catch(() => {})
     await escribirTexto(
       'revision/motor/informe-general.md',
       [
@@ -568,8 +602,25 @@ async function comandoTodo() {
   }
 }
 
+// Compara el estado del repositorio con el que ha restaurado la caché de
+// Actions. Un estado restaurado más antiguo no puede pisar uno más reciente.
+async function comandoEstadoCache() {
+  const repositorio = await leerJson('.motor/estado-repositorio.json', null)
+  const restaurado = await leerJson('normativa/motor-estado.json', null)
+  // Una caché cuya última ejecución falló no se usa como estado válido.
+  const cache = restaurado && ejecucionValida(restaurado.ejecuciones?.[0]) ? restaurado : null
+  const eleccion = elegirEstado({ repositorio, cache })
+  if (!eleccion.estado) {
+    console.log(`Caché descartada: ${eleccion.motivo}.`)
+    return
+  }
+  await escribirJson('normativa/motor-estado.json', prepararEstado(eleccion.estado))
+  console.log(`Estado elegido: ${eleccion.origen}. ${eleccion.motivo}.`)
+}
+
 const comandos = {
   fuentes: comandoFuentes,
+  'estado-cache': comandoEstadoCache,
   investigar: comandoInvestigar,
   archivo: comandoArchivo,
   analizar: comandoAnalizar,

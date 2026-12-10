@@ -28,6 +28,11 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      - name: Guardar el estado del repositorio antes de la caché
+        run: |
+          mkdir -p .motor
+          cp normativa/motor-estado.json .motor/estado-repositorio.json || true
+
       - name: Recuperar el estado de la última pasada
         uses: actions/cache@v4
         with:
@@ -37,6 +42,9 @@ jobs:
           key: motor-estado-${{ github.run_id }}
           restore-keys: |
             motor-estado-
+
+      - name: Comprobar que la caché no retrocede el estado
+        run: node scripts/motor.mjs estado-cache
 
       - name: Investigar y analizar
         run: npm run motor
@@ -56,3 +64,7 @@ jobs:
             normativa/archivo-nacional.json
             analisis/
           if-no-files-found: ignore
+
+      - name: Avisar si la pasada falló
+        if: failure()
+        run: echo 'La pasada ha fallado. El estado anterior se conserva y no se guarda como válido.'

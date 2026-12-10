@@ -2,9 +2,28 @@
 // - Vía automática: solo preguntas aprobadas por el auditor y con tarjeta
 //   revisada. Cambios pequeños, reversibles y con historial.
 // - Cuarentena: todo lo demás no se publica nunca.
+// La comprobación vive dentro de aplicarPublicacion: cualquier módulo que llame
+// a esta función vuelve a auditar y no puede saltarse la cuarentena.
+import { auditarPregunta } from './auditor.mjs'
 import { huella } from './lib/archivos.mjs'
 
 export const MAXIMO_PUBLICADAS = 400
+
+export class ErrorPublicacion extends Error {
+  constructor(mensaje, rechazadas = []) {
+    super(mensaje)
+    this.name = 'ErrorPublicacion'
+    this.rechazadas = rechazadas
+  }
+}
+
+function estaEnCuarentena(pregunta) {
+  return (
+    pregunta?.estado === 'cuarentena' ||
+    pregunta?.estadoAuditoria === 'cuarentena' ||
+    pregunta?.auditoria?.aprobada === false
+  )
+}
 
 export function datosVacios() {
   return { version: 1, actualizado: null, preguntas: [] }
@@ -23,6 +42,10 @@ export function planificarPublicacion({ auditoria, publicadas = [], maximo = MAX
   for (const pregunta of auditoria.aprobadas) {
     if (idsPublicados.has(pregunta.id)) {
       omitidas.push({ id: pregunta.id, motivo: 'ya publicada' })
+      continue
+    }
+    if (estaEnCuarentena(pregunta)) {
+      omitidas.push({ id: pregunta.id, motivo: 'cuarentena' })
       continue
     }
     if (aprobadas.length + publicadas.length >= maximo) {
@@ -51,21 +74,51 @@ export function planificarPublicacion({ auditoria, publicadas = [], maximo = MAX
   }
 }
 
-export function aplicarPublicacion(datos, aprobadas, { ahora = new Date().toISOString(), maximo = MAXIMO_PUBLICADAS } = {}) {
-  const existentes = datos?.preguntas ?? []
-  const ids = new Set(existentes.map((pregunta) => pregunta.id))
-  const nuevas = aprobadas.filter((pregunta) => !ids.has(pregunta.id))
-  if (nuevas.length === 0) {
-    return { datos: { ...datosVacios(), ...datos, preguntas: existentes }, operacion: null }
+export function aplicarPublicacion(
+  datos,
+  aprobadas,
+  { ahora = new Date().toISOString(), maximo = MAXIMO_PUBLICADAS, mapa = null, existentes = [] } = {}
+) {
+  if (!mapa || !Array.isArray(mapa.unidades)) {
+    throw new ErrorPublicacion('Publicación rechazada: falta el mapa para volver a auditar.')
+  }
+  const yaPublicadas = datos?.preguntas ?? []
+  const ids = new Set(yaPublicadas.map((pregunta) => pregunta.id))
+  const contra = [...yaPublicadas, ...existentes]
+  const rechazadas = []
+  for (const pregunta of aprobadas) {
+    // Una pregunta ya publicada no se vuelve a auditar contra sí misma.
+    if (ids.has(pregunta.id)) continue
+    if (estaEnCuarentena(pregunta)) {
+      rechazadas.push({ id: pregunta?.id ?? '(sin id)', errores: ['cuarentena: la pregunta está bloqueada.'] })
+      continue
+    }
+    const informe = auditarPregunta(pregunta, { existentes: contra, mapa })
+    if (!informe.aprobada) {
+      rechazadas.push({ id: pregunta?.id ?? '(sin id)', errores: informe.errores })
+      continue
+    }
+    contra.push(pregunta)
+  }
+  if (rechazadas.length > 0) {
+    throw new ErrorPublicacion(
+      `Publicación rechazada: ${rechazadas.length} pregunta(s) no superan la auditoría.`,
+      rechazadas
+    )
   }
 
-  const preguntas = [...existentes, ...nuevas].slice(-maximo)
+  const nuevas = aprobadas.filter((pregunta) => !ids.has(pregunta.id))
+  if (nuevas.length === 0) {
+    return { datos: { ...datosVacios(), ...datos, preguntas: yaPublicadas }, operacion: null }
+  }
+
+  const preguntas = [...yaPublicadas, ...nuevas].slice(-maximo)
   const operacion = {
     id: `op-${ahora.replace(/[^0-9]/g, '').slice(0, 14)}`,
     fecha: ahora,
     tipo: 'publicacion',
     ids: nuevas.map((pregunta) => pregunta.id),
-    antes: { total: existentes.length, huella: huella(JSON.stringify(existentes)) },
+    antes: { total: yaPublicadas.length, huella: huella(JSON.stringify(yaPublicadas)) },
     despues: { total: preguntas.length, huella: huella(JSON.stringify(preguntas)) },
     motivo: 'Preguntas originales con tarjeta revisada que han superado el auditor.',
   }

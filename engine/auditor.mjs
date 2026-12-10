@@ -103,10 +103,38 @@ function recalcular(pregunta, tarjeta, errores) {
   }
 }
 
-export function auditarPregunta(pregunta, { existentes = [], tarjeta = null, mapa = null } = {}) {
+function mesesDesde(fecha, hoy) {
+  const desde = new Date(`${String(fecha).slice(0, 10)}T00:00:00Z`)
+  if (Number.isNaN(desde.getTime())) return null
+  return Math.max(0, Math.floor((new Date(hoy).getTime() - desde.getTime()) / (30.44 * 86_400_000)))
+}
+
+function vigencia(pregunta, errores, hoy) {
+  const maxima = 24
+  const meses = mesesDesde(pregunta.fechaComprobacion ?? '', hoy)
+  if (meses === null) {
+    errores.push('vigencia: falta la fecha de comprobación de la fuente.')
+    return
+  }
+  if (meses > maxima) {
+    errores.push(`vigencia: la fuente se comprobó hace ${meses} meses (máximo ${maxima}).`)
+  }
+  if (pregunta.vigenciaHasta) {
+    const fin = new Date(`${String(pregunta.vigenciaHasta).slice(0, 10)}T00:00:00Z`)
+    if (!Number.isNaN(fin.getTime()) && fin.getTime() < new Date(hoy).getTime()) {
+      errores.push('vigencia: la norma citada está fuera de vigencia.')
+    }
+  }
+}
+
+export function auditarPregunta(
+  pregunta,
+  { existentes = [], tarjeta = null, mapa = null, hoy = new Date().toISOString().slice(0, 10) } = {}
+) {
   const errores = []
   const avisos = []
   estructura(pregunta, errores, avisos)
+  vigencia(pregunta, errores, hoy)
 
   if (!esTexto(pregunta.fuente, 10)) {
     // Ya se ha anotado en la estructura.
@@ -158,6 +186,7 @@ export function auditarPregunta(pregunta, { existentes = [], tarjeta = null, map
       recalculada: !errores.some((error) => error.startsWith('recalculo:')),
       sinDuplicado: !errores.some((error) => error.startsWith('duplicado:')),
       conocimientoRevisado: !errores.some((error) => error.startsWith('cuarentena:')),
+      vigente: !errores.some((error) => error.startsWith('vigencia:')),
     },
   }
 }

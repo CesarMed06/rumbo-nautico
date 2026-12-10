@@ -35,6 +35,14 @@ describe('auditor', () => {
     expect(informe.errores.some((error) => error.startsWith('recalculo:'))).toBe(true)
   })
 
+  it('rechaza una fuente caducada', () => {
+    const pregunta = preguntaDe('distancia-velocidad-tiempo')
+    const antigua = auditarPregunta({ ...pregunta, fechaComprobacion: '2015-01-01' }, { mapa: MAPA })
+    expect(antigua.errores.some((error) => error.startsWith('vigencia:'))).toBe(true)
+    const fuera = auditarPregunta({ ...pregunta, vigenciaHasta: '2020-01-01' }, { mapa: MAPA })
+    expect(fuera.errores.some((error) => error.includes('fuera de vigencia'))).toBe(true)
+  })
+
   it('detecta un enunciado manipulado y una fuente cambiada', () => {
     const pregunta = preguntaDe('milla-nautica-metros')
     const informe = auditarPregunta({ ...pregunta, enunciado: '¿Cuántos metros hay en una milla?' }, { mapa: MAPA })

@@ -387,5 +387,6 @@ Pasada real del pipeline:
 - Rama `integracion/quinta-etapa`, base `80bfc23`.
 - `main` intacta; sin merge y sin despliegue.
 - Commits de la tanda: ver `git log 80bfc23..HEAD` y el mensaje final.
-- `HEAD` al cerrar: `eec34d2`; CI de la rama en verde (run 49837423976).
+- CI en verde sobre `eec34d2` (run 49837423976); los commits posteriores solo tocan pruebas y
+  documentación.
 - Publicación automática: desactivada.

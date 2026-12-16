@@ -3,15 +3,21 @@
 // Comprueba lo que el auditor antiguo no podía comprobar: que la respuesta
 // coincide con el hecho citado, que la explicación no se contradice con la
 // opción marcada, que no hay ambigüedad ni duplicados semánticos y que la
-// fuente existe en la base de conocimiento.
+// fuente existe en la base de conocimiento. Para los hechos derivados no se
+// exige una cita literal: se comprueban sus dependencias.
 //
 // No se apoya en el generador para recalcular: repite los cálculos por su
-// cuenta. Una segunda revisión de IA puede añadirse después, pero no sustituye
-// estas comprobaciones.
-import { hechoPorId, huellaEvidencia } from './conocimiento-verificado.mjs'
+// cuenta. La revisión de IA es solo un aviso adicional; nunca aprueba sola.
+import {
+  esHechoDerivado,
+  hechoPorId,
+  huellaEvidencia,
+  urlOficialPermitida,
+} from './conocimiento-verificado.mjs'
 
 const ABSOLUTOS = /\b(siempre|nunca|solamente|únicamente|en todos los casos)\b/i
 const COPIA = /https?:\/\/|\bexamen oficial\b|modelo [a-d]\b/i
+const NUMERO = /\d/
 
 function normalizar(texto) {
   return String(texto ?? '')
@@ -45,31 +51,48 @@ function numerosDe(texto) {
   return (String(texto).match(/-?\d+(?:[.,]\d+)?/g) ?? []).map((valor) => Number(valor.replace(',', '.')))
 }
 
-// Cálculo independiente por tipo de hecho. Si no se puede comprobar, la
-// pregunta no se aprueba: mejor cuarentena que una cifra sin verificar.
-function calcularEsperado(pregunta) {
+/**
+ * Cálculo independiente por tipo de hecho. No reutiliza las tablas ni las
+ * plantillas del generador: repite aquí las reglas oficiales. Si no se puede
+ * comprobar, devuelve `null` y la pregunta va a cuarentena.
+ */
+export function calcularEsperado(pregunta) {
   const hechoId = pregunta.hechos?.[0]
   const valores = numerosDe(pregunta.enunciado)
-  if (hechoId === 'milla-nautica-metros' && valores.length >= 1) {
-    return valores[0] * 1852
-  }
-  if (hechoId === 'nudo-milla-por-hora' && valores.length >= 1) {
-    return valores[0] * 1852
-  }
-  if (hechoId === 'distancia-velocidad-tiempo' && valores.length >= 2) {
-    return valores[0] * valores[1]
-  }
+  const texto = normalizar(pregunta.enunciado)
+  if (hechoId === 'milla-nautica-metros' && valores.length >= 1) return valores[0] * 1852
+  if (hechoId === 'nudo-milla-por-hora' && valores.length >= 1) return valores[0] * 1852
+  if (hechoId === 'distancia-velocidad-tiempo' && valores.length >= 2) return valores[0] * valores[1]
   if (hechoId === 'tiempo-distancia-velocidad' && valores.length >= 2) {
     // «a X nudos ... Y millas» → minutos
     return (valores[1] / valores[0]) * 60
   }
-  if (hechoId === 'velocidad-media' && valores.length >= 2) {
-    // «Y millas en X horas» → nudos
-    return valores[0] / valores[1]
+  if (hechoId === 'velocidad-media' && valores.length >= 2) return valores[0] / valores[1]
+  if (hechoId === 'conversion-horas-minutos' && valores.length >= 1) return valores[0] * 60
+  if (hechoId === 'fondeo-longitud-linea' && valores.length >= 1) return valores[0] * 5
+  if (hechoId === 'fondeo-cadena' && valores.length >= 1) return valores[0]
+  if (hechoId === 'seguridad-bengalas' && valores.length >= 1) {
+    const zona = valores[0]
+    const tabla = { 1: 6, 2: 6, 3: 6, 4: 3, 5: 3, 6: 3 }
+    return tabla[zona] ?? null
   }
-  if (hechoId === 'conversion-horas-minutos' && valores.length >= 1) {
-    return valores[0] * 60
+  if (hechoId === 'seguridad-extintores' && valores.length >= 1) {
+    const eslora = valores[0]
+    if (eslora < 10) return 1
+    if (eslora < 15) return 1
+    if (eslora < 20) return 2
+    if (eslora <= 24) return 3
+    return null
   }
+  if (hechoId === 'zonas-navegacion' && valores.length >= 1) {
+    const zona = valores[0]
+    if (texto.includes('abrigo') || texto.includes('playa')) {
+      return { 5: 5, 6: 2 }[zona] ?? null
+    }
+    return { 2: 60, 3: 25, 4: 12 }[zona] ?? null
+  }
+  if (hechoId === 'examen-pnb') return 17
+  if (hechoId === 'radio-vhf-salvamento') return 16
   return null
 }
 
@@ -153,6 +176,45 @@ function comprobarFuente(pregunta, hechos, errores, avisos) {
   if (usados.some((hecho) => hecho.estadoVerificacion === 'contradictorio')) {
     errores.push('fuente: hay una contradicción entre fuentes.')
   }
+  for (const hecho of usados) {
+    if (!hecho.fuente?.url || !urlOficialPermitida(hecho.fuente.url)) {
+      errores.push('fuente: la URL del hecho no pertenece a una fuente oficial autorizada.')
+    }
+    if (hecho.estadoVigencia && hecho.estadoVigencia !== 'vigente') {
+      errores.push('fuente: el hecho citado no está vigente.')
+    }
+    if (esHechoDerivado(hecho)) {
+      const dependencias = Array.isArray(hecho.dependeDe) ? hecho.dependeDe : []
+      if (dependencias.length === 0) {
+        errores.push('fuente: el hecho derivado no declara sus dependencias.')
+      }
+      for (const id of dependencias) {
+        const dependencia = hechoPorId(hechos, id)
+        if (!dependencia) {
+          errores.push(`fuente: la dependencia ${id} no existe en la base.`)
+        } else if (dependencia.estadoVerificacion !== 'comprobado') {
+          errores.push(`fuente: la dependencia ${id} no está comprobada.`)
+        }
+      }
+      if (String(hecho.derivacion ?? '').trim().length < 10) {
+        errores.push('fuente: el hecho derivado no explica su derivación.')
+      }
+      if (String(hecho.evidencia ?? '').trim().length > 0 && !hecho.huellaFragmento) {
+        // Una fórmula derivada no debe llevar una cita literal sin huella.
+        avisos.push('fuente: el hecho derivado incluye texto de evidencia; no es una cita literal.')
+      }
+    } else {
+      if (huellaEvidencia(hecho.evidencia) !== hecho.huellaFragmento) {
+        errores.push('fuente: la evidencia del hecho no coincide con su huella.')
+      }
+      if (!hecho.huellaDocumento || !/^[0-9a-f]{64}$/.test(hecho.huellaDocumento)) {
+        errores.push('fuente: falta la huella del documento oficial.')
+      }
+      if (hecho.metodoExtraccion === 'manual') {
+        errores.push('fuente: un hecho comprobado no puede tener extracción manual.')
+      }
+    }
+  }
   const urls = new Set(usados.map((hecho) => hecho.fuente?.url).filter(Boolean))
   if (!urls.has(pregunta.fuenteUrl)) {
     errores.push('fuente: la URL no coincide con la fuente del hecho citado.')
@@ -160,20 +222,20 @@ function comprobarFuente(pregunta, hechos, errores, avisos) {
   if (usados.every((hecho) => normalizar(pregunta.referencia) !== normalizar(hecho.fuente?.referencia))) {
     avisos.push('fuente: la referencia no coincide literalmente con la del hecho.')
   }
-  if (huellaEvidencia(usados[0]?.evidencia) !== usados[0]?.huellaDocumento) {
-    errores.push('fuente: la evidencia del hecho no coincide con su huella.')
-  }
   return true
 }
 
 function comprobarVigencia(pregunta, hechos, errores, avisos, hoy) {
   const usados = (pregunta.hechos ?? []).map((id) => hechoPorId(hechos, id)).filter(Boolean)
   for (const hecho of usados) {
-    if (hecho.vigenciaDesde && new Date(`${hecho.vigenciaDesde}T00:00:00Z`) > new Date(`${hoy}T00:00:00Z`)) {
+    if (hecho.vigenciaDesde && new Date(`${hecho.vigenciaDesde}T00:00:00Z`) > new Date(`${hoy}T12:00:00Z`)) {
       errores.push('vigencia: el hecho todavía no está en vigor.')
     }
     if (hecho.estadoVerificacion === 'historico') {
       errores.push('vigencia: el hecho citado es histórico.')
+    }
+    if (hecho.estadoVigencia && hecho.estadoVigencia !== 'vigente') {
+      errores.push('vigencia: el hecho citado no está vigente.')
     }
     if (hecho.fechaRevision) {
       const meses = (new Date(hoy).getTime() - new Date(`${hecho.fechaRevision}T00:00:00Z`).getTime()) / (30.44 * 86_400_000)
@@ -204,6 +266,27 @@ function comprobarAmbiguedad(pregunta, avisos, errores) {
   }
   if (COPIA.test(pregunta.enunciado ?? '')) {
     errores.push('originalidad: el enunciado cita un examen o una URL.')
+  }
+}
+
+function comprobarIA(pregunta, errores, avisos) {
+  const esIA = pregunta.origenGeneracion === 'ia'
+  if (pregunta.revisionIA && pregunta.revisionIA.coincide === false) {
+    errores.push('revision-ia: el revisor semántico discrepa de la pregunta; va a cuarentena.')
+  }
+  if (pregunta.originalidadIA && pregunta.originalidadIA.original === false) {
+    errores.push('originalidad-ia: el revisor considera que no es original; va a cuarentena.')
+  }
+  if (!esIA) return
+  if ((pregunta.origenGeneracion === 'ia') && !pregunta.modeloIA) {
+    avisos.push('ia: la pregunta no registra el modelo utilizado.')
+  }
+  const opciones = pregunta.opciones ?? []
+  if (opciones.some((opcion) => COPIA.test(String(opcion)))) {
+    errores.push('originalidad: una opción asistida por IA cita una URL o un examen.')
+  }
+  if (pregunta.tipo !== 'calculo' && opciones.some((opcion) => NUMERO.test(String(opcion)))) {
+    errores.push('ia: una pregunta asistida por IA con opciones numéricas no se puede recalcular; va a cuarentena.')
   }
 }
 
@@ -238,6 +321,7 @@ export function verificarPregunta(pregunta, { hechos, existentes = [], hoy = new
     comprobarCoherencia(pregunta, errores, avisos)
     comprobarCalculo(pregunta, errores, avisos)
   }
+  comprobarIA(pregunta, errores, avisos)
   comprobarFuente(pregunta, base, errores, avisos)
   comprobarVigencia(pregunta, base, errores, avisos, hoy)
   comprobarDistractores(pregunta, errores, avisos)
@@ -256,6 +340,7 @@ export function verificarPregunta(pregunta, { hechos, existentes = [], hoy = new
       vigente: !errores.some((error) => error.startsWith('vigencia:')),
       distractores: !errores.some((error) => error.startsWith('distractor:')),
       sinDuplicado: !errores.some((error) => error.startsWith('duplicado:')),
+      sinAlertaIA: !errores.some((error) => error.startsWith('revision-ia:') || error.startsWith('originalidad-ia:') || error.startsWith('ia:')),
     },
   }
 }

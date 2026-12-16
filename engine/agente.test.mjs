@@ -19,10 +19,11 @@ describe('agente investigador', () => {
     const resultado = analizar({
       archivo: ARCHIVO,
       hechos: await hechos(),
-      unidades: [{ id: 'teoria-navegacion' }, { id: 'meteorologia' }],
+      unidades: [{ id: 'teoria-navegacion' }, { id: 'cy-ingles' }],
       hoy: '2026-12-10',
     })
-    expect(resultado.hallazgos.some((hallazgo) => hallazgo.tipo === 'laguna-conocimiento' && hallazgo.unidadId === 'meteorologia')).toBe(true)
+    expect(resultado.hallazgos.some((hallazgo) => hallazgo.tipo === 'laguna-conocimiento' && hallazgo.unidadId === 'cy-ingles')).toBe(true)
+    expect(resultado.hallazgos.some((hallazgo) => hallazgo.tipo === 'laguna-conocimiento' && hallazgo.unidadId === 'teoria-navegacion')).toBe(false)
   })
 
   it('detecta un documento sustituido y propone revisarlo con evidencia', async () => {

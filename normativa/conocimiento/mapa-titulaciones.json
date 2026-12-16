@@ -1,0 +1,534 @@
+{
+  "version": 1,
+  "actualizado": "2026-12-16",
+  "nota": "Matriz del temario oficial de titulaciones de recreo tomada del Real Decreto 875/2014 (anexo II, texto consolidado). Cada titulación conserva sus propias unidades: no se mezclan atribuciones ni temarios distintos. Los conceptos son un resumen literal del enunciado del temario; la cobertura se calcula después solo con hechos comprobados y verificados, y nunca se declara completa por tener un hecho.",
+  "fuenteTemario": {
+    "organismo": "Ministerio de Fomento",
+    "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+    "referencia": "Anexo II. Realización y temario de las pruebas teóricas",
+    "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+    "fechaPublicacion": "2014-10-11",
+    "fechaConsolidacion": "2025-12-30"
+  },
+  "titulaciones": [
+    {
+      "id": "ln",
+      "nombre": "Licencia de Navegación",
+      "unidades": [
+        {
+          "id": "ln-contenidos-basicos",
+          "numero": "1",
+          "titulo": "Contenidos básicos de la licencia de navegación",
+          "conceptos": [
+            "Limitaciones a la navegación en playas no balizadas y balizadas",
+            "Normativa de tráfico marítimo y navegación interior en puertos",
+            "Marcas laterales de la Región A",
+            "Gobierno de la embarcación para evitar balances y cabezadas",
+            "Reglas 4 a 8, 11 a 19 y 37 del RIPA",
+            "Uso básico de una estación de radio VHF portátil: canal 16",
+            "Contacto con Salvamento Marítimo: canal 16, teléfonos 112 y 900 202 202"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, apartado 1)",
+            "RIPA (BOE-A-1977-15605)",
+            "Real Decreto 1835/1983 (BOE-A-1983-18385)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pnb",
+      "nombre": "Patrón para Navegación Básica (PNB)",
+      "unidades": [
+        {
+          "id": "nomenclatura",
+          "numero": "UT1",
+          "titulo": "Nomenclatura náutica",
+          "conceptos": [
+            "Casco y cubierta",
+            "Proa y popa",
+            "Línea y plano de crujía: estribor y babor",
+            "Obra viva y obra muerta",
+            "Dimensiones: eslora, manga y calado",
+            "Timón y hélice",
+            "Equipo de fondeo"
+          ],
+          "riesgo": "bajo",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT1 y artículo 3)",
+            "Real Decreto 339/2021 (BOE-A-2021-8268)"
+          ]
+        },
+        {
+          "id": "amarre-fondeo",
+          "numero": "UT2",
+          "titulo": "Elementos de amarre y fondeo",
+          "conceptos": [
+            "Noray, muertos y boyas",
+            "Defensas, bichero y chicote",
+            "Nudos: llano, vuelta de rezón, ballestrinque y as de guía",
+            "Línea de fondeo y cadena",
+            "Estachas de amarre",
+            "Elección del lugar de fondeo y del tenedero",
+            "Fondeo a la gira y círculo de borneo",
+            "Garreo y vigilancia durante el fondeo",
+            "Orinque y maniobra de levar el ancla"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT2)",
+            "Real Decreto 339/2021 (artículos 11 y 13)"
+          ]
+        },
+        {
+          "id": "seguridad",
+          "numero": "UT3",
+          "titulo": "Seguridad en la mar",
+          "conceptos": [
+            "Estabilidad",
+            "Chalecos salvavidas",
+            "Aros salvavidas",
+            "Señales de socorro",
+            "Extintores portátiles",
+            "Prevención de incendios y explosiones",
+            "Zonas de navegación"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT3)",
+            "Real Decreto 339/2021 (artículos 3, 7, 8, 9 y 15)"
+          ]
+        },
+        {
+          "id": "legislacion",
+          "numero": "UT4",
+          "titulo": "Legislación",
+          "conceptos": [
+            "Títulos y licencia de navegación",
+            "Atribuciones básicas de las titulaciones",
+            "Requisitos de edad",
+            "Examen teórico del PNB",
+            "Navegación diurna y navegación nocturna",
+            "Documentación a bordo"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (artículos 3, 6, 8, 13 y anexo II)"
+          ]
+        },
+        {
+          "id": "balizamiento",
+          "numero": "UT5",
+          "titulo": "Balizamiento",
+          "conceptos": [
+            "Normativa IALA",
+            "Marcas laterales de la Región A",
+            "Marcas cardinales",
+            "Marcas de peligro aislado",
+            "Marcas de aguas navegables",
+            "Marcas especiales"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT5)",
+            "Real Decreto 1835/1983 (BOE-A-1983-18385)"
+          ]
+        },
+        {
+          "id": "ripa",
+          "numero": "UT6",
+          "titulo": "Reglamento Internacional para Prevenir Abordajes (RIPA)",
+          "conceptos": [
+            "Vigilancia",
+            "Velocidad de seguridad",
+            "Riesgo de abordaje",
+            "Maniobras para evitar el abordaje",
+            "Buque que alcanza",
+            "Vuelta encontrada",
+            "Situación de cruce",
+            "Buque que cede el paso y buque que sigue a rumbo",
+            "Obligaciones entre categorías de buques",
+            "Señales acústicas y de maniobra"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "RIPA (BOE-A-1977-15605)",
+            "Real Decreto 875/2014 (anexo II, UT6)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "per",
+      "nombre": "Patrón de Embarcaciones de Recreo (PER)",
+      "unidades": [
+        {
+          "id": "nomenclatura",
+          "numero": "UT1",
+          "titulo": "Nomenclatura náutica",
+          "conceptos": [
+            "Casco y cubierta",
+            "Proa y popa",
+            "Línea y plano de crujía: estribor y babor",
+            "Obra viva y obra muerta",
+            "Dimensiones: eslora, manga y calado",
+            "Timón y hélice",
+            "Equipo de fondeo"
+          ],
+          "riesgo": "bajo",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT1 y artículo 3)",
+            "Real Decreto 339/2021 (BOE-A-2021-8268)"
+          ]
+        },
+        {
+          "id": "amarre-fondeo",
+          "numero": "UT2",
+          "titulo": "Elementos de amarre y fondeo",
+          "conceptos": [
+            "Noray, muertos y boyas",
+            "Defensas, bichero y chicote",
+            "Nudos: llano, vuelta de rezón, ballestrinque y as de guía",
+            "Línea de fondeo y cadena",
+            "Estachas de amarre",
+            "Elección del lugar de fondeo y del tenedero",
+            "Fondeo a la gira y círculo de borneo",
+            "Garreo y vigilancia durante el fondeo",
+            "Orinque y maniobra de levar el ancla"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT2)",
+            "Real Decreto 339/2021 (artículos 11 y 13)"
+          ]
+        },
+        {
+          "id": "seguridad",
+          "numero": "UT3",
+          "titulo": "Seguridad en la mar",
+          "conceptos": [
+            "Estabilidad",
+            "Chalecos salvavidas",
+            "Aros salvavidas",
+            "Señales de socorro",
+            "Extintores portátiles",
+            "Prevención de incendios y explosiones",
+            "Zonas de navegación"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT3)",
+            "Real Decreto 339/2021 (artículos 3, 7, 8, 9 y 15)"
+          ]
+        },
+        {
+          "id": "legislacion",
+          "numero": "UT4",
+          "titulo": "Legislación",
+          "conceptos": [
+            "Títulos y licencia de navegación",
+            "Atribuciones básicas de las titulaciones",
+            "Requisitos de edad",
+            "Examen teórico del PER",
+            "Navegación diurna y navegación nocturna",
+            "Documentación a bordo"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (artículos 3, 6, 8, 13 y anexo II)"
+          ]
+        },
+        {
+          "id": "balizamiento",
+          "numero": "UT5",
+          "titulo": "Balizamiento",
+          "conceptos": [
+            "Normativa IALA",
+            "Marcas laterales de la Región A",
+            "Marcas cardinales",
+            "Marcas de peligro aislado",
+            "Marcas de aguas navegables",
+            "Marcas especiales"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT5)",
+            "Real Decreto 1835/1983 (BOE-A-1983-18385)"
+          ]
+        },
+        {
+          "id": "ripa",
+          "numero": "UT6",
+          "titulo": "Reglamento Internacional para Prevenir Abordajes (RIPA)",
+          "conceptos": [
+            "Vigilancia",
+            "Velocidad de seguridad",
+            "Riesgo de abordaje",
+            "Maniobras para evitar el abordaje",
+            "Buque que alcanza",
+            "Vuelta encontrada",
+            "Situación de cruce",
+            "Buque que cede el paso y buque que sigue a rumbo",
+            "Obligaciones entre categorías de buques",
+            "Señales acústicas y de maniobra"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "RIPA (BOE-A-1977-15605)",
+            "Real Decreto 875/2014 (anexo II, UT6)"
+          ]
+        },
+        {
+          "id": "maniobra",
+          "numero": "UT7",
+          "titulo": "Maniobra y navegación",
+          "conceptos": [
+            "Amarras: largo, través, esprín y codera",
+            "Gobierno con caña o rueda",
+            "Fases de la curva de evolución y rabeo de la popa",
+            "Efecto combinado hélice-timón",
+            "Ciaboga con una hélice y con dos hélices",
+            "Atraque y desatraque en punta y costado al muelle",
+            "Abarloarse y amarrar a una boya"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT7)",
+            "Real Decreto 339/2021 (artículo 13)"
+          ]
+        },
+        {
+          "id": "emergencias",
+          "numero": "UT8",
+          "titulo": "Emergencias en la mar",
+          "conceptos": [
+            "Accidentes personales y tratamiento de urgencia",
+            "Contacto con el servicio Radio-Médico español",
+            "Varada involuntaria",
+            "Abordaje y reconocimiento de averías",
+            "Vías de agua y achique",
+            "Prevención y extinción de incendios",
+            "Señales de socorro",
+            "Hombre al agua"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT8)",
+            "Real Decreto 339/2021 (artículo 9)"
+          ]
+        },
+        {
+          "id": "meteorologia",
+          "numero": "UT9",
+          "titulo": "Meteorología",
+          "conceptos": [
+            "Presión atmosférica e isobaras",
+            "Temperatura",
+            "Borrascas y anticiclones",
+            "Viento",
+            "Humedad y punto de rocío",
+            "Nubes y nieblas",
+            "Olas y marejada",
+            "Previsión meteorológica y avisos"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT9)",
+            "AEMET: interpretación de la predicción marítima"
+          ]
+        },
+        {
+          "id": "teoria-navegacion",
+          "numero": "UT10",
+          "titulo": "Teoría de navegación",
+          "conceptos": [
+            "Esfera terrestre: eje, polos y meridianos",
+            "Latitud y longitud",
+            "Milla náutica, nudo y hora",
+            "Rumbo, demora y marcación",
+            "Declinación magnética y desvío",
+            "Corriente y derrota",
+            "Cálculo de distancia, tiempo y velocidad"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 2032/2009 (BOE-A-2010-927)",
+            "Real Decreto 875/2014 (anexo II, UT10)"
+          ]
+        },
+        {
+          "id": "carta-navegacion",
+          "numero": "UT11",
+          "titulo": "Carta de navegación",
+          "conceptos": [
+            "Coordenadas en la carta",
+            "Escala, distancia y rumbo directo",
+            "Corrección total",
+            "Rumbo verdadero y rumbo de aguja",
+            "Situación de estima",
+            "Líneas de posición",
+            "Mareas y sondas",
+            "Cartas náuticas y publicaciones obligatorias"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, UT11)",
+            "Real Decreto 339/2021 (artículo 12)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "py",
+      "nombre": "Patrón de Yate (PY)",
+      "unidades": [
+        {
+          "id": "py-seguridad",
+          "numero": "UT1",
+          "titulo": "Seguridad en la mar",
+          "conceptos": [
+            "Estabilidad transversal",
+            "Estabilidad longitudinal",
+            "Medios de salvamento",
+            "Chalecos salvavidas",
+            "Aros salvavidas",
+            "Señales de socorro",
+            "Extintores portátiles"
+          ],
+          "riesgo": "alto",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, PY UT1)",
+            "Real Decreto 339/2021 (artículos 7, 8, 9 y 15)"
+          ]
+        },
+        {
+          "id": "py-meteorologia",
+          "numero": "UT2",
+          "titulo": "Meteorología",
+          "conceptos": [
+            "Isobaras y gradiente horizontal de presión",
+            "Frentes, borrascas y anticiclones",
+            "Viento de Euler, geostrófico y ciclostrófico",
+            "Humedad y punto de rocío",
+            "Nubes y nieblas",
+            "Olas y corrientes marinas",
+            "Avisos y predicción marítima"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, PY UT2)",
+            "AEMET: interpretación de la predicción marítima"
+          ]
+        },
+        {
+          "id": "py-nav-teoria",
+          "numero": "UT3",
+          "titulo": "Teoría de Navegación",
+          "conceptos": [
+            "Esfera terrestre y coordenadas",
+            "Rumbo, demora y marcación",
+            "Corrección total",
+            "Cálculo de mareas",
+            "Navegación astronómica",
+            "Triángulo de posición"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, PY UT3)"
+          ]
+        },
+        {
+          "id": "py-nav-carta",
+          "numero": "UT4",
+          "titulo": "Navegación carta",
+          "conceptos": [
+            "Corrección total",
+            "Rumbo verdadero y demora verdadera",
+            "Situación de estima",
+            "Líneas de posición",
+            "Mareas y sonda",
+            "Cartas náuticas y publicaciones obligatorias"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, PY UT4)",
+            "Real Decreto 339/2021 (artículo 12)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cy",
+      "nombre": "Capitán de Yate (CY)",
+      "unidades": [
+        {
+          "id": "cy-teoria-navegacion",
+          "numero": "UT1",
+          "titulo": "Teoría de navegación",
+          "conceptos": [
+            "Esfera celeste",
+            "Coordenadas astronómicas",
+            "Horizonte visible y horizonte verdadero",
+            "Crepúsculos, orto y ocaso",
+            "Almanaque náutico",
+            "Sextante y altura observada"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, CY UT1)"
+          ]
+        },
+        {
+          "id": "cy-nav-calculo",
+          "numero": "UT2",
+          "titulo": "Cálculo de navegación",
+          "conceptos": [
+            "Hora civil y hora legal",
+            "Ángulo horario",
+            "Arco semidiurno",
+            "Rectas de altura",
+            "Situación astronómica"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, CY UT2)"
+          ]
+        },
+        {
+          "id": "cy-meteorologia",
+          "numero": "UT3",
+          "titulo": "Meteorología",
+          "conceptos": [
+            "La atmósfera y su composición",
+            "Formas tormentosas",
+            "Borrascas tropicales",
+            "Olas y mar de fondo",
+            "Mapas de predicción",
+            "Avisos y predicción marítima"
+          ],
+          "riesgo": "medio",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, CY UT3)",
+            "AEMET: interpretación de la predicción marítima"
+          ]
+        },
+        {
+          "id": "cy-ingles",
+          "numero": "UT4",
+          "titulo": "Inglés",
+          "conceptos": [
+            "Publicaciones náuticas en inglés",
+            "Vocabulario del buque",
+            "Rumbos y demoras en inglés",
+            "Mensajes de socorro y seguridad"
+          ],
+          "riesgo": "bajo",
+          "fuentesOficiales": [
+            "Real Decreto 875/2014 (anexo II, CY UT4)"
+          ]
+        }
+      ]
+    }
+  ]
+}

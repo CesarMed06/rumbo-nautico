@@ -2,7 +2,8 @@
 //
 // En esta tanda la publicación automática está DESACTIVADA. El nivel se
 // calcula y se guarda, pero ninguna pregunta llega al banco visible sin el
-// paso manual de publicación.
+// paso manual de publicación. Las preguntas asistidas por IA nunca son nivel
+// A: la IA no puede aprobarse a sí misma.
 export const NIVELES = ['A', 'B', 'C']
 export const PUBLICACION_AUTOMATICA = false
 
@@ -21,6 +22,9 @@ export function clasificarRiesgo(pregunta, { informe = null, hechos = [] } = {})
   if (!informe || informe.aprobada !== true) {
     return { nivel: 'C', motivos: ['La pregunta no supera el verificador.'], publicable: false }
   }
+  if (pregunta.revisionIA && pregunta.revisionIA.coincide === false) {
+    return { nivel: 'C', motivos: ['La revisión semántica de IA discrepa; cuarentena.'], publicable: false }
+  }
 
   const usados = hechos.filter((hecho) => (pregunta.hechos ?? []).includes(hecho.id))
   if (usados.length === 0) {
@@ -35,6 +39,9 @@ export function clasificarRiesgo(pregunta, { informe = null, hechos = [] } = {})
   if (usados.some((hecho) => hecho.estadoVerificacion === 'contradictorio' || hecho.estadoVerificacion === 'sustituido')) {
     motivos.push('Algún hecho está sustituido o en contradicción.')
   }
+  if (usados.some((hecho) => hecho.estadoVigencia && hecho.estadoVigencia !== 'vigente')) {
+    motivos.push('Algún hecho no está vigente.')
+  }
   if ((informe.avisos ?? []).some((aviso) => /ambigüedad|distractor/.test(aviso))) {
     motivos.push('El verificador ha señalado ambigüedad o un distractor débil.')
   }
@@ -44,8 +51,16 @@ export function clasificarRiesgo(pregunta, { informe = null, hechos = [] } = {})
     return { nivel: 'C', motivos, publicable: false }
   }
 
+  const esIA = pregunta.origenGeneracion === 'ia'
   const soloCalculo = ['calculo', 'conceptual'].includes(pregunta.tipo) && usados.length === 1
   const hechoSeguro = usados[0].riesgo === 'bajo'
+  if (esIA) {
+    return {
+      nivel: 'B',
+      motivos: ['Pregunta asistida por IA: requiere revisión humana aunque el cálculo sea correcto.'],
+      publicable: PUBLICACION_AUTOMATICA,
+    }
+  }
   if (soloCalculo && hechoSeguro && (pregunta.dificultad ?? 3) <= 2) {
     return {
       nivel: 'A',

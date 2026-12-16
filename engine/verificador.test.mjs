@@ -10,7 +10,7 @@ async function hechos() {
 
 async function generadas() {
   const base = await hechos()
-  return generarDesdeHechos(base, { semilla: '2026-12-10', maximo: 20 }).generadas
+  return generarDesdeHechos(base, { semilla: '2026-12-10', maximo: 200 }).generadas
 }
 
 describe('generador desde hechos verificados', () => {
@@ -20,7 +20,9 @@ describe('generador desde hechos verificados', () => {
     for (const pregunta of lista) {
       expect(pregunta.procedencia).toBe('conocimiento-verificado')
       expect(pregunta.hechos.length).toBeGreaterThan(0)
-      expect(pregunta.fuenteUrl).toMatch(/^https:\/\/www\.boe\.es\//)
+      expect(pregunta.fuenteUrl).toMatch(/^https:\/\/(www\.)?(boe\.es|www\.aemet\.es)\//)
+      expect(pregunta.origenGeneracion).toBe('determinista')
+      expect(pregunta.modeloIA).toBeNull()
       expect(new Set(pregunta.opciones).size).toBe(4)
     }
   })
@@ -139,5 +141,84 @@ describe('niveles de riesgo', () => {
   it('una pregunta rechazada es siempre nivel C', async () => {
     const nivel = clasificarRiesgo({}, { informe: { aprobada: false, errores: ['x'], avisos: [] }, hechos: [] })
     expect(nivel.nivel).toBe('C')
+  })
+
+  it('una pregunta asistida por IA nunca es nivel A', async () => {
+    const base = await hechos()
+    const lista = await generadas()
+    const determinista = lista.find((item) => item.tipo === 'calculo' && item.hechos[0] === 'milla-nautica-metros')
+    const ia = { ...determinista, id: 'ia-milla', origenGeneracion: 'ia', modeloIA: 'modelo-prueba' }
+    const informe = verificarPregunta(ia, { hechos: base })
+    const nivel = clasificarRiesgo(ia, { informe, hechos: base.hechos })
+    expect(nivel.nivel).toBe('B')
+    expect(nivel.publicable).toBe(false)
+  })
+})
+
+describe('verificador: procedencia, vigencia y revisión de IA', () => {
+  it('rechaza una pregunta cuya revisión de IA discrepa', async () => {
+    const base = await hechos()
+    const [pregunta] = await generadas()
+    const informe = verificarPregunta(
+      { ...pregunta, origenGeneracion: 'ia', modeloIA: 'm', revisionIA: { coincide: false, problemas: ['x'], confianza: 'alta' } },
+      { hechos: base }
+    )
+    expect(informe.aprobada).toBe(false)
+    expect(informe.errores.some((error) => error.startsWith('revision-ia:'))).toBe(true)
+  })
+
+  it('manda a cuarentena una respuesta numérica de IA sin recálculo verificable', async () => {
+    const base = await hechos()
+    const lista = await generadas()
+    const numerica = lista.find((item) => item.tipo === 'calculo')
+    const ia = {
+      ...numerica,
+      origenGeneracion: 'ia',
+      tipo: 'conceptual',
+      modeloIA: 'm',
+      opciones: ['1852 metros', '1609 metros', '1000 metros', '1500 metros'],
+    }
+    const informe = verificarPregunta(ia, { hechos: base })
+    expect(informe.errores.some((error) => /no se puede recalcular/.test(error))).toBe(true)
+  })
+
+  it('rechaza un hecho que no está vigente', async () => {
+    const base = await hechos()
+    const [pregunta] = await generadas()
+    const baseVieja = {
+      ...base,
+      hechos: base.hechos.map((hecho) =>
+        hecho.id === pregunta.hechos[0] ? { ...hecho, estadoVigencia: 'modificada' } : hecho
+      ),
+    }
+    const informe = verificarPregunta(pregunta, { hechos: baseVieja })
+    expect(informe.errores.some((error) => error.startsWith('vigencia:'))).toBe(true)
+  })
+
+  it('rechaza una evidencia manipulada en el hecho citado', async () => {
+    const base = await hechos()
+    const [pregunta] = await generadas()
+    const baseRota = {
+      ...base,
+      hechos: base.hechos.map((hecho) =>
+        hecho.id === pregunta.hechos[0] ? { ...hecho, evidencia: `${hecho.evidencia} alterada` } : hecho
+      ),
+    }
+    const informe = verificarPregunta(pregunta, { hechos: baseRota })
+    expect(informe.errores.some((error) => /no coincide con su huella/.test(error))).toBe(true)
+  })
+
+  it('rechaza un hecho derivado si falta una dependencia comprobada', async () => {
+    const base = await hechos()
+    const [pregunta] = (await generadas()).filter((item) => item.hechos[0] === 'distancia-velocidad-tiempo')
+    const baseRota = {
+      ...base,
+      hechos: base.hechos.map((hecho) =>
+        hecho.id === 'nudo-milla-por-hora' ? { ...hecho, estadoVerificacion: 'pendiente' } : hecho
+      ),
+    }
+    const informe = verificarPregunta(pregunta, { hechos: baseRota })
+    expect(informe.aprobada).toBe(false)
+    expect(informe.errores.some((error) => /dependencia/.test(error))).toBe(true)
   })
 })

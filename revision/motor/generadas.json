@@ -1,9 +1,47 @@
 {
   "version": 1,
-  "actualizado": "2026-12-10T16:41:04.134Z",
+  "actualizado": "2026-12-16T15:32:08.388Z",
   "preguntas": [
     {
-      "id": "gen-ripa-vuelta-encontrada-1mvbnrj",
+      "id": "gen-escala-carta-1csxyz6",
+      "unidadId": "carta-navegacion",
+      "titulaciones": [
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "escala de la carta",
+        "distancia real a partir de una medida"
+      ],
+      "dificultad": 2,
+      "enunciado": "En una carta a escala 1:100000 mides 3 cm entre dos puntos. ¿Qué distancia real hay?",
+      "opciones": [
+        "300 metros",
+        "3000 metros",
+        "300000 metros",
+        "30000 metros"
+      ],
+      "correcta": 1,
+      "explicaciones": [
+        "No es correcto: se ha equivocado al pasar de centímetros a metros.",
+        "Correcto: 3 cm × 100000 = 300000 cm = 3000 m.",
+        "No es correcto: no ha pasado los centímetros a metros.",
+        "No es correcto: multiplica por diez el resultado."
+      ],
+      "explicacion": "Con una escala 1:E, cada centímetro de la carta representa E centímetros reales. Se multiplica la medida por el denominador y se pasa a metros.",
+      "fuente": "Uso de la carta náutica · escala 1:E",
+      "referencia": "Una escala 1:E significa que 1 cm en la carta son E cm en la realidad.",
+      "fechaComprobacion": "2026-12-16",
+      "semilla": 2950990674,
+      "versionGenerador": "1.0.0",
+      "procedencia": "conocimiento-verificado",
+      "confianza": "alta",
+      "estado": "pendiente",
+      "tarjetaId": "escala-carta",
+      "generada": "2026-12-16T15:32:08.367Z"
+    },
+    {
+      "id": "gen-ripa-vuelta-encontrada-1f6ga71",
       "unidadId": "ripa",
       "titulaciones": [
         "pnb",
@@ -16,29 +54,29 @@
       "dificultad": 2,
       "enunciado": "Dos buques de propulsión mecánica se aproximan de proa con riesgo de abordaje. ¿Qué deben hacer?",
       "opciones": [
+        "Cada buque cae a estribor y pasa por la banda de babor del otro.",
         "El buque de mayor eslora tiene preferencia y mantiene rumbo.",
         "Solo cae a estribor el buque que navega a motor.",
-        "Ambos buques caen a babor para abrirse.",
-        "Cada buque cae a estribor y pasa por la banda de babor del otro."
+        "Ambos buques caen a babor para abrirse."
       ],
-      "correcta": 3,
+      "correcta": 0,
       "explicaciones": [
+        "Correcto: es la maniobra que exige la regla 14 del RIPA.",
         "No es correcto: en vuelta encontrada no hay buque con preferencia.",
         "No es correcto: la regla se aplica a los dos buques que se encuentran de proa.",
-        "No es correcto: caer a babor acerca las bandas y aumenta el riesgo.",
-        "Correcto: es la maniobra que exige la regla 14 del RIPA."
+        "No es correcto: caer a babor acerca las bandas y aumenta el riesgo."
       ],
       "explicacion": "En una situación de vuelta encontrada, cada buque debe caer a estribor para pasar por la banda de babor del otro.",
       "fuente": "RIPA · regla 14 (situación de vuelta encontrada)",
       "referencia": "Reglamento Internacional para Prevenir Abordajes, regla 14.",
-      "fechaComprobacion": "2026-12-10",
-      "semilla": 3559650319,
+      "fechaComprobacion": "2026-12-16",
+      "semilla": 3094612381,
       "versionGenerador": "1.0.0",
       "procedencia": "conocimiento-verificado",
       "confianza": "baja",
       "estado": "pendiente",
       "tarjetaId": "ripa-vuelta-encontrada",
-      "generada": "2026-12-10T16:41:04.112Z"
+      "generada": "2026-12-16T15:32:08.367Z"
     }
   ],
   "descartadas": [
@@ -53,10 +91,6 @@
     {
       "tarjetaId": "milla-nautica-metros",
       "motivo": "Enunciado demasiado parecido a «¿A cuántos metros equivalen 12 millas náuticas?» (1.00)."
-    },
-    {
-      "tarjetaId": "escala-carta",
-      "motivo": "Enunciado demasiado parecido a «En una carta a escala 1:50000 mides 4 cm entre dos puntos. ¿» (1.00)."
     },
     {
       "tarjetaId": "consumo-combustible",

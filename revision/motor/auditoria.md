@@ -1,9 +1,9 @@
 # Auditoría de preguntas generadas
 
-Generadas: 1. Aprobadas: 0. Cuarentena: 1.
+Generadas: 2. Aprobadas: 1. Cuarentena: 1.
 
 ## Cuarentena
 
-- gen-ripa-vuelta-encontrada-1mvbnrj: cuarentena: el conocimiento de esta tarjeta no está revisado.
+- gen-ripa-vuelta-encontrada-1f6ga71: cuarentena: el conocimiento de esta tarjeta no está revisado.
 
 Las preguntas aprobadas no se publican hasta ejecutar `publicar --confirmar`.

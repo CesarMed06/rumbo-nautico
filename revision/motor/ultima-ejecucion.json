@@ -1,49 +1,49 @@
 {
   "version": 1,
-  "inicio": "2026-12-10T16:38:57.993Z",
-  "fin": "2026-12-10T16:41:04.336Z",
+  "inicio": "2026-12-16T15:29:29.632Z",
+  "fin": "2026-12-16T15:32:08.468Z",
   "estado": "correcta",
   "publicacion": "desactivada",
   "fases": [
     {
       "fase": "investigar",
       "estado": "correcta",
-      "ms": 123800
+      "ms": 144758
     },
     {
       "fase": "archivo",
       "estado": "correcta",
-      "ms": 127
+      "ms": 41
     },
     {
       "fase": "analizar",
       "estado": "correcta",
-      "ms": 2010
+      "ms": 10526
     },
     {
       "fase": "conocimiento",
       "estado": "correcta",
-      "ms": 79
+      "ms": 3326
     },
     {
       "fase": "agente",
       "estado": "correcta",
-      "ms": 23
+      "ms": 34
     },
     {
       "fase": "generar",
       "estado": "correcta",
-      "ms": 93
+      "ms": 59
     },
     {
       "fase": "auditar",
       "estado": "correcta",
-      "ms": 65
+      "ms": 31
     },
     {
       "fase": "panel",
       "estado": "correcta",
-      "ms": 73
+      "ms": 17
     }
   ]
 }

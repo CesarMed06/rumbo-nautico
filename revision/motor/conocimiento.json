@@ -1,241 +1,3053 @@
 {
-  "version": 1,
-  "actualizado": "2026-12-10T16:41:04.030Z",
+  "version": 2,
+  "actualizado": "2026-12-16T15:32:04.972Z",
   "ia": {
     "disponible": false,
     "proveedor": null,
     "modelo": null,
+    "urlBaseHost": null,
     "motivo": "sin proveedor configurado",
-    "limites": null
+    "limites": null,
+    "estado": "desactivada",
+    "consumo": {
+      "peticiones": 0,
+      "tokensEntrada": 0,
+      "tokensSalida": 0,
+      "tokensTotales": 0,
+      "errores": 0,
+      "maxPeticiones": null,
+      "maxTokensTotales": null
+    },
+    "tareas": {
+      "generacion": {
+        "ejecutada": false,
+        "exitos": 0,
+        "fallos": 0,
+        "motivo": null,
+        "propuestas": 0
+      },
+      "clasificacion": {
+        "ejecutada": false,
+        "exitos": 0,
+        "fallos": 0,
+        "motivo": null,
+        "clasificados": 0
+      },
+      "revision": {
+        "ejecutada": false,
+        "exitos": 0,
+        "fallos": 0,
+        "motivo": null,
+        "revisadas": 0
+      },
+      "contradicciones": {
+        "ejecutada": false,
+        "exitos": 0,
+        "fallos": 0,
+        "motivo": null,
+        "detectadas": 0
+      },
+      "originalidad": {
+        "ejecutada": false,
+        "exitos": 0,
+        "fallos": 0,
+        "motivo": null,
+        "evaluadas": 0
+      }
+    },
+    "errores": [],
+    "advertencias": [
+      "IA desactivada: el pipeline sigue solo con las herramientas deterministas."
+    ],
+    "llamadasReales": 0
   },
   "base": {
-    "total": 7,
-    "comprobados": 7,
+    "total": 50,
+    "comprobados": 50,
+    "derivados": 3,
+    "literales": 47,
+    "nuevos": 50,
+    "sustituidos": 0,
     "porEstado": {
-      "comprobado": 7
+      "comprobado": 50
     },
     "porRiesgo": {
-      "bajo": 6,
-      "alto": 1
+      "bajo": 7,
+      "alto": 36,
+      "medio": 7
     },
     "porTitulacion": {
-      "pnb": 5,
-      "per": 7,
-      "py": 6,
-      "cy": 5
+      "per": 48,
+      "py": 19,
+      "cy": 10,
+      "ln": 14,
+      "pnb": 39
     },
-    "actualizado": "2026-12-10"
+    "porOrigen": {
+      "definicion": 10,
+      "formula-derivada": 3,
+      "norma": 37
+    },
+    "actualizado": "2026-12-16",
+    "verificacionEnLinea": {
+      "total": 50,
+      "verificados": 50,
+      "fallidos": 0,
+      "documentos": 6,
+      "documentosFallidos": 0,
+      "modificados": 0,
+      "derivados": 3,
+      "literales": 47
+    }
+  },
+  "cobertura": {
+    "actualizado": "2026-12-16",
+    "metodoCobertura": "coincidencia-lexica",
+    "advertencia": "La cobertura es una estimación léxica entre los conceptos del temario y los hechos comprobados. Tener un hecho no equivale a dominar la unidad: nunca se marca como completa.",
+    "fuenteTemario": {
+      "organismo": "Ministerio de Fomento",
+      "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+      "referencia": "Anexo II. Realización y temario de las pruebas teóricas",
+      "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+      "fechaPublicacion": "2014-10-11",
+      "fechaConsolidacion": "2025-12-30"
+    },
+    "resumen": {
+      "titulaciones": 5,
+      "unidades": 26,
+      "unidadesConHechos": 23,
+      "unidadesSinHechos": 3,
+      "conceptosCubiertos": 69,
+      "conceptosTotal": 182,
+      "hechosUsados": 119,
+      "porTitulacion": {
+        "ln": {
+          "unidades": 1,
+          "conHechos": 1,
+          "sinHechos": 0
+        },
+        "pnb": {
+          "unidades": 6,
+          "conHechos": 6,
+          "sinHechos": 0
+        },
+        "per": {
+          "unidades": 11,
+          "conHechos": 10,
+          "sinHechos": 1
+        },
+        "py": {
+          "unidades": 4,
+          "conHechos": 4,
+          "sinHechos": 0
+        },
+        "cy": {
+          "unidades": 4,
+          "conHechos": 2,
+          "sinHechos": 2
+        }
+      }
+    },
+    "titulaciones": [
+      {
+        "id": "ln",
+        "nombre": "Licencia de Navegación",
+        "resumen": {
+          "unidades": 1,
+          "conHechos": 1,
+          "sinHechos": 0,
+          "conceptosCubiertos": 2,
+          "conceptosTotal": 7,
+          "hechosUsados": 13,
+          "completa": false
+        },
+        "unidades": [
+          {
+            "id": "ln-contenidos-basicos",
+            "numero": "1",
+            "titulo": "Contenidos básicos de la licencia de navegación",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, apartado 1)",
+              "RIPA (BOE-A-1977-15605)",
+              "Real Decreto 1835/1983 (BOE-A-1983-18385)"
+            ],
+            "hechos": [
+              "ripa-vigilancia",
+              "ripa-velocidad-seguridad",
+              "ripa-riesgo-abordaje",
+              "ripa-maniobra-antelacion",
+              "ripa-alcance",
+              "ripa-vuelta-encontrada",
+              "ripa-cruce",
+              "ripa-cede-paso",
+              "ripa-sigue-rumbo",
+              "ripa-obligaciones-categorias",
+              "radio-vhf-salvamento",
+              "balizamiento-lateral-babor",
+              "balizamiento-lateral-estribor"
+            ],
+            "lagunas": [
+              "Limitaciones a la navegación en playas no balizadas y balizadas",
+              "Normativa de tráfico marítimo y navegación interior en puertos",
+              "Gobierno de la embarcación para evitar balances y cabezadas",
+              "Reglas 4 a 8, 11 a 19 y 37 del RIPA",
+              "Contacto con Salvamento Marítimo: canal 16, teléfonos 112 y 900 202 202"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 13,
+              "conceptosCubiertos": 2,
+              "conceptosTotal": 7,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          }
+        ]
+      },
+      {
+        "id": "pnb",
+        "nombre": "Patrón para Navegación Básica (PNB)",
+        "resumen": {
+          "unidades": 6,
+          "conHechos": 6,
+          "sinHechos": 0,
+          "conceptosCubiertos": 28,
+          "conceptosTotal": 45,
+          "hechosUsados": 39,
+          "completa": false
+        },
+        "unidades": [
+          {
+            "id": "nomenclatura",
+            "numero": "UT1",
+            "titulo": "Nomenclatura náutica",
+            "riesgo": "bajo",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT1 y artículo 3)",
+              "Real Decreto 339/2021 (BOE-A-2021-8268)"
+            ],
+            "hechos": [
+              "eslora-definicion",
+              "embarcacion-recreo-definicion"
+            ],
+            "lagunas": [
+              "Casco y cubierta",
+              "Línea y plano de crujía: estribor y babor",
+              "Obra viva y obra muerta",
+              "Dimensiones: eslora, manga y calado",
+              "Timón y hélice",
+              "Equipo de fondeo"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 2,
+              "conceptosCubiertos": 1,
+              "conceptosTotal": 7,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "amarre-fondeo",
+            "numero": "UT2",
+            "titulo": "Elementos de amarre y fondeo",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT2)",
+              "Real Decreto 339/2021 (artículos 11 y 13)"
+            ],
+            "hechos": [
+              "fondeo-longitud-linea",
+              "fondeo-cadena",
+              "material-estachas"
+            ],
+            "lagunas": [
+              "Noray, muertos y boyas",
+              "Defensas, bichero y chicote",
+              "Nudos: llano, vuelta de rezón, ballestrinque y as de guía",
+              "Elección del lugar de fondeo y del tenedero",
+              "Fondeo a la gira y círculo de borneo",
+              "Garreo y vigilancia durante el fondeo",
+              "Orinque y maniobra de levar el ancla"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 3,
+              "conceptosCubiertos": 2,
+              "conceptosTotal": 9,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "seguridad",
+            "numero": "UT3",
+            "titulo": "Seguridad en la mar",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT3)",
+              "Real Decreto 339/2021 (artículos 3, 7, 8, 9 y 15)"
+            ],
+            "hechos": [
+              "zonas-navegacion",
+              "seguridad-chaleco",
+              "seguridad-aro",
+              "seguridad-bengalas",
+              "seguridad-extintores"
+            ],
+            "lagunas": [
+              "Estabilidad",
+              "Prevención de incendios y explosiones"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 5,
+              "conceptosCubiertos": 5,
+              "conceptosTotal": 7,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "legislacion",
+            "numero": "UT4",
+            "titulo": "Legislación",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (artículos 3, 6, 8, 13 y anexo II)"
+            ],
+            "hechos": [
+              "navegacion-nocturna",
+              "navegacion-diurna",
+              "embarcacion-recreo-definicion",
+              "licencia-navegacion",
+              "titulos-dependencia",
+              "titulos-edad",
+              "atribuciones-cy",
+              "atribuciones-py",
+              "atribuciones-per",
+              "atribuciones-pnb",
+              "examen-pnb"
+            ],
+            "lagunas": [
+              "Documentación a bordo"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 11,
+              "conceptosCubiertos": 5,
+              "conceptosTotal": 6,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "balizamiento",
+            "numero": "UT5",
+            "titulo": "Balizamiento",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT5)",
+              "Real Decreto 1835/1983 (BOE-A-1983-18385)"
+            ],
+            "hechos": [
+              "balizamiento-lateral-babor",
+              "balizamiento-lateral-estribor",
+              "balizamiento-cardinales",
+              "balizamiento-peligro-aislado",
+              "balizamiento-aguas-navegables",
+              "balizamiento-especiales"
+            ],
+            "lagunas": [
+              "Normativa IALA"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 6,
+              "conceptosCubiertos": 5,
+              "conceptosTotal": 6,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "ripa",
+            "numero": "UT6",
+            "titulo": "Reglamento Internacional para Prevenir Abordajes (RIPA)",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "RIPA (BOE-A-1977-15605)",
+              "Real Decreto 875/2014 (anexo II, UT6)"
+            ],
+            "hechos": [
+              "ripa-vigilancia",
+              "ripa-velocidad-seguridad",
+              "ripa-riesgo-abordaje",
+              "ripa-maniobra-antelacion",
+              "ripa-alcance",
+              "ripa-vuelta-encontrada",
+              "ripa-cruce",
+              "ripa-cede-paso",
+              "ripa-sigue-rumbo",
+              "ripa-obligaciones-categorias",
+              "ripa-senales-pito",
+              "ripa-senales-niebla",
+              "ripa-senales-atencion"
+            ],
+            "lagunas": [],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 13,
+              "conceptosCubiertos": 10,
+              "conceptosTotal": 10,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          }
+        ]
+      },
+      {
+        "id": "per",
+        "nombre": "Patrón de Embarcaciones de Recreo (PER)",
+        "resumen": {
+          "unidades": 11,
+          "conHechos": 10,
+          "sinHechos": 1,
+          "conceptosCubiertos": 31,
+          "conceptosTotal": 83,
+          "hechosUsados": 48,
+          "completa": false
+        },
+        "unidades": [
+          {
+            "id": "nomenclatura",
+            "numero": "UT1",
+            "titulo": "Nomenclatura náutica",
+            "riesgo": "bajo",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT1 y artículo 3)",
+              "Real Decreto 339/2021 (BOE-A-2021-8268)"
+            ],
+            "hechos": [
+              "eslora-definicion",
+              "embarcacion-recreo-definicion"
+            ],
+            "lagunas": [
+              "Casco y cubierta",
+              "Línea y plano de crujía: estribor y babor",
+              "Obra viva y obra muerta",
+              "Dimensiones: eslora, manga y calado",
+              "Timón y hélice",
+              "Equipo de fondeo"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 2,
+              "conceptosCubiertos": 1,
+              "conceptosTotal": 7,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "amarre-fondeo",
+            "numero": "UT2",
+            "titulo": "Elementos de amarre y fondeo",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT2)",
+              "Real Decreto 339/2021 (artículos 11 y 13)"
+            ],
+            "hechos": [
+              "fondeo-longitud-linea",
+              "fondeo-cadena",
+              "material-estachas"
+            ],
+            "lagunas": [
+              "Noray, muertos y boyas",
+              "Defensas, bichero y chicote",
+              "Nudos: llano, vuelta de rezón, ballestrinque y as de guía",
+              "Elección del lugar de fondeo y del tenedero",
+              "Fondeo a la gira y círculo de borneo",
+              "Garreo y vigilancia durante el fondeo",
+              "Orinque y maniobra de levar el ancla"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 3,
+              "conceptosCubiertos": 2,
+              "conceptosTotal": 9,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "seguridad",
+            "numero": "UT3",
+            "titulo": "Seguridad en la mar",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT3)",
+              "Real Decreto 339/2021 (artículos 3, 7, 8, 9 y 15)"
+            ],
+            "hechos": [
+              "zonas-navegacion",
+              "seguridad-chaleco",
+              "seguridad-aro",
+              "seguridad-bengalas",
+              "seguridad-extintores"
+            ],
+            "lagunas": [
+              "Estabilidad",
+              "Prevención de incendios y explosiones"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 5,
+              "conceptosCubiertos": 5,
+              "conceptosTotal": 7,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "legislacion",
+            "numero": "UT4",
+            "titulo": "Legislación",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (artículos 3, 6, 8, 13 y anexo II)"
+            ],
+            "hechos": [
+              "navegacion-nocturna",
+              "navegacion-diurna",
+              "embarcacion-recreo-definicion",
+              "licencia-navegacion",
+              "titulos-dependencia",
+              "titulos-edad",
+              "atribuciones-cy",
+              "atribuciones-py",
+              "atribuciones-per",
+              "atribuciones-pnb"
+            ],
+            "lagunas": [
+              "Examen teórico del PER",
+              "Documentación a bordo"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 10,
+              "conceptosCubiertos": 4,
+              "conceptosTotal": 6,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "balizamiento",
+            "numero": "UT5",
+            "titulo": "Balizamiento",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT5)",
+              "Real Decreto 1835/1983 (BOE-A-1983-18385)"
+            ],
+            "hechos": [
+              "balizamiento-lateral-babor",
+              "balizamiento-lateral-estribor",
+              "balizamiento-cardinales",
+              "balizamiento-peligro-aislado",
+              "balizamiento-aguas-navegables",
+              "balizamiento-especiales"
+            ],
+            "lagunas": [
+              "Normativa IALA"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 6,
+              "conceptosCubiertos": 5,
+              "conceptosTotal": 6,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "ripa",
+            "numero": "UT6",
+            "titulo": "Reglamento Internacional para Prevenir Abordajes (RIPA)",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "RIPA (BOE-A-1977-15605)",
+              "Real Decreto 875/2014 (anexo II, UT6)"
+            ],
+            "hechos": [
+              "ripa-vigilancia",
+              "ripa-velocidad-seguridad",
+              "ripa-riesgo-abordaje",
+              "ripa-maniobra-antelacion",
+              "ripa-alcance",
+              "ripa-vuelta-encontrada",
+              "ripa-cruce",
+              "ripa-cede-paso",
+              "ripa-sigue-rumbo",
+              "ripa-obligaciones-categorias",
+              "ripa-senales-pito",
+              "ripa-senales-niebla",
+              "ripa-senales-atencion"
+            ],
+            "lagunas": [],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 13,
+              "conceptosCubiertos": 10,
+              "conceptosTotal": 10,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "maniobra",
+            "numero": "UT7",
+            "titulo": "Maniobra y navegación",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT7)",
+              "Real Decreto 339/2021 (artículo 13)"
+            ],
+            "hechos": [
+              "material-estachas"
+            ],
+            "lagunas": [
+              "Amarras: largo, través, esprín y codera",
+              "Gobierno con caña o rueda",
+              "Fases de la curva de evolución y rabeo de la popa",
+              "Efecto combinado hélice-timón",
+              "Ciaboga con una hélice y con dos hélices",
+              "Atraque y desatraque en punta y costado al muelle",
+              "Abarloarse y amarrar a una boya"
+            ],
+            "cobertura": {
+              "nivel": "inicial",
+              "hechos": 1,
+              "conceptosCubiertos": 0,
+              "conceptosTotal": 7,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "emergencias",
+            "numero": "UT8",
+            "titulo": "Emergencias en la mar",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT8)",
+              "Real Decreto 339/2021 (artículo 9)"
+            ],
+            "hechos": [],
+            "lagunas": [
+              "Accidentes personales y tratamiento de urgencia",
+              "Contacto con el servicio Radio-Médico español",
+              "Varada involuntaria",
+              "Abordaje y reconocimiento de averías",
+              "Vías de agua y achique",
+              "Prevención y extinción de incendios",
+              "Señales de socorro",
+              "Hombre al agua"
+            ],
+            "cobertura": {
+              "nivel": "sin-hechos",
+              "hechos": 0,
+              "conceptosCubiertos": 0,
+              "conceptosTotal": 8,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "meteorologia",
+            "numero": "UT9",
+            "titulo": "Meteorología",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT9)",
+              "AEMET: interpretación de la predicción marítima"
+            ],
+            "hechos": [
+              "aemet-avisos-maritimos",
+              "aemet-prediccion-maritima"
+            ],
+            "lagunas": [
+              "Presión atmosférica e isobaras",
+              "Temperatura",
+              "Borrascas y anticiclones",
+              "Humedad y punto de rocío",
+              "Nubes y nieblas",
+              "Olas y marejada"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 2,
+              "conceptosCubiertos": 2,
+              "conceptosTotal": 8,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "teoria-navegacion",
+            "numero": "UT10",
+            "titulo": "Teoría de navegación",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 2032/2009 (BOE-A-2010-927)",
+              "Real Decreto 875/2014 (anexo II, UT10)"
+            ],
+            "hechos": [
+              "milla-nautica-metros",
+              "nudo-milla-por-hora",
+              "conversion-horas-minutos",
+              "distancia-velocidad-tiempo",
+              "tiempo-distancia-velocidad",
+              "velocidad-media"
+            ],
+            "lagunas": [
+              "Esfera terrestre: eje, polos y meridianos",
+              "Latitud y longitud",
+              "Rumbo, demora y marcación",
+              "Declinación magnética y desvío",
+              "Corriente y derrota",
+              "Cálculo de distancia, tiempo y velocidad"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 6,
+              "conceptosCubiertos": 1,
+              "conceptosTotal": 7,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "carta-navegacion",
+            "numero": "UT11",
+            "titulo": "Carta de navegación",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, UT11)",
+              "Real Decreto 339/2021 (artículo 12)"
+            ],
+            "hechos": [
+              "milla-nautica-metros",
+              "nudo-milla-por-hora",
+              "material-cartas",
+              "material-publicaciones"
+            ],
+            "lagunas": [
+              "Coordenadas en la carta",
+              "Escala, distancia y rumbo directo",
+              "Corrección total",
+              "Rumbo verdadero y rumbo de aguja",
+              "Situación de estima",
+              "Líneas de posición",
+              "Mareas y sondas"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 4,
+              "conceptosCubiertos": 1,
+              "conceptosTotal": 8,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          }
+        ]
+      },
+      {
+        "id": "py",
+        "nombre": "Patrón de Yate (PY)",
+        "resumen": {
+          "unidades": 4,
+          "conHechos": 4,
+          "sinHechos": 0,
+          "conceptosCubiertos": 6,
+          "conceptosTotal": 26,
+          "hechosUsados": 14,
+          "completa": false
+        },
+        "unidades": [
+          {
+            "id": "py-seguridad",
+            "numero": "UT1",
+            "titulo": "Seguridad en la mar",
+            "riesgo": "alto",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, PY UT1)",
+              "Real Decreto 339/2021 (artículos 7, 8, 9 y 15)"
+            ],
+            "hechos": [
+              "seguridad-chaleco",
+              "seguridad-aro",
+              "seguridad-bengalas",
+              "seguridad-extintores"
+            ],
+            "lagunas": [
+              "Estabilidad transversal",
+              "Estabilidad longitudinal",
+              "Medios de salvamento"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 4,
+              "conceptosCubiertos": 4,
+              "conceptosTotal": 7,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "py-meteorologia",
+            "numero": "UT2",
+            "titulo": "Meteorología",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, PY UT2)",
+              "AEMET: interpretación de la predicción marítima"
+            ],
+            "hechos": [
+              "aemet-avisos-maritimos",
+              "aemet-prediccion-maritima"
+            ],
+            "lagunas": [
+              "Isobaras y gradiente horizontal de presión",
+              "Frentes, borrascas y anticiclones",
+              "Viento de Euler, geostrófico y ciclostrófico",
+              "Humedad y punto de rocío",
+              "Nubes y nieblas",
+              "Olas y corrientes marinas"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 2,
+              "conceptosCubiertos": 1,
+              "conceptosTotal": 7,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "py-nav-teoria",
+            "numero": "UT3",
+            "titulo": "Teoría de Navegación",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, PY UT3)"
+            ],
+            "hechos": [
+              "milla-nautica-metros",
+              "nudo-milla-por-hora",
+              "conversion-horas-minutos",
+              "distancia-velocidad-tiempo",
+              "tiempo-distancia-velocidad",
+              "velocidad-media"
+            ],
+            "lagunas": [
+              "Esfera terrestre y coordenadas",
+              "Rumbo, demora y marcación",
+              "Corrección total",
+              "Cálculo de mareas",
+              "Navegación astronómica",
+              "Triángulo de posición"
+            ],
+            "cobertura": {
+              "nivel": "inicial",
+              "hechos": 6,
+              "conceptosCubiertos": 0,
+              "conceptosTotal": 6,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "py-nav-carta",
+            "numero": "UT4",
+            "titulo": "Navegación carta",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, PY UT4)",
+              "Real Decreto 339/2021 (artículo 12)"
+            ],
+            "hechos": [
+              "milla-nautica-metros",
+              "nudo-milla-por-hora",
+              "distancia-velocidad-tiempo",
+              "tiempo-distancia-velocidad",
+              "material-cartas",
+              "material-publicaciones"
+            ],
+            "lagunas": [
+              "Corrección total",
+              "Rumbo verdadero y demora verdadera",
+              "Situación de estima",
+              "Líneas de posición",
+              "Mareas y sonda"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 6,
+              "conceptosCubiertos": 1,
+              "conceptosTotal": 6,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          }
+        ]
+      },
+      {
+        "id": "cy",
+        "nombre": "Capitán de Yate (CY)",
+        "resumen": {
+          "unidades": 4,
+          "conHechos": 2,
+          "sinHechos": 2,
+          "conceptosCubiertos": 2,
+          "conceptosTotal": 21,
+          "hechosUsados": 5,
+          "completa": false
+        },
+        "unidades": [
+          {
+            "id": "cy-teoria-navegacion",
+            "numero": "UT1",
+            "titulo": "Teoría de navegación",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, CY UT1)"
+            ],
+            "hechos": [],
+            "lagunas": [
+              "Esfera celeste",
+              "Coordenadas astronómicas",
+              "Horizonte visible y horizonte verdadero",
+              "Crepúsculos, orto y ocaso",
+              "Almanaque náutico",
+              "Sextante y altura observada"
+            ],
+            "cobertura": {
+              "nivel": "sin-hechos",
+              "hechos": 0,
+              "conceptosCubiertos": 0,
+              "conceptosTotal": 6,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "cy-nav-calculo",
+            "numero": "UT2",
+            "titulo": "Cálculo de navegación",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, CY UT2)"
+            ],
+            "hechos": [
+              "milla-nautica-metros",
+              "nudo-milla-por-hora",
+              "conversion-horas-minutos"
+            ],
+            "lagunas": [
+              "Hora civil y hora legal",
+              "Ángulo horario",
+              "Arco semidiurno",
+              "Rectas de altura",
+              "Situación astronómica"
+            ],
+            "cobertura": {
+              "nivel": "inicial",
+              "hechos": 3,
+              "conceptosCubiertos": 0,
+              "conceptosTotal": 5,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "cy-meteorologia",
+            "numero": "UT3",
+            "titulo": "Meteorología",
+            "riesgo": "medio",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, CY UT3)",
+              "AEMET: interpretación de la predicción marítima"
+            ],
+            "hechos": [
+              "aemet-avisos-maritimos",
+              "aemet-prediccion-maritima"
+            ],
+            "lagunas": [
+              "La atmósfera y su composición",
+              "Formas tormentosas",
+              "Borrascas tropicales",
+              "Olas y mar de fondo"
+            ],
+            "cobertura": {
+              "nivel": "parcial",
+              "hechos": 2,
+              "conceptosCubiertos": 2,
+              "conceptosTotal": 6,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          },
+          {
+            "id": "cy-ingles",
+            "numero": "UT4",
+            "titulo": "Inglés",
+            "riesgo": "bajo",
+            "fuentesOficiales": [
+              "Real Decreto 875/2014 (anexo II, CY UT4)"
+            ],
+            "hechos": [],
+            "lagunas": [
+              "Publicaciones náuticas en inglés",
+              "Vocabulario del buque",
+              "Rumbos y demoras en inglés",
+              "Mensajes de socorro y seguridad"
+            ],
+            "cobertura": {
+              "nivel": "sin-hechos",
+              "hechos": 0,
+              "conceptosCubiertos": 0,
+              "conceptosTotal": 4,
+              "completa": false,
+              "nota": "Coincidencia léxica con el temario; no acredita dominio completo de la unidad."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "fuentes": {
+    "resumen": {
+      "total": 50,
+      "verificados": 50,
+      "fallidos": 0,
+      "documentos": 6,
+      "documentosFallidos": 0,
+      "modificados": 0,
+      "derivados": 3,
+      "literales": 47
+    },
+    "resultados": [
+      {
+        "id": "milla-nautica-metros",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo. Otras unidades no pertenecientes al SI cuyo valor en unidades SI se obtiene experimentalmente",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "origen": "definicion",
+        "riesgo": "bajo",
+        "evidencia": "distancia milla naútica (d) M 1 M = 1852 m",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "85f3b8f56e2e3d69e5cdbd84510e1e556e6788c26654b84ac6b12da9f90a73e4",
+        "huellaDocumentoActual": "85f3b8f56e2e3d69e5cdbd84510e1e556e6788c26654b84ac6b12da9f90a73e4",
+        "huellaFragmento": "d49314cf50a40af788e7dcbca3d7e703555318cc9561b1007a04724406d09f2c",
+        "fechaConsolidacion": "2020-04-29",
+        "fechaConsolidacionActual": "2020-04-29",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "nudo-milla-por-hora",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo. Otras unidades no pertenecientes al SI cuyo valor en unidades SI se obtiene experimentalmente",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "origen": "definicion",
+        "riesgo": "bajo",
+        "evidencia": "velocidad nudo (f) kn 1 kn = (1852/3600) m/s",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "85f3b8f56e2e3d69e5cdbd84510e1e556e6788c26654b84ac6b12da9f90a73e4",
+        "huellaDocumentoActual": "85f3b8f56e2e3d69e5cdbd84510e1e556e6788c26654b84ac6b12da9f90a73e4",
+        "huellaFragmento": "f62515ca294542fbdf3716a7fd0011554e0eba366546b31f66d65fe1c49dc2b6",
+        "fechaConsolidacion": "2020-04-29",
+        "fechaConsolidacionActual": "2020-04-29",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "conversion-horas-minutos",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo. Unidades SI aceptadas para su uso con el SI",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "origen": "definicion",
+        "riesgo": "bajo",
+        "evidencia": "hora h 1 h = 60 min = 3600 s",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "85f3b8f56e2e3d69e5cdbd84510e1e556e6788c26654b84ac6b12da9f90a73e4",
+        "huellaDocumentoActual": "85f3b8f56e2e3d69e5cdbd84510e1e556e6788c26654b84ac6b12da9f90a73e4",
+        "huellaFragmento": "e3aa7702eb9e650e8bdcd3761ddb0f32179d65a2d3964b8be0de614c4b285dbf",
+        "fechaConsolidacion": "2020-04-29",
+        "fechaConsolidacionActual": "2020-04-29",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "distancia-velocidad-tiempo",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Fórmula derivada de las unidades de velocidad (nudo) y tiempo (hora)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "origen": "formula-derivada",
+        "riesgo": "bajo",
+        "evidencia": null,
+        "derivacion": "Un nudo es una milla náutica por hora (1 kn = 1852/3600 m/s) y una hora tiene 60 minutos. Con velocidad constante en nudos y tiempo en horas: d = v × t, en millas náuticas.",
+        "dependeDe": [
+          "nudo-milla-por-hora",
+          "conversion-horas-minutos"
+        ],
+        "huellaDocumento": null,
+        "huellaFragmento": null,
+        "fechaConsolidacion": "2020-04-29",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": null,
+        "verificadoEl": "2026-12-16",
+        "localizador": null
+      },
+      {
+        "id": "tiempo-distancia-velocidad",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Fórmula derivada de las unidades de velocidad (nudo) y tiempo (hora)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "origen": "formula-derivada",
+        "riesgo": "bajo",
+        "evidencia": null,
+        "derivacion": "De d = v × t, despejando el tiempo: t = d ÷ v. Si la velocidad está en nudos (millas náuticas por hora) y la distancia en millas náuticas, el resultado son horas; para minutos se multiplica por 60.",
+        "dependeDe": [
+          "nudo-milla-por-hora",
+          "conversion-horas-minutos"
+        ],
+        "huellaDocumento": null,
+        "huellaFragmento": null,
+        "fechaConsolidacion": "2020-04-29",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": null,
+        "verificadoEl": "2026-12-16",
+        "localizador": null
+      },
+      {
+        "id": "velocidad-media",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Fórmula derivada de las unidades de velocidad (nudo) y tiempo (hora)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+        "origen": "formula-derivada",
+        "riesgo": "bajo",
+        "evidencia": null,
+        "derivacion": "De d = v × t, despejando la velocidad: v = d ÷ t. La distancia en millas náuticas entre tiempo en horas da nudos.",
+        "dependeDe": [
+          "nudo-milla-por-hora",
+          "conversion-horas-minutos"
+        ],
+        "huellaDocumento": null,
+        "huellaFragmento": null,
+        "fechaConsolidacion": "2020-04-29",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": null,
+        "verificadoEl": "2026-12-16",
+        "localizador": null
+      },
+      {
+        "id": "ripa-vigilancia",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 5",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Todos los buques mantendrán en todo momento una eficaz vigilancia visual y auditiva, utilizando asimismo todos los medios disponibles que sean apropiados a las circunstancias y condiciones del momento, para evaluar plenamente la situación y el riesgo de abordaje.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "d11f58539a1cc12e9dfb176fe72c082483439d7df8fde0b866a14854260eff65",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 5",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-velocidad-seguridad",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 6",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Todo buque navegará en todo momento a una velocidad de seguridad tal que le permita ejecutar la maniobra adecuada y eficaz para evitar el abordaje y pararse a la distancia que sea apropiada a las circunstancias y condiciones del momento.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "e1b6611ac44b93cc49d85d9bcc4b77b47beae48dfa760fa72dd83660fbb6d698",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 6",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-riesgo-abordaje",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 7, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Cada buque hará uso de todos los medios de que disponga a bordo y que sean apropiados a las circunstancias y condiciones del momento, para determinar si existe riesgo de abordaje. En caso de abrigarse alguna duda, se considerará que el riesgo existe.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "62e657e64db8c32449b564a41bacf6734a228ef40f072feae00b8c83b44a3f84",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 7",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-maniobra-antelacion",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 8, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Toda maniobra que se efectúe para evitar un abordaje será llevada a cabo de conformidad con lo dispuesto en las reglas de la presente parte y, si las circunstancias del caso lo permiten, se efectuará en forma clara, con la debida antelación y respetando las buenas prácticas marineras.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "4c76b291c5ad596f24364fd583308264a85a16364c5de464e9c4c4fff5584136",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 8",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-alcance",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 13, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "No obstante lo dispuesto en las Reglas de la Parte B, secciones I y II, todo buque que alcance a otro se mantendrá apartado de la derrota del buque alcanzado.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "f38aaf72aa5c612627d9dae50214ff686677b045f546a7c13481a55681ad3277",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 13",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-vuelta-encontrada",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 14, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Cuando dos buques de propulsión mecánica naveguen de vuelta encontrada a rumbos opuestos o casi opuestos, con riesgo de abordaje, cada uno de ellos caerá a estribor de forma que pase por la banda de babor del otro.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "54ebdf96c19c8b5779077275e2c2a4d8982d08caf18d7869b61d395ed5591694",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 14",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-cruce",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 15",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Cuando dos buques de propulsión mecánica se crucen con riesgo de abordaje, el buque que tenga al otro por su costado de estribor se mantendrá apartado de la derrota de este otro y, si las circunstancias lo permiten, evitará cortarle la proa.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "c15524de815f8e67bdc7cd3edf36541e9ce10337e68893851bd217e4fa90555e",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 15",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-cede-paso",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 16",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Todo buque que esté obligado a mantenerse apartado de la derrota de otro buque maniobrará, en lo posible, con anticipación suficiente y de forma decidida para quedar bien franco del otro buque.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "5c10aa3a2fbbbcbc9fd5c12089223d74cd85db0be35cb98a939d727fb86d1aa5",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 16",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-sigue-rumbo",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 17, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "cuando uno de los dos buques deba mantenerse apartado de la derrota del otro, este último mantendrá su rumbo y velocidad.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "16ac59935060f7cd724228b550a39059d3694228b37b1fadcef4271d25f94cc3",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 17",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-obligaciones-categorias",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 18, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Los buques de propulsión mecánica, en navegación, se mantendrán apartados de la derrota de: i) un buque sin gobierno; ii) un buque con capacidad de maniobra restringida; iii) un buque dedicado a la pesca; iv) un buque de vela.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "feacc45776c3315d66759d745024ddfe77cc4300dc8daeb3550754ff42a755fe",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 18",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-senales-pito",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 34, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "una pitada corta para indicar: «caigo a estribor»; – dos pitadas cortas para indicar: «caigo a babor»; – tres pitadas cortas para indicar: «estoy dando atrás».",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "a9e81c55acf1b647c8ef9252ae7125c650ced2786f86ccf8d2badf2ce6b494cf",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 34",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-senales-niebla",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 35, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Un buque de propulsión mecánica, con arrancada, emitirá una pitada larga a intervalos que no excedan de dos minutos.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "794e1f6533b70f726be295477b5122c09d4eb71e6094f5e0502843667d860282",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 35",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "ripa-senales-atencion",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Regla 36",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "A los efectos de esta Regla se evitará la utilización de luces intermitentes o giratorias de gran intensidad, como las luces estroboscópicas.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaDocumentoActual": "bbef646712cbc0262fce938d6a6bc9a54c100af0e2c127bb68cef2d26c9ef4b9",
+        "huellaFragmento": "b70d701ed6eded62956381d658b0bb2bbacef2afba64a14320ebee5df704ef93",
+        "fechaConsolidacion": "2017-01-13",
+        "fechaConsolidacionActual": "2017-01-13",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Regla 36",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "navegacion-nocturna",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 3, apartado 22",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "definicion",
+        "riesgo": "alto",
+        "evidencia": "Navegación nocturna: Toda navegación que se realiza entre el ocaso y el orto.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "a8750ebf0de4836efe8c631d659472866ee50c7a3aad2ad5922302c46da93927",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 3",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "navegacion-diurna",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 3, apartado 23",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "definicion",
+        "riesgo": "alto",
+        "evidencia": "Navegación diurna: Toda navegación que se realiza entre el orto y el ocaso.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "9e44091ec57bacf8e165df1dee7173e47ee6a5e3d641a23734b28155d6d0487a",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 3",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "eslora-definicion",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 3, apartado 6",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "definicion",
+        "riesgo": "bajo",
+        "evidencia": "Eslora: La distancia medida paralelamente a la línea de flotación de referencia y al eje de la embarcación, entre dos planos verticales perpendiculares al plano central de la embarcación, situados uno en la parte más a proa de la misma y el otro en la parte más a popa.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "54a781c6d0960e9edaa4175b8d5aa034e6cc5b8c450131a4d13eaca27598da31",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 3",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "embarcacion-recreo-definicion",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 3, apartado 1",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "definicion",
+        "riesgo": "alto",
+        "evidencia": "Embarcación de recreo, en adelante embarcación: Toda embarcación de cualquier tipo, con independencia de su medio de propulsión, cuyo casco tenga una eslora (Lh) comprendida entre 2,5 y 24 metros, medida según los criterios fijados en el apartado 6 de este artículo, utilizada para fines deportivos o de recreo.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "c9277bfbf753864b59b7d088717e93045bc786c867fbb3fd96fa90ed6bef5117",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 3",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "licencia-navegacion",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 3, apartado 10",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "definicion",
+        "riesgo": "alto",
+        "evidencia": "Licencia de navegación: Documento emitido por las federaciones de vela y motonáutica, así como por las escuelas náuticas de recreo, bajo su responsabilidad, que habilita al interesado para el gobierno de embarcaciones de recreo y motos náuticas de hasta 6 metros de eslora y una potencia de motor adecuada a las mismas según su fabricante, una vez recibida la formación correspondiente, con sujeción a los requisitos y limitaciones regulados en este real decreto.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "aa792cdd1e474ebd50ca9fe42c2a4b81203af9c187a6b3c93a922de9b0c4bd73",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 3",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "titulos-dependencia",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 6, apartado 2",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "La licencia de navegación y los títulos de patrón para navegación básica y patrón de embarcaciones de recreo se podrán obtener de forma directa. Sin embargo para la obtención de los títulos de patrón de yate y capitán de yate será necesario estar en posesión del título inmediatamente inferior.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "6fbcc43b961bbc95bd03149e38e4fcbdce86040bdd245a481ca1aacd7a98a923",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 6",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "titulos-edad",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 13, apartado 1",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Para obtener los títulos regulados en el artículo anterior, así como la licencia de navegación expedida por las escuelas náuticas de recreo y las federaciones de vela y motonáutica, el interesado deberá tener cumplidos 18 años de edad en el momento en el que realice las pruebas para la obtención de éstos.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "03211b53e6d16cda742323170731e793bb30e4202ed4e66808f8881316079b4f",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 13",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "atribuciones-cy",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 8, apartado a)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Capitán de yate: 1.º Gobierno de embarcaciones de recreo a motor de hasta 24 metros de eslora, que faculta para la navegación sin límites geográficos.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "a0442db69bdfc2853f60d8f97410049d6d4c689c1ade2c6ed2cdca42461ecb39",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 8",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "atribuciones-py",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 8, apartado b)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Patrón de yate: 1.º Gobierno de embarcaciones de recreo a motor de hasta 24 metros de eslora, que faculta para navegar en la zona comprendida entre la costa y una línea paralela a la misma trazada a una distancia de 150 millas náuticas.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "5e52b4d5eebb6f85d193e90d4c2c973cc2dc0506a5092db0eca9c3eca36af1b4",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 8",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "atribuciones-per",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 8, apartado c)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Patrón de embarcaciones de recreo: 1.º Gobierno de embarcaciones de recreo a motor de hasta 15 metros de eslora, que faculta para navegar en la zona comprendida entre la costa y una línea paralela a la misma, trazada a 12 millas de ésta.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "9d107a48e8794cf03c23efee44371c01b5e899845f8c09e3b8ad12843fe9fe11",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 8",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "atribuciones-pnb",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 8, apartado d)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Patrón para navegación básica: 1.º Gobierno de embarcaciones de recreo a motor, de hasta 8 metros de eslora, siempre que la embarcación no se aleje más de 5 millas en cualquier dirección de un puerto, marina o lugar de abrigo.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "5a0c002b64ceae948e45ce0666b9cd474e7c917ef0829fa50966d13e8f16b080",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 8",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "examen-pnb",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo II, apartado 2.B (Examen teórico del PNB)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "El examen se compondrá de 27 preguntas tipo test de formulación independiente entre sí, con cuatro posibles respuestas cada una. Siendo su duración máxima de 45 minutos. 2. El examen se corregirá mediante un doble criterio de valoración, de tal forma que para lograr el aprobado se deberá responder correctamente un mínimo de 17 preguntas, no permitiéndose en ciertas materias, superar un número máximo de errores: a) De Balizamiento, máximo 2 errores permitidos. b) De Reglamento, máximo 5 errores permitidos.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "ba010714173fdae915b5e991a0007c60ccb2db486613539744b62ba89b55e59f",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo II",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "radio-vhf-salvamento",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo II, apartado 1 (Licencia de Navegación)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Además se impartirán nociones básicas para el uso de una estación de radio VHF portátil, limitándose al conocimiento del canal 16, su uso en caso de emergencia y las comunicaciones básicas de rutina, así como la forma de contactar con Salvamento Marítimo (canal 16 y teléfonos 112 y 900 202 202).",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaDocumentoActual": "e88ac05a1dde5bcc8e251d99e443868394829edd074a513999a474db38f35d00",
+        "huellaFragmento": "9a3f7507de9697ec5857a58955bb4ac04d276d1e82f8227926d6ce5cfafe9c06",
+        "fechaConsolidacion": "2025-12-30",
+        "fechaConsolidacionActual": "2025-12-30",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo II",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "zonas-navegacion",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 3, apartado 1",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Se distinguen las siguientes zonas de navegación: a) Zona 1: Zona de navegación ilimitada. b) Zona 2: Navegación en la zona comprendida entre la costa y la línea paralela a la misma trazada a 60 millas náuticas. c) Zona 3: Navegación en la zona comprendida entre la costa y la línea paralela a la misma trazada a 25 millas náuticas. d) Zona 4: Navegación en la zona comprendida entre la costa y la línea paralela a la misma trazada a 12 millas náuticas. e) Zona 5: Navegación en la cual la embarcación no se aleje más de 5 millas de un abrigo o playa accesible. f) Zona 6: Navegación en la cual la embarcación no se aleje más de 2 millas de un abrigo o playa accesible. g) Zona 7: Navegación en aguas costeras protegidas, puertos, radas, rías, bahías abrigadas y aguas protegidas en general.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "b7e576dae6db980585961e51836dee8690b203d3ff09c6defbfc9240a173b686",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 3",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "seguridad-chaleco",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 7, apartado 1",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Las embarcaciones de recreo deberán llevar como mínimo un chaleco salvavidas por persona a bordo, los cuales se completarán con una luz para chaleco salvavidas. No obstante, en las embarcaciones de recreo que naveguen en zonas 4, 5, 6 o 7, que realicen exclusivamente navegaciones diurnas, se podrá prescindir de la luz.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "e08f799c1a93d8043cae712d4451e8176322df855ba090045ed4f2ac5931a0ae",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 7",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "seguridad-aro",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 8",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Las embarcaciones de recreo que naveguen en zonas 1, 2, 3 o 4 deberán llevar un aro salvavidas con luz y rabiza. Además, en zona 1 se deberá llevar un aro salvavidas adicional, que no necesitará ni luz ni rabiza.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "589063d88c03799751c1122be471d83d2a0956429d12bd3a9606117811913c73",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 8",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "seguridad-bengalas",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 9",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "Las embarcaciones de recreo, en función de la zona en la que se encuentren navegando, deberán disponer de las señales de socorro indicadas en la siguiente tabla: Clase de señal Zona 1 Zonas 2 3 Zona 4 Zonas 5 6 Bengalas de mano. 6 6 3 3 Cohetes con luz roja y paracaídas. 6 6 3 - Señales fumígenas flotantes. 2 1 - -",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "cb9817cd32172e73e11fb2c1752e1d1eda685dedab28512d2863180b3aa8de4a",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 9",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "seguridad-extintores",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 15, apartado 3",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "En función de la eslora de la embarcación se deberá llevar el siguiente número de extintores portátiles: L (m) Número y tipo (eficacia mínima) L < 10 y espacio habitable cerrado 1, tipo 34 B 10 <= L < 15 1, tipo 34 B 15 <= L < 20 2, tipo 34 B 20 <= L <= 24 3, tipo 34 B",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "88525fe7f8d58c6de67a5598322825509d6da92c3773a7a7ed7c4e815be26537",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 15",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "fondeo-longitud-linea",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 11, apartado 1",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "medio",
+        "evidencia": "Las embarcaciones de recreo deberán disponer de una línea de fondeo cuya longitud no podrá ser inferior a cinco veces la eslora de la embarcación.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "e17bbe22651b37a61398cc5bcd58e7e647b719c5be23bc0490e19a2a3c4e5f62",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 11",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "fondeo-cadena",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 11, apartado 2",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "medio",
+        "evidencia": "La longitud del tramo de cadena será como mínimo igual a la eslora de la embarcación, excepto en las embarcaciones de recreo menores o iguales de 6 metros de eslora, en las que la línea de fondeo puede estar constituida enteramente por estacha.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "af46477e51bd5c7770301a437431b26e61ced7dd35d123de9499acbad72db76e",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 11",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "material-estachas",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 13, apartado 1.b)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "medio",
+        "evidencia": "Un mínimo de dos estachas de amarre de longitud y resistencia adecuadas a la eslora de la embarcación.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "547901c16c84b58f841b30510735bfc75b508909ceabc1f80608a5adb75d98bb",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 13",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "material-cartas",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 12, apartado 2.c)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "medio",
+        "evidencia": "Cartas náuticas. Se llevarán las cartas actualizadas que cubran los mares por los que se navegue y los portulanos de los puertos que se utilicen, así como los útiles necesarios para su uso.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "6bc3c49cd1bf1b5edaa0f2eaf4419e1b11f48a95489cd5ce53c6ad9b2ccb1d66",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 12",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "material-publicaciones",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Artículo 12, apartado 2.d)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+        "origen": "norma",
+        "riesgo": "medio",
+        "evidencia": "Publicaciones náuticas. Son obligatorios el Derrotero y el Libro de faros y señales de niebla, actualizados de la zona en que navegue, y el Anuario de Mareas del año en curso, excepto en el Mediterráneo.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaDocumentoActual": "736dbe83ad0c3127cadc8f344f28935ff1b2ea4b1727a147689330234fcbf400",
+        "huellaFragmento": "9cefe6f99b89efefbd7d0664cbec1784058c422934aa515082324c61f188270b",
+        "fechaConsolidacion": "2022-07-20",
+        "fechaConsolidacionActual": "2022-07-20",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Artículo 12",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "balizamiento-lateral-babor",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 1835/1983, de 25 de mayo, por el que se adopta para el balizamiento de las costas el sistema de balizamiento marítimo de la Asociación Internacional de Señalización Marítima (AISM)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo, sección 2.3.1",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1983-18385",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "2.3.1 Marcas de babor. Color: Rojo. Forma (boyas): Cilíndrica, de castillete o de espeque.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaDocumentoActual": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaFragmento": "b6137457d0bef9b791a858c1f6c2c6488ab20a5796da80112e0892d570b64ddc",
+        "fechaConsolidacion": "1983-07-04",
+        "fechaConsolidacionActual": "1983-07-04",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "balizamiento-lateral-estribor",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 1835/1983, de 25 de mayo, por el que se adopta para el balizamiento de las costas el sistema de balizamiento marítimo de la Asociación Internacional de Señalización Marítima (AISM)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo, sección 2.3.2",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1983-18385",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "2.3.2 Marcas de estribor. Color: Verde. Forma (boyas): Cónica, de castillete o de espeque.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaDocumentoActual": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaFragmento": "008fafd2b6aaf9c7d97df5dd56a080102c7b650cd0c297d7be9ea0099a19d2df",
+        "fechaConsolidacion": "1983-07-04",
+        "fechaConsolidacionActual": "1983-07-04",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "balizamiento-cardinales",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 1835/1983, de 25 de mayo, por el que se adopta para el balizamiento de las costas el sistema de balizamiento marítimo de la Asociación Internacional de Señalización Marítima (AISM)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo, sección 1.2.2",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1983-18385",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "1.2.2 Marcas cardinales, que se utilizan asociadas al compás del buque, para indicar al navegante dónde están las aguas navegables.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaDocumentoActual": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaFragmento": "d07648d8ee73772380701ab3e69c7b1285add062e6e69689e1e1e74f6c96b5bc",
+        "fechaConsolidacion": "1983-07-04",
+        "fechaConsolidacionActual": "1983-07-04",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "balizamiento-peligro-aislado",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 1835/1983, de 25 de mayo, por el que se adopta para el balizamiento de las costas el sistema de balizamiento marítimo de la Asociación Internacional de Señalización Marítima (AISM)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo, sección 1.2.3",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1983-18385",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "1.2.3 Marcas de peligro aislado, para indicar peligros aislados de dimensiones limitadas, enteramente rodeados de aguas navegables.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaDocumentoActual": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaFragmento": "ea51e558d56e4181a6535648f1367c3018994bc725454a408e899210297a431c",
+        "fechaConsolidacion": "1983-07-04",
+        "fechaConsolidacionActual": "1983-07-04",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "balizamiento-aguas-navegables",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 1835/1983, de 25 de mayo, por el que se adopta para el balizamiento de las costas el sistema de balizamiento marítimo de la Asociación Internacional de Señalización Marítima (AISM)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo, sección 1.2.4",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1983-18385",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "1.2.4 Marcas de aguas navegables, para indicar que las aguas son navegables a su alrededor, por ejemplo: marca de centro de canal.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaDocumentoActual": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaFragmento": "9703e777b75c1ac439037c9e2793569e28ecfc1ffcc481a83f55bfd617feaf1e",
+        "fechaConsolidacion": "1983-07-04",
+        "fechaConsolidacionActual": "1983-07-04",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "balizamiento-especiales",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Real Decreto 1835/1983, de 25 de mayo, por el que se adopta para el balizamiento de las costas el sistema de balizamiento marítimo de la Asociación Internacional de Señalización Marítima (AISM)",
+        "organismo": "Jefatura del Estado",
+        "referencia": "Anexo, sección 1.2.5",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1983-18385",
+        "origen": "norma",
+        "riesgo": "alto",
+        "evidencia": "1.2.5 Marcas especiales, cuyo objetivo principal no es ayudar a la navegación, sino indicar zonas o configuraciones a las que se hace referencia en las publicaciones náuticas.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaDocumentoActual": "0b4bc647d3269a785e867c2e638a89854ef7812eb07eec68b746d9116da42fd3",
+        "huellaFragmento": "f0c38be8febcfadb606cf3fa4d3f2828ecfb47adf10654b8d22744bb621fb03e",
+        "fechaConsolidacion": "1983-07-04",
+        "fechaConsolidacionActual": "1983-07-04",
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-boe",
+        "localizador": "Anexo",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "aemet-avisos-maritimos",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Interpretación de la predicción marítima",
+        "organismo": "Agencia Estatal de Meteorología (AEMET)",
+        "referencia": "Alta mar avisos",
+        "url": "https://www.aemet.es/es/eltiempo/prediccion/maritima/ayuda",
+        "origen": "definicion",
+        "riesgo": "medio",
+        "evidencia": "Se darán cuando se espera que, en las 48 horas siguientes en dicha zona, los vientos alcancen o superen la fuerza 8 de la escala Beaufort en el Atlántico y la fuerza 7 en el Mediterráneo.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "4969a0c8aebac6ea54173e2d21104d53df84ccd6175e78f93dc01f8eb3c103c2",
+        "huellaDocumentoActual": "4969a0c8aebac6ea54173e2d21104d53df84ccd6175e78f93dc01f8eb3c103c2",
+        "huellaFragmento": "27051eef1e76e6e707fd3668997638c099c2f7fa35ddd9fd318314f0357086a6",
+        "fechaConsolidacion": null,
+        "fechaConsolidacionActual": null,
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-aemet",
+        "localizador": "alta avisos",
+        "verificadoEl": "2026-12-16"
+      },
+      {
+        "id": "aemet-prediccion-maritima",
+        "ok": true,
+        "nivel": "verificado",
+        "motivos": [],
+        "titulo": "Interpretación de la predicción marítima",
+        "organismo": "Agencia Estatal de Meteorología (AEMET)",
+        "referencia": "Alta mar",
+        "url": "https://www.aemet.es/es/eltiempo/prediccion/maritima/ayuda",
+        "origen": "definicion",
+        "riesgo": "medio",
+        "evidencia": "Los avisos tienen un alcance de 48 horas, la predicción en texto de 24 horas y los mapas amplían la predicción hasta 5 días.",
+        "derivacion": null,
+        "dependeDe": [],
+        "huellaDocumento": "4969a0c8aebac6ea54173e2d21104d53df84ccd6175e78f93dc01f8eb3c103c2",
+        "huellaDocumentoActual": "4969a0c8aebac6ea54173e2d21104d53df84ccd6175e78f93dc01f8eb3c103c2",
+        "huellaFragmento": "05209967a5f32aae1fe7abaaebae2e61bd85839f9e186cc9f4ae56383175a9ff",
+        "fechaConsolidacion": null,
+        "fechaConsolidacionActual": null,
+        "fechaDescarga": "2026-12-16",
+        "fechaConsulta": "2026-12-16",
+        "fechaRevision": "2026-12-16",
+        "estadoVigencia": "vigente",
+        "metodoExtraccion": "html-a-texto-aemet",
+        "localizador": "alta",
+        "verificadoEl": "2026-12-16"
+      }
+    ]
   },
   "generadas": [
     {
-      "id": "gen2-milla-nautica-metros-1h1rhzh",
-      "unidadId": "teoria-navegacion",
+      "id": "gen3-ripa-sigue-rumbo-0-sztfo6",
+      "unidadId": "ripa",
       "titulaciones": [
+        "ln",
         "pnb",
-        "per",
-        "py",
-        "cy"
+        "per"
       ],
       "conceptos": [
-        "Milla náutica"
-      ],
-      "dificultad": 1,
-      "tipo": "calculo",
-      "enunciado": "Navegas 5 millas náuticas. ¿Qué distancia has recorrido en metros?",
-      "opciones": [
-        "9260 metros",
-        "8045 metros",
-        "5000 metros",
-        "9360 metros"
-      ],
-      "correcta": 0,
-      "explicaciones": [
-        "Correcto: 5 × 1 852 = 9260 metros.",
-        "No es correcto: 1 609 m es una milla terrestre, no una náutica.",
-        "No es correcto: eso sería usar 1 000 m por milla, que es un kilómetro.",
-        "No es correcto: la equivalencia exacta es 1 852 m por milla."
-      ],
-      "explicacion": "Una milla náutica equivale a 1 852 metros.",
-      "fuente": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida · Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
-      "referencia": "Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
-      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
-      "hechos": [
-        "milla-nautica-metros"
-      ],
-      "nivelRiesgo": "bajo",
-      "fechaComprobacion": "2026-12-10",
-      "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:41:03.996Z",
-      "semilla": 3207669965,
-      "versionGenerador": "2.0.0",
-      "procedencia": "conocimiento-verificado",
-      "estado": "pendiente"
-    },
-    {
-      "id": "gen2-nudo-milla-por-hora-uc8wbo",
-      "unidadId": "teoria-navegacion",
-      "titulaciones": [
-        "pnb",
-        "per",
-        "py",
-        "cy"
-      ],
-      "conceptos": [
-        "Nudo"
+        "Buque que cede el paso y buque que sigue a rumbo"
       ],
       "dificultad": 2,
       "tipo": "conceptual",
-      "enunciado": "Una embarcación mantiene 12 nudos. ¿Cuántos metros recorre en una hora?",
+      "enunciado": "Cuando uno de los dos buques debe apartarse de la derrota del otro, ¿qué hace el buque que sigue a rumbo?",
       "opciones": [
-        "22224 metros",
-        "19308 metros",
-        "12000 metros",
-        "24076 metros"
+        "Aumenta la velocidad para salir antes de la zona de riesgo.",
+        "Se detiene hasta que el otro buque pase.",
+        "Cambia de rumbo para facilitar la maniobra del otro.",
+        "Mantiene su rumbo y velocidad."
       ],
-      "correcta": 0,
+      "correcta": 3,
       "explicaciones": [
-        "Correcto: 12 nudos × 1 852 m = 22224 metros en una hora.",
-        "No es correcto: usa la milla terrestre en lugar de la náutica.",
-        "No es correcto: un nudo no es un kilómetro por hora.",
-        "No es correcto: añade una milla de más."
+        "No es correcto: la regla general es mantener rumbo y velocidad.",
+        "No es correcto: no es la regla general; puede actuar si es evidente que el otro no maniobra.",
+        "No es correcto: mantener rumbo y velocidad hace previsible su posición.",
+        "Correcto: la regla 17 obliga al buque que sigue a rumbo a mantener rumbo y velocidad."
       ],
-      "explicacion": "Un nudo equivale a una milla náutica por hora y a 1 852/3 600 metros por segundo.",
-      "fuente": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida · Anexo. Unidades: «velocidad | nudo (f) | kn | 1 kn = (1852/3600) m/s»",
-      "referencia": "Anexo. Unidades: «velocidad | nudo (f) | kn | 1 kn = (1852/3600) m/s»",
-      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+      "explicacion": "Cuando uno de los buques debe apartarse de la derrota del otro, el que sigue a rumbo mantiene su rumbo y velocidad.",
+      "fuente": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA) · Regla 17, apartado a)",
+      "referencia": "Regla 17, apartado a)",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
       "hechos": [
-        "nudo-milla-por-hora"
+        "ripa-sigue-rumbo"
       ],
-      "nivelRiesgo": "bajo",
-      "fechaComprobacion": "2026-12-10",
-      "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:41:03.996Z",
-      "semilla": 1834555812,
-      "versionGenerador": "2.0.0",
+      "nivelRiesgo": "alto",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 1753212822,
+      "versionGenerador": "3.0.0",
       "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
       "estado": "pendiente"
     },
     {
-      "id": "gen2-conversion-horas-minutos-1ey3nrj",
-      "unidadId": "teoria-navegacion",
-      "titulaciones": [
-        "pnb",
-        "per",
-        "py",
-        "cy"
-      ],
-      "conceptos": [
-        "Conversión de horas a minutos"
-      ],
-      "dificultad": 1,
-      "tipo": "conceptual",
-      "enunciado": "Una travesía dura 3 horas. ¿A cuántos minutos equivale?",
-      "opciones": [
-        "180 minutos",
-        "210 minutos",
-        "300 minutos",
-        "150 minutos"
-      ],
-      "correcta": 0,
-      "explicaciones": [
-        "Correcto: 3 × 60 = 180 minutos.",
-        "No es correcto: añade media hora.",
-        "No es correcto: usa 100 minutos por hora.",
-        "No es correcto: quita media hora."
-      ],
-      "explicacion": "Una hora equivale a 60 minutos; un cuarto de hora son 15 minutos.",
-      "fuente": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida · Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
-      "referencia": "Anexo. Otras unidades no pertenecientes al SI de aplicación exclusiva en sectores específicos",
-      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
-      "hechos": [
-        "conversion-horas-minutos"
-      ],
-      "nivelRiesgo": "bajo",
-      "fechaComprobacion": "2026-12-10",
-      "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:41:03.996Z",
-      "semilla": 3080586511,
-      "versionGenerador": "2.0.0",
-      "procedencia": "conocimiento-verificado",
-      "estado": "pendiente"
-    },
-    {
-      "id": "gen2-ripa-vuelta-encontrada-adt7fl",
-      "unidadId": "ripa",
+      "id": "gen3-zonas-navegacion-0-pxhn9f",
+      "unidadId": "seguridad",
       "titulaciones": [
         "pnb",
         "per"
       ],
       "conceptos": [
-        "Vuelta encontrada"
+        "Zonas de navegación"
       ],
       "dificultad": 2,
-      "tipo": "aplicacion",
-      "enunciado": "Dos buques de propulsión mecánica navegan de proa con riesgo de abordaje. ¿Cómo deben maniobrar?",
+      "tipo": "calculo",
+      "enunciado": "¿Hasta cuántas millas de la costa permite navegar la zona 3 de navegación?",
       "opciones": [
-        "El de mayor eslora mantiene rumbo y el otro se aparta.",
-        "Solo cae a estribor el buque que lleva la velocidad mayor.",
-        "Ambos caen a babor para abrirse.",
-        "Cada uno cae a estribor y pasa por la banda de babor del otro."
+        "25 millas náuticas",
+        "12 millas náuticas",
+        "60 millas náuticas",
+        "5 millas náuticas"
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: la zona 3 llega hasta 25 millas de la costa.",
+        "No es correcto: 12 millas corresponde a la zona 4.",
+        "No es correcto: 60 millas corresponde a la zona 2.",
+        "No es correcto: 5 millas corresponde a la zona 5 desde un abrigo o playa accesible."
+      ],
+      "explicacion": "Las zonas de navegación van de la zona 1 (ilimitada) a la zona 7 (aguas costeras protegidas); la zona 3 llega a 25 millas y la zona 5 a 5 millas de un abrigo.",
+      "fuente": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo · Artículo 3, apartado 1",
+      "referencia": "Artículo 3, apartado 1",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+      "hechos": [
+        "zonas-navegacion"
+      ],
+      "nivelRiesgo": "alto",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 1567905027,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-zonas-navegacion-1-1k1evc0",
+      "unidadId": "seguridad",
+      "titulaciones": [
+        "pnb",
+        "per"
+      ],
+      "conceptos": [
+        "Zonas de navegación"
+      ],
+      "dificultad": 2,
+      "tipo": "calculo",
+      "enunciado": "En la zona 5 de navegación, ¿a cuántas millas como máximo puede alejarse la embarcación de un abrigo o playa accesible?",
+      "opciones": [
+        "5 millas",
+        "2 millas",
+        "12 millas",
+        "25 millas"
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: la zona 5 no se aleja más de 5 millas de un abrigo o playa accesible.",
+        "No es correcto: 2 millas corresponde a la zona 6.",
+        "No es correcto: 12 millas corresponde a la zona 4.",
+        "No es correcto: 25 millas corresponde a la zona 3."
+      ],
+      "explicacion": "Las zonas de navegación van de la zona 1 (ilimitada) a la zona 7 (aguas costeras protegidas); la zona 3 llega a 25 millas y la zona 5 a 5 millas de un abrigo.",
+      "fuente": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo · Artículo 3, apartado 1",
+      "referencia": "Artículo 3, apartado 1",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+      "hechos": [
+        "zonas-navegacion"
+      ],
+      "nivelRiesgo": "alto",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 3388479264,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-fondeo-cadena-0-1mm6xe4",
+      "unidadId": "amarre-fondeo",
+      "titulaciones": [
+        "pnb",
+        "per"
+      ],
+      "conceptos": [
+        "Línea de fondeo y cadena"
+      ],
+      "dificultad": 2,
+      "tipo": "calculo",
+      "enunciado": "Una embarcación de recreo de 17 metros de eslora dispone de cadena en la línea de fondeo. ¿Cuál es la longitud mínima del tramo de cadena?",
+      "opciones": [
+        "17 metros",
+        "34 metros",
+        "22 metros",
+        "16 metros"
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: el tramo de cadena debe medir como mínimo la eslora (17 m).",
+        "No es correcto: la norma exige como mínimo la eslora, no el doble.",
+        "No es correcto: la norma no añade cinco metros a la eslora.",
+        "No es correcto: un metro menos no llega al mínimo."
+      ],
+      "explicacion": "El tramo de cadena mide como mínimo la eslora de la embarcación; hasta 6 metros la línea puede ser toda de estacha.",
+      "fuente": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo · Artículo 11, apartado 2",
+      "referencia": "Artículo 11, apartado 2",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+      "hechos": [
+        "fondeo-cadena"
+      ],
+      "nivelRiesgo": "medio",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 3544312972,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-distancia-velocidad-tiempo-0-gqd88t",
+      "unidadId": "teoria-navegacion",
+      "titulaciones": [
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "Distancia = velocidad × tiempo"
+      ],
+      "dificultad": 2,
+      "tipo": "calculo",
+      "enunciado": "Un velero de crucero navega a 9 nudos durante 2 horas. ¿Qué distancia recorre?",
+      "opciones": [
+        "18 millas",
+        "27 millas",
+        "19 millas",
+        "17 millas"
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: 9 nudos × 2 horas = 18 millas náuticas.",
+        "No es correcto: añade una hora de navegación de más.",
+        "No es correcto: el producto exacto no tiene decimales.",
+        "No es correcto: resta una milla al producto."
+      ],
+      "explicacion": "La distancia recorrida en millas náuticas es la velocidad en nudos multiplicada por el tiempo en horas.",
+      "fuente": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida · Fórmula derivada de las unidades de velocidad (nudo) y tiempo (hora)",
+      "referencia": "Fórmula derivada de las unidades de velocidad (nudo) y tiempo (hora)",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+      "hechos": [
+        "distancia-velocidad-tiempo"
+      ],
+      "nivelRiesgo": "bajo",
+      "origenConocimiento": "formula-derivada",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 1011746045,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-distancia-velocidad-tiempo-1-16f88te",
+      "unidadId": "teoria-navegacion",
+      "titulaciones": [
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "Distancia = velocidad × tiempo"
+      ],
+      "dificultad": 2,
+      "tipo": "calculo",
+      "enunciado": "Un velero mantiene 10 nudos de velocidad y navega 5 horas sin cambiar de rumbo. ¿Cuántas millas náuticas recorre?",
+      "opciones": [
+        "50 millas náuticas",
+        "51 millas náuticas",
+        "40 millas náuticas",
+        "55 millas náuticas"
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: 10 × 5 = 50 millas náuticas.",
+        "No es correcto: el producto exacto es entero.",
+        "No es correcto: falta una hora de navegación.",
+        "No es correcto: añade las horas a la distancia en vez de multiplicar."
+      ],
+      "explicacion": "La distancia recorrida en millas náuticas es la velocidad en nudos multiplicada por el tiempo en horas.",
+      "fuente": "Real Decreto 2032/2009, de 30 de diciembre, por el que se establecen las unidades legales de medida · Fórmula derivada de las unidades de velocidad (nudo) y tiempo (hora)",
+      "referencia": "Fórmula derivada de las unidades de velocidad (nudo) y tiempo (hora)",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-927",
+      "hechos": [
+        "distancia-velocidad-tiempo"
+      ],
+      "nivelRiesgo": "bajo",
+      "origenConocimiento": "formula-derivada",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 2565158306,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-ripa-maniobra-antelacion-0-1dsyrrn",
+      "unidadId": "ripa",
+      "titulaciones": [
+        "ln",
+        "pnb",
+        "per"
+      ],
+      "conceptos": [
+        "Maniobras para evitar el abordaje"
+      ],
+      "dificultad": 2,
+      "tipo": "conceptual",
+      "enunciado": "¿Cómo debe ser una maniobra para evitar un abordaje?",
+      "opciones": [
+        "Siempre un cambio de velocidad, nunca de rumbo.",
+        "Una maniobra rápida y sin aviso al otro buque.",
+        "Una sucesión de pequeños cambios de rumbo.",
+        "Clara, con la debida antelación y respetando las buenas prácticas marineras."
       ],
       "correcta": 3,
       "explicaciones": [
-        "No es correcto: en vuelta encontrada no hay un buque con preferencia.",
-        "No es correcto: la regla se aplica a los dos buques de propulsión mecánica.",
-        "No es correcto: caer a babor acerca las bandas y aumenta el riesgo.",
-        "Correcto: es la maniobra que exige la regla 14 en una vuelta encontrada."
+        "No es correcto: cuando hay espacio, cambiar solo de rumbo puede ser la maniobra más eficaz.",
+        "No es correcto: debe ser perceptible y, cuando proceda, indicada con señales.",
+        "No es correcto: la regla 8 evita la sucesión de pequeños cambios; deben ser amplios y perceptibles.",
+        "Correcto: la regla 8 pide una maniobra clara, temprana y conforme a las buenas prácticas."
       ],
-      "explicacion": "En situación de vuelta encontrada, cada buque de propulsión mecánica cae a estribor para pasar por la banda de babor del otro.",
-      "fuente": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para prevenir los abordajes, hecho en Londres el 20 de octubre de 1972 · Regla 14, apartado a)",
-      "referencia": "Regla 14, apartado a)",
+      "explicacion": "La maniobra para evitar el abordaje se efectúa en forma clara, con la debida antelación y respetando las buenas prácticas marineras.",
+      "fuente": "Instrumento de Adhesión de España al Convenio sobre el Reglamento Internacional para Prevenir los Abordajes, 1972 (RIPA) · Regla 8, apartado a)",
+      "referencia": "Regla 8, apartado a)",
       "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-1977-15605",
       "hechos": [
-        "ripa-vuelta-encontrada"
+        "ripa-maniobra-antelacion"
       ],
       "nivelRiesgo": "alto",
-      "fechaComprobacion": "2026-12-10",
-      "fechaRevision": "2026-12-10",
-      "fechaGeneracion": "2026-12-10T16:41:03.996Z",
-      "semilla": 627859425,
-      "versionGenerador": "2.0.0",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 3011494163,
+      "versionGenerador": "3.0.0",
       "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-seguridad-aro-0-1e9aga1",
+      "unidadId": "seguridad",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "Aros salvavidas"
+      ],
+      "dificultad": 1,
+      "tipo": "conceptual",
+      "enunciado": "¿Qué aro salvavidas deben llevar las embarcaciones de recreo que navegan en zonas 1, 2, 3 o 4?",
+      "opciones": [
+        "Dos aros salvavidas en todas las zonas.",
+        "Un aro salvavidas con luz y rabiza.",
+        "Un aro salvavidas sin luz ni rabiza.",
+        "Solo un aro salvavidas si navegan de noche."
+      ],
+      "correcta": 1,
+      "explicaciones": [
+        "No es correcto: el aro adicional solo se exige en zona 1.",
+        "Correcto: en zonas 1 a 4 se exige un aro con luz y rabiza; en zona 1, además, uno extra.",
+        "No es correcto: en zonas 1 a 4 el aro debe llevar luz y rabiza.",
+        "No es correcto: la obligación no depende de navegar de noche."
+      ],
+      "explicacion": "En zonas 1 a 4 se lleva un aro salvavidas con luz y rabiza; en zona 1 se añade otro aro sin luz ni rabiza.",
+      "fuente": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo · Artículo 8",
+      "referencia": "Artículo 8",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+      "hechos": [
+        "seguridad-aro"
+      ],
+      "nivelRiesgo": "alto",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 3038913001,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-material-estachas-0-1bf4etm",
+      "unidadId": "amarre-fondeo",
+      "titulaciones": [
+        "pnb",
+        "per"
+      ],
+      "conceptos": [
+        "Estachas de amarre"
+      ],
+      "dificultad": 1,
+      "tipo": "conceptual",
+      "enunciado": "¿Qué material diverso exige llevar a bordo el Real Decreto 339/2021 en relación con las estachas de amarre?",
+      "opciones": [
+        "Tres estachas de amarre de cualquier longitud.",
+        "Una sola estacha de amarre, sea cual sea la eslora.",
+        "Un mínimo de dos estachas de amarre adecuadas a la eslora de la embarcación.",
+        "Dos estachas solo si la embarcación supera los 15 metros."
+      ],
+      "correcta": 2,
+      "explicaciones": [
+        "No es correcto: el mínimo es dos y deben ser adecuadas a la eslora.",
+        "No es correcto: la norma exige un mínimo de dos.",
+        "Correcto: el artículo 13 exige al menos dos estachas de longitud y resistencia adecuadas.",
+        "No es correcto: la norma no limita la exigencia a esa eslora."
+      ],
+      "explicacion": "Las embarcaciones llevan como mínimo dos estachas de amarre de longitud y resistencia adecuadas a su eslora.",
+      "fuente": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo · Artículo 13, apartado 1.b)",
+      "referencia": "Artículo 13, apartado 1.b)",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+      "hechos": [
+        "material-estachas"
+      ],
+      "nivelRiesgo": "medio",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 2867310346,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-seguridad-chaleco-0-70ax56",
+      "unidadId": "seguridad",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "Chalecos salvavidas"
+      ],
+      "dificultad": 1,
+      "tipo": "conceptual",
+      "enunciado": "¿Cuántos chalecos salvavidas debe llevar como mínimo una embarcación de recreo?",
+      "opciones": [
+        "Los que decida el patrón según el tiempo previsto.",
+        "Uno por persona a bordo.",
+        "Uno por cada dos personas a bordo.",
+        "Solo dos, independientemente de la tripulación."
+      ],
+      "correcta": 1,
+      "explicaciones": [
+        "No es correcto: el mínimo es un chaleco por persona a bordo.",
+        "Correcto: el artículo 7 exige como mínimo un chaleco salvavidas por persona a bordo.",
+        "No es correcto: la norma pide uno por persona a bordo.",
+        "No es correcto: hace falta uno por persona a bordo."
+      ],
+      "explicacion": "Cada embarcación lleva como mínimo un chaleco salvavidas por persona a bordo, con luz; en zonas 4 a 7 de día se puede prescindir de la luz.",
+      "fuente": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo · Artículo 7, apartado 1",
+      "referencia": "Artículo 7, apartado 1",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+      "hechos": [
+        "seguridad-chaleco"
+      ],
+      "nivelRiesgo": "alto",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 423772746,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-seguridad-chaleco-1-17gwocl",
+      "unidadId": "seguridad",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py"
+      ],
+      "conceptos": [
+        "Chalecos salvavidas"
+      ],
+      "dificultad": 2,
+      "tipo": "conceptual",
+      "enunciado": "¿En qué caso se puede prescindir de la luz del chaleco salvavidas?",
+      "opciones": [
+        "En zonas 4, 5, 6 o 7, en navegaciones exclusivamente diurnas.",
+        "Nunca se puede prescindir de la luz del chaleco.",
+        "En cualquier navegación diurna, sea cual sea la zona.",
+        "Cuando se navega cerca de la costa en cualquier zona."
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: la norma permite prescindir de la luz en esas zonas y solo de día.",
+        "No es correcto: la norma prevé esa excepción para zonas 4 a 7 de día.",
+        "No es correcto: la excepción se limita a las zonas 4, 5, 6 o 7.",
+        "No es correcto: la excepción depende de la zona y de que sea de día."
+      ],
+      "explicacion": "Cada embarcación lleva como mínimo un chaleco salvavidas por persona a bordo, con luz; en zonas 4 a 7 de día se puede prescindir de la luz.",
+      "fuente": "Real Decreto 339/2021, de 18 de mayo, por el que se regula el equipo de seguridad y de prevención de la contaminación de las embarcaciones de recreo · Artículo 7, apartado 1",
+      "referencia": "Artículo 7, apartado 1",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2021-8268",
+      "hechos": [
+        "seguridad-chaleco"
+      ],
+      "nivelRiesgo": "alto",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 2628443973,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
+      "estado": "pendiente"
+    },
+    {
+      "id": "gen3-atribuciones-py-0-171wtb2",
+      "unidadId": "legislacion",
+      "titulaciones": [
+        "pnb",
+        "per",
+        "py",
+        "cy"
+      ],
+      "conceptos": [
+        "Atribuciones básicas de las titulaciones de recreo"
+      ],
+      "dificultad": 2,
+      "tipo": "conceptual",
+      "enunciado": "¿Hasta qué distancia de la costa faculta para navegar el título de Patrón de Yate?",
+      "opciones": [
+        "150 millas náuticas.",
+        "60 millas náuticas.",
+        "12 millas náuticas.",
+        "25 millas náuticas."
+      ],
+      "correcta": 0,
+      "explicaciones": [
+        "Correcto: el Patrón de Yate faculta para navegar hasta 150 millas de la costa.",
+        "No es correcto: 60 millas es la zona 2 de navegación.",
+        "No es correcto: 12 millas es el límite básico del PER.",
+        "No es correcto: 25 millas es la zona 3 de navegación, no el límite del PY."
+      ],
+      "explicacion": "El Patrón de Yate faculta para gobernar embarcaciones de recreo a motor de hasta 24 metros y navegar hasta 150 millas de la costa.",
+      "fuente": "Real Decreto 875/2014, de 10 de octubre, por el que se regulan las titulaciones náuticas para el gobierno de las embarcaciones de recreo · Artículo 8, apartado b)",
+      "referencia": "Artículo 8, apartado b)",
+      "fuenteUrl": "https://www.boe.es/buscar/act.php?id=BOE-A-2014-10344",
+      "hechos": [
+        "atribuciones-py"
+      ],
+      "nivelRiesgo": "alto",
+      "origenConocimiento": "norma",
+      "estadoVigencia": "vigente",
+      "fechaComprobacion": "2026-12-16",
+      "fechaRevision": "2026-12-16",
+      "fechaVerificacion": "2026-12-16",
+      "fechaGeneracion": "2026-12-16T15:32:04.972Z",
+      "semilla": 2603256158,
+      "versionGenerador": "3.0.0",
+      "procedencia": "conocimiento-verificado",
+      "origenGeneracion": "determinista",
+      "tipoGeneracion": "plantilla",
+      "modeloIA": null,
+      "proveedorIA": null,
       "estado": "pendiente"
     }
   ],
-  "descartadas": [
-    {
-      "hechoId": "distancia-velocidad-tiempo",
-      "motivo": "Enunciado demasiado parecido a «Una embarcación navega a 6 nudos durante 6 horas. ¿Qué dista» (1.00)."
-    },
-    {
-      "hechoId": "tiempo-distancia-velocidad",
-      "motivo": "Enunciado demasiado parecido a «¿Cuánto tarda una embarcación a 10 nudos en recorrer 5 milla» (1.00)."
-    },
-    {
-      "hechoId": "velocidad-media",
-      "motivo": "Enunciado demasiado parecido a «Una embarcación recorre 12 millas en 2 horas. ¿Cuál es su ve» (1.00)."
-    }
-  ],
+  "generadasIA": [],
+  "descartadas": [],
   "verificacion": {
-    "total": 4,
-    "aprobadas": 4,
+    "total": 12,
+    "aprobadas": 12,
     "rechazadas": 0,
-    "motivos": []
+    "motivos": [],
+    "deterministas": 12,
+    "asistidasIA": 0,
+    "aprobadasDeterministas": 12,
+    "aprobadasIA": 0,
+    "cuarentena": 0
+  },
+  "resumenPreguntas": {
+    "total": 12,
+    "deterministas": 12,
+    "asistidasIA": 0,
+    "aprobadas": 12,
+    "aprobadasDeterministas": 12,
+    "aprobadasIA": 0,
+    "rechazadas": 0,
+    "descartadas": 0,
+    "niveles": {
+      "A": 2,
+      "B": 2,
+      "C": 8
+    },
+    "motivosCuarentena": {},
+    "esProbabilidad": false
   },
   "aprobadas": [
-    "gen2-milla-nautica-metros-1h1rhzh",
-    "gen2-nudo-milla-por-hora-uc8wbo",
-    "gen2-conversion-horas-minutos-1ey3nrj",
-    "gen2-ripa-vuelta-encontrada-adt7fl"
+    "gen3-ripa-sigue-rumbo-0-sztfo6",
+    "gen3-zonas-navegacion-0-pxhn9f",
+    "gen3-zonas-navegacion-1-1k1evc0",
+    "gen3-fondeo-cadena-0-1mm6xe4",
+    "gen3-distancia-velocidad-tiempo-0-gqd88t",
+    "gen3-distancia-velocidad-tiempo-1-16f88te",
+    "gen3-ripa-maniobra-antelacion-0-1dsyrrn",
+    "gen3-seguridad-aro-0-1e9aga1",
+    "gen3-material-estachas-0-1bf4etm",
+    "gen3-seguridad-chaleco-0-70ax56",
+    "gen3-seguridad-chaleco-1-17gwocl",
+    "gen3-atribuciones-py-0-171wtb2"
   ],
   "rechazadas": [],
   "niveles": {
     "A": [
       {
-        "id": "gen2-milla-nautica-metros-1h1rhzh",
+        "id": "gen3-distancia-velocidad-tiempo-0-gqd88t",
         "tipo": "calculo",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
         "hechos": [
-          "milla-nautica-metros"
+          "distancia-velocidad-tiempo"
         ],
         "motivos": [
           "Cálculo o concepto con un hecho comprobado de riesgo bajo."
@@ -243,21 +3055,13 @@
         "publicable": false
       },
       {
-        "id": "gen2-nudo-milla-por-hora-uc8wbo",
-        "tipo": "conceptual",
+        "id": "gen3-distancia-velocidad-tiempo-1-16f88te",
+        "tipo": "calculo",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
         "hechos": [
-          "nudo-milla-por-hora"
-        ],
-        "motivos": [
-          "Cálculo o concepto con un hecho comprobado de riesgo bajo."
-        ],
-        "publicable": false
-      },
-      {
-        "id": "gen2-conversion-horas-minutos-1ey3nrj",
-        "tipo": "conceptual",
-        "hechos": [
-          "conversion-horas-minutos"
+          "distancia-velocidad-tiempo"
         ],
         "motivos": [
           "Cálculo o concepto con un hecho comprobado de riesgo bajo."
@@ -265,13 +3069,143 @@
         "publicable": false
       }
     ],
-    "B": [],
+    "B": [
+      {
+        "id": "gen3-fondeo-cadena-0-1mm6xe4",
+        "tipo": "calculo",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
+        "hechos": [
+          "fondeo-cadena"
+        ],
+        "motivos": [
+          "Contenido correcto que todavía requiere revisión humana."
+        ],
+        "publicable": false
+      },
+      {
+        "id": "gen3-material-estachas-0-1bf4etm",
+        "tipo": "conceptual",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
+        "hechos": [
+          "material-estachas"
+        ],
+        "motivos": [
+          "Contenido correcto que todavía requiere revisión humana."
+        ],
+        "publicable": false
+      }
+    ],
     "C": [
       {
-        "id": "gen2-ripa-vuelta-encontrada-adt7fl",
-        "tipo": "aplicacion",
+        "id": "gen3-ripa-sigue-rumbo-0-sztfo6",
+        "tipo": "conceptual",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
         "hechos": [
-          "ripa-vuelta-encontrada"
+          "ripa-sigue-rumbo"
+        ],
+        "motivos": [
+          "Algún hecho es de riesgo alto (seguridad o normativa)."
+        ],
+        "publicable": false
+      },
+      {
+        "id": "gen3-zonas-navegacion-0-pxhn9f",
+        "tipo": "calculo",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
+        "hechos": [
+          "zonas-navegacion"
+        ],
+        "motivos": [
+          "Algún hecho es de riesgo alto (seguridad o normativa)."
+        ],
+        "publicable": false
+      },
+      {
+        "id": "gen3-zonas-navegacion-1-1k1evc0",
+        "tipo": "calculo",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
+        "hechos": [
+          "zonas-navegacion"
+        ],
+        "motivos": [
+          "Algún hecho es de riesgo alto (seguridad o normativa)."
+        ],
+        "publicable": false
+      },
+      {
+        "id": "gen3-ripa-maniobra-antelacion-0-1dsyrrn",
+        "tipo": "conceptual",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
+        "hechos": [
+          "ripa-maniobra-antelacion"
+        ],
+        "motivos": [
+          "Algún hecho es de riesgo alto (seguridad o normativa)."
+        ],
+        "publicable": false
+      },
+      {
+        "id": "gen3-seguridad-aro-0-1e9aga1",
+        "tipo": "conceptual",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
+        "hechos": [
+          "seguridad-aro"
+        ],
+        "motivos": [
+          "Algún hecho es de riesgo alto (seguridad o normativa)."
+        ],
+        "publicable": false
+      },
+      {
+        "id": "gen3-seguridad-chaleco-0-70ax56",
+        "tipo": "conceptual",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
+        "hechos": [
+          "seguridad-chaleco"
+        ],
+        "motivos": [
+          "Algún hecho es de riesgo alto (seguridad o normativa)."
+        ],
+        "publicable": false
+      },
+      {
+        "id": "gen3-seguridad-chaleco-1-17gwocl",
+        "tipo": "conceptual",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
+        "hechos": [
+          "seguridad-chaleco"
+        ],
+        "motivos": [
+          "Algún hecho es de riesgo alto (seguridad o normativa)."
+        ],
+        "publicable": false
+      },
+      {
+        "id": "gen3-atribuciones-py-0-171wtb2",
+        "tipo": "conceptual",
+        "origenGeneracion": "determinista",
+        "tipoGeneracion": "plantilla",
+        "modeloIA": null,
+        "hechos": [
+          "atribuciones-py"
         ],
         "motivos": [
           "Algún hecho es de riesgo alto (seguridad o normativa)."
@@ -279,6 +3213,19 @@
         "publicable": false
       }
     ]
+  },
+  "muestras": {
+    "bancoConsultado": 282,
+    "hechosBase": 50,
+    "hechosComprobados": 50,
+    "preguntasDeterministas": 12,
+    "preguntasIA": 0,
+    "fragmentosClasificacion": 10
+  },
+  "propuestasIA": {
+    "contradicciones": [],
+    "propuestasHechos": [],
+    "nota": "Las propuestas de IA no entran en la base como hechos comprobados."
   },
   "publicacionAutomatica": false
 }

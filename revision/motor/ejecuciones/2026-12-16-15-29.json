@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "inicio": "2026-12-16T15:29:29.632Z",
+  "estado": "en-curso",
+  "fases": [
+    {
+      "fase": "investigar",
+      "estado": "correcta",
+      "ms": 144758
+    },
+    {
+      "fase": "archivo",
+      "estado": "correcta",
+      "ms": 41
+    },
+    {
+      "fase": "analizar",
+      "estado": "correcta",
+      "ms": 10526
+    },
+    {
+      "fase": "conocimiento",
+      "estado": "correcta",
+      "ms": 3326
+    },
+    {
+      "fase": "agente",
+      "estado": "correcta",
+      "ms": 34
+    },
+    {
+      "fase": "generar",
+      "estado": "correcta",
+      "ms": 59
+    },
+    {
+      "fase": "auditar",
+      "estado": "correcta",
+      "ms": 31
+    },
+    {
+      "fase": "panel",
+      "estado": "correcta",
+      "ms": 17
+    }
+  ]
+}

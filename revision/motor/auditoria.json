@@ -1,18 +1,20 @@
 {
   "version": 1,
-  "actualizado": "2026-12-10T16:41:04.212Z",
+  "actualizado": "2026-12-16T15:32:08.436Z",
   "resumen": {
-    "total": 1,
-    "aprobadas": 0,
+    "total": 2,
+    "aprobadas": 1,
     "cuarentena": 1,
     "motivos": [
       "cuarentena"
     ]
   },
-  "aprobadas": [],
+  "aprobadas": [
+    "gen-escala-carta-1csxyz6"
+  ],
   "cuarentena": [
     {
-      "id": "gen-ripa-vuelta-encontrada-1mvbnrj",
+      "id": "gen-ripa-vuelta-encontrada-1f6ga71",
       "tarjetaId": "ripa-vuelta-encontrada",
       "errores": [
         "cuarentena: el conocimiento de esta tarjeta no está revisado."

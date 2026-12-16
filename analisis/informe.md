@@ -1,4 +1,4 @@
-# Análisis de exámenes · 2026-12-10
+# Análisis de exámenes · 2026-12-16
 
 Documentos analizados: 6. Preguntas clasificadas: 1089.
 

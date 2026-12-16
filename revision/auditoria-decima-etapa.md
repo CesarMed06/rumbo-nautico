@@ -33,8 +33,9 @@ están en `revision/motor/`.
   navegador porque falta `libglib-2.0.so.0` en esta máquina.
 - Pruebas: **verificado**. 365 pruebas en 32 archivos, `npx tsc --noEmit` sin errores, `npm run
   build` correcto y `npm run motor` completo con salida 0.
-- Actions desde la rama: **pendiente**. Se añadió `integracion/quinta-etapa` a `on.push` de
-  `.github/workflows/ci.yml`; no se ha visto todavía una ejecución remota.
+- Actions desde la rama: **verificado**. Se añadió `integracion/quinta-etapa` a `on.push` de
+  `.github/workflows/ci.yml`. La ejecución 49837423976 (commit `eec34d2`) pasó `check` y `e2e`
+  con 41 pruebas de navegador correctas.
 
 ---
 
@@ -278,11 +279,10 @@ sólida va a cuarentena. La IA no se autoaprueba.
 El panel avisa de que los recuentos de exámenes no son probabilidades y de que las propuestas de
 IA no son hechos verificados. Se regeneró `src/data/motor-resumen.json` con la pasada real.
 
-Verificación: `npx tsc --noEmit` sin errores y `npm run build` correcto. **No se ha visto en
-navegador**: se intentó `npx playwright test`; se descargó Chromium headless 125.7 MiB, pero el
-binario no arranca porque falta `libglib-2.0.so.0` en el sistema. Los 41 casos de Playwright
-fallaron al lanzar el navegador. Debe revisarse visualmente `/inteligencia` en un entorno con las
-bibliotecas del sistema (el job `e2e` de CI las instala en Ubuntu).
+Verificación: `npx tsc --noEmit` sin errores, `npm run build` correcto y el job `e2e` de CI
+(Chromium en Ubuntu) pasó 41 pruebas, incluidas las de `/inteligencia` sin desbordamiento de 320 a
+1440 px. En esta VM `npx playwright test` no arranca porque falta `libglib-2.0.so.0`; por eso la
+revisión visual manual sigue **pendiente**.
 
 ---
 
@@ -292,8 +292,11 @@ bibliotecas del sistema (el job `e2e` de CI las instala en Ubuntu).
 - `npx vitest run`: **365 pruebas en 32 archivos, todas correctas**.
 - `npm run build`: **correcto** (TypeScript, pruebas y `vite build`).
 - `npm run motor`: **salida 0 en 158,8 s**, sin publicación automática.
-- `npx playwright test`: **fallido por entorno**, no por la aplicación (falta
-  `libglib-2.0.so.0`); no se pudo verificar visualmente.
+- `npx playwright test` en la VM: **fallido por entorno** (falta `libglib-2.0.so.0`).
+- CI de GitHub Actions en la rama (run 49837423976, commit `eec34d2`): **check y e2e
+  correctos**, con 41 pruebas de Playwright en Chromium. La primera ejecución en la rama (`b2f7193`)
+  falló en `e2e` y destapó dos problemas corregidos después: recarga de la página en la primera
+  visita del service worker (`src/main.tsx`) y dos expectativas antiguas en `e2e/nautema.spec.ts`.
 
 Nuevas pruebas de esta tanda:
 
@@ -351,12 +354,11 @@ Pasada real del pipeline:
 3. **DNS rebinding**: ventana teórica documentada entre resolución DNS y conexión; no eliminada.
 4. **Fuentes**: IHM falla por TLS y no se usa; Asturias, Cantabria, Melilla, Salvamento y
    `dgmm-titulaciones` siguen con error de red o 404.
-5. **Playwright**: no se pudo probar visualmente en esta máquina por falta de bibliotecas del
-   sistema.
-6. **Actions**: `.github/workflows/ci.yml` incluye ahora `integracion/quinta-etapa` en `push`, pero
-   no se ha visto una ejecución remota al cerrar esta auditoría. `motor.yml` sigue dependiendo de
-   `schedule`/`workflow_dispatch`, que GitHub solo permite desde la rama predeterminada mientras el
-   archivo no esté en `main`.
+5. **Revisión visual manual**: Playwright pasa en CI, pero no se ha podido revisar el panel a ojo
+   en esta VM por falta de bibliotecas del sistema (`libglib-2.0.so.0`).
+6. **Motor programado**: `motor.yml` sigue dependiendo de `schedule`/`workflow_dispatch`, que
+   GitHub solo permite desde la rama predeterminada mientras el archivo no esté en `main`. El CI
+   de cambios (`ci.yml`) ya se ejecuta en `integracion/quinta-etapa`.
 7. **Publicación**: sigue desactivada; ninguna pregunta nueva se ha publicado automáticamente.
 
 ### Respuestas a los criterios de cierre
@@ -385,4 +387,5 @@ Pasada real del pipeline:
 - Rama `integracion/quinta-etapa`, base `80bfc23`.
 - `main` intacta; sin merge y sin despliegue.
 - Commits de la tanda: ver `git log 80bfc23..HEAD` y el mensaje final.
+- `HEAD` al cerrar: `eec34d2`; CI de la rama en verde (run 49837423976).
 - Publicación automática: desactivada.

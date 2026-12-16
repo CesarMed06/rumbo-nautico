@@ -1,7 +1,9 @@
 # Motor autónomo de NAUTEMA
 
-Documentación de la octava tanda. El motor investiga fuentes oficiales, mantiene el archivo,
-analiza exámenes, genera preguntas originales y publica solo lo que supera un auditor.
+Documentación de la décima tanda. El motor investiga fuentes oficiales, mantiene el archivo,
+analiza exámenes, verifica en línea sus fuentes de conocimiento, genera preguntas originales
+y, si se activa un proveedor, ejecuta tareas de IA dentro del pipeline. La publicación sigue
+siendo manual y la publicación automática está desactivada.
 
 El comando principal es `npm run motor`: ejecuta el pipeline completo sin publicar. La
 publicación sigue siendo manual (`npm run motor:publicar`) y exige auditoría dentro de la
@@ -32,16 +34,21 @@ archivo nacional ──► estados, parejas cuestionario/plantilla, publicables
 analizador ──► frecuencias, muestra, repetición y cobertura
         │
         ▼
-base de conocimiento ──► hechos con fuente, referencia y evidencia
+base de conocimiento ──► hechos v2: huella del documento + huella del fragmento
+        │
+        ├──► verificación en línea ──► fragmento, referencia, vigencia y consolidación
+        ├──► mapa de titulaciones ──► cobertura honesta y lagunas por unidad
         │
         ▼
 agente investigador ──► lagunas, cambios y propuestas con evidencia
         │
         ▼
-generador ──► preguntas desde hechos comprobados
+generador determinista ──► preguntas desde hechos comprobados
+        │
+        ├──► IA opcional (5 tareas, límites y registro) ──► propuestas y revisión
         │
         ▼
-verificador ──► cálculo independiente, fuente, coherencia y duplicados
+verificador ──► cálculo independiente, fuente, coherencia, vigencia y duplicados
         │
         ▼
 riesgo A/B/C ──► publicación automática desactivada
@@ -61,7 +68,8 @@ panel /inteligencia y práctica adaptativa
 | Archivo | Función |
 | --- | --- |
 | `engine/fuentes.mjs` | Valida el registro central y resume estados. |
-| `engine/lib/red.mjs` | Descargas con lista blanca, bloqueo de destinos internos, control de redirecciones y límite de tamaño en flujo. |
+| `engine/lib/red.mjs` | Descargas seguras: IPv4/IPv6 normalizadas, IP literales bloqueadas salvo autorización exacta, DNS resuelto, redirecciones validadas y límite de tamaño en flujo. |
+| `engine/descargas.mjs` | Política de descarga heredada de la fuente; si no hay fuente o política, no se descarga. |
 | `engine/lib/cache-estado.mjs` | Valida y compara el estado del repositorio con el restaurado de la caché. |
 | `engine/lib/pdf.mjs` | Lector de PDF sin dependencias: texto, páginas y metadatos. |
 | `engine/lib/nombres.mjs` | Clasifica documentos por nombre y URL. |
@@ -69,13 +77,16 @@ panel /inteligencia y práctica adaptativa
 | `engine/archivo.mjs` | Estados documentales, parejas y publicabilidad. |
 | `engine/analizador.mjs` | Extrae preguntas para estadísticas internas y calcula tendencias. |
 | `engine/conocimiento.mjs` | Tarjetas antiguas de conocimiento revisado. |
-| `engine/conocimiento-verificado.mjs` | Base de hechos con fuente, referencia, evidencia y estados. |
+| `engine/conocimiento-verificado.mjs` | Base v2 de hechos con huella del documento, huella del fragmento, referencia, fechas, vigencia y estados. |
+| `engine/verificacion-fuentes.mjs` | Verificación en línea: descarga el documento oficial y comprueba consolidación, vigencia, huella, referencia y fragmento. |
+| `engine/mapa-conocimiento.mjs` | Matriz nacional LN/PNB/PER/PY/CY con cobertura léxica, lagunas, riesgo y fuentes necesarias. |
 | `engine/agente.mjs` | Agente que detecta lagunas y cambios, y propone con evidencia. |
-| `engine/generador-conocimiento.mjs` | Genera preguntas desde hechos comprobados. |
+| `engine/generador-conocimiento.mjs` | Genera preguntas deterministas desde hechos comprobados con plantillas por hecho. |
 | `engine/verificador.mjs` | Revisión semántica independiente de la pregunta. |
 | `engine/riesgo.mjs` | Niveles A, B y C. Publicación automática desactivada. |
-| `engine/ia/proveedor.mjs` | Proveedor compatible con OpenAI, desactivado por defecto. |
-| `engine/ia/tareas.mjs` | Cinco tareas de IA con contrato de salida validado. |
+| `engine/ia/proveedor.mjs` | Proveedor compatible con OpenAI, desactivado por defecto, con validación de `baseUrl`, límites y bloqueo de redirecciones. |
+| `engine/ia/tareas.mjs` | Cinco tareas de IA con contrato de salida validado y neutralización de etiquetas externas. |
+| `engine/ia/motor-ia.mjs` | Integración de las cinco tareas en el pipeline, con estados, consumo, errores y propuestas separadas. |
 | `engine/generador.mjs` | Genera preguntas originales con semilla reproducible. |
 | `engine/auditor.mjs` | Comprobaciones deterministas y recálculo. |
 | `engine/publicador.mjs` | Publicación, límite, huellas, historial y reversión. |
@@ -96,6 +107,7 @@ node scripts/motor.mjs investigar --fuente dgmm-examenes --max 2
 node scripts/motor.mjs archivo
 node scripts/motor.mjs analizar
 node scripts/motor.mjs conocimiento
+node scripts/motor.mjs verificar-conocimiento
 node scripts/motor.mjs agente
 node scripts/motor.mjs generar
 node scripts/motor.mjs auditar
@@ -111,13 +123,31 @@ Opciones: `--fuente id` (repetible), `--max N` y `--sin-descargas`.
 
 Cada URL pasa por `motivoDeBloqueo` antes de descargarse, y también cada salto de redirección.
 Se bloquean `localhost`, dominios `.local`, IPv4 privadas, link-local, reservadas, multicast y la
-dirección de metadatos `169.254.169.254`, incluida la forma decimal de una IPv4. No se aceptan
-credenciales en la URL ni cambios de protocolo que no sean de HTTP a HTTPS.
+dirección de metadatos `169.254.169.254`, y sus equivalentes IPv6 (loopback, link-local, única local,
+multicast, IPv4 mapeada). Se normalizan formatos alternativos de IPv4 (decimal, octal, hexadecimal
+y partes abreviadas) y de IPv6 (zona, `::`, IPv4 incrustada).
 
-Cada fuente autoriza su propio host y sus URL alternativas. Un CDN externo solo se acepta si la
-fuente lo declara en `dominiosCdn`; hoy ocurre con `boe.es` y `ceuta.es`. El tamaño se comprueba por
-la cabecera y mientras llega el cuerpo, y se corta al superar el límite. Cada rechazo se anota en el
-informe de la pasada.
+**Ninguna IP literal se acepta por defecto**, sea IPv4 o IPv6 pública. Solo se admite si la dirección
+exacta figura en la lista blanca. Una IPv6 literal ya no puede saltarse la lista, que es el defecto
+corregido en esta tanda. No se aceptan comodines, credenciales en la URL ni cambios de protocolo que
+no sean de HTTP a HTTPS. La lista blanca usa dominios concretos y sin comodines; un dominio autorizado
+no cubre un subdominio de otro dominio ni un host que solo lo contenga como sufijo (`www.boe.es.evil.org`).
+
+Cuando se usa la red real, antes de cada petición se resuelve el DNS del host y se rechaza si alguna
+dirección es privada, local o reservada. Cada fuente autoriza su propio host y sus URL alternativas;
+un CDN externo solo se acepta si la fuente lo declara en `dominiosCdn`. El tamaño se comprueba por la
+cabecera y mientras llega el cuerpo. Cada rechazo se anota en el informe de la pasada.
+
+**Límite conocido de DNS rebinding:** la resolución y `fetch` son dos operaciones distintas; `fetch`
+no permite fijar la dirección IP resuelta. Entre la comprobación DNS y la conexión queda una ventana
+teórica en la que un DNS malicioso podría cambiar la respuesta. Se mitiga resolviendo en cada salto y
+bloqueando IP literales, pero cerrar del todo esa ventana exigiría un cliente HTTP que conecte a la IP
+validada con el SNI del host. Se documenta como limitación abierta.
+
+Todas las descargas de documentos heredan la política de su fuente con `engine/descargas.mjs`. Si no
+se puede determinar la fuente o su política, el documento no se descarga. Esto incluye la segunda
+descarga de PDF que hace `comandoAnalizar`; una prueba comprueba que ese comando usa
+`descargarDocumentoAnalisis` y no una descarga directa.
 
 ## Caché de estado
 
@@ -128,35 +158,74 @@ con estado `fallida`. Nada de una pasada rota se guarda como válido.
 
 ## Conocimiento verificado
 
-`normativa/conocimiento/hechos.json` contiene hechos, no tarjetas. Cada hecho declara unidad,
-titulaciones, concepto, enunciado, valor o regla, organismo, título, referencia exacta, URL, páginas,
-fragmento de evidencia, huella del fragmento, fechas de consulta y revisión, territorio, jurisdicción,
-estado y riesgo.
+`normativa/conocimiento/hechos.json` (versión 2) contiene hechos, no tarjetas. Cada hecho declara
+unidad, titulaciones, concepto, enunciado, origen, organismo, título, referencia exacta, URL, fechas
+de descarga, consulta y revisión, fecha de consolidación, versión, estado de vigencia, método de
+extracción, territorio, jurisdicción, estado y riesgo.
+
+Procedencia separada:
+
+- `huellaDocumento`: SHA-256 del texto normalizado del documento oficial completo (para el BOE, el
+  bloque `#textoxslt`; para AEMET, `.texto_normal`).
+- `huellaFragmento`: SHA-256 del fragmento citado (`evidencia`).
+- Los hechos `norma` y `definicion` exigen ambas huellas, `evidencia`, `fechaDescarga`,
+  `metodoExtraccion`, `fechaConsolidacion` y `estadoVigencia`.
+- Los hechos `formula-derivada` y `calculo` son fórmulas derivadas: no llevan cita literal, llevan
+  `dependeDe` y `derivacion`, y no se presentan como frases del Real Decreto.
 
 Estados: `comprobado`, `pendiente`, `historico`, `sustituido` y `contradictorio`. Solo los
-comprobados se usan para generar. La huella es la del fragmento citado, no la del PDF completo, y la
-validación falla si la evidencia no coincide con la huella.
+comprobados se usan para generar. La huella del fragmento, por sí sola, no demuestra procedencia:
+`engine/verificacion-fuentes.mjs` descarga el documento oficial y falla si la URL no es autorizada,
+si el documento no se puede descargar, si la fecha de consolidación o la huella del documento han
+cambiado, si la norma figura derogada, si la referencia no se localiza o si el fragmento no aparece
+literalmente. Un hecho que falla se degrada a `pendiente` en memoria y no se usa.
 
-Los primeros hechos vienen del anexo del Real Decreto 2032/2009 (milla náutica y nudo) y de la regla
-14 del RIPA publicado en el BOE. El RIPA queda marcado como riesgo alto.
+Base actual: **50 hechos** (47 literales y 3 derivados) de seis documentos oficiales: Real Decreto
+2032/2009 (unidades), RIPA (reglas 5, 6, 7, 8, 13, 14, 15, 16, 17, 18, 34, 35 y 36), Real Decreto
+875/2014 (definiciones, títulos, atribuciones, edad, examen PNB y VHF), Real Decreto 339/2021
+(zonas de navegación, chalecos, aros, bengalas, extintores, fondeo y material náutico), Real Decreto
+1835/1983 (balizamiento de la Región A) y la página de interpretación de la predicción marítima de
+AEMET. Las fechas de consolidación se leen del propio documento en cada verificación.
+
+`engine/mapa-conocimiento.mjs` cruza el temario oficial del anexo II del RD 875/2014 con los hechos
+comprobados. La matriz tiene 5 titulaciones y 26 unidades (LN 1, PNB 6, PER 11, PY 4, CY 4) con
+conceptos, hechos, fuentes oficiales necesarias, riesgo y lagunas. La cobertura es una coincidencia
+léxica transparente y **nunca** se declara completa; no mezcla unidades de titulaciones con temarios
+distintos.
 
 ## Proveedores de IA
 
 La IA está desactivada por defecto. Se configura solo con variables de entorno:
 `NAUTEMA_IA_PROVEEDOR`, `NAUTEMA_IA_BASE_URL`, `NAUTEMA_IA_MODELO`, `NAUTEMA_IA_CLAVE`,
-`NAUTEMA_IA_TIMEOUT_MS`, `NAUTEMA_IA_MAX_TOKENS`, `NAUTEMA_IA_MAX_PETICIONES` y
-`NAUTEMA_IA_TEMPERATURA`.
+`NAUTEMA_IA_TIMEOUT_MS`, `NAUTEMA_IA_MAX_TOKENS`, `NAUTEMA_IA_MAX_TOKENS_TOTALES`,
+`NAUTEMA_IA_MAX_PETICIONES`, `NAUTEMA_IA_MAX_RESPUESTA_BYTES` y `NAUTEMA_IA_TEMPERATURA`.
 
-Proveedores admitidos: `openai`, `compatible` (cualquier API compatible con OpenAI) y `local` para
-desarrollo. En GitHub Actions no se usa el modo local: depende de un equipo encendido. La clave
-nunca se escribe en un informe ni se envía al navegador. El registro
-`normativa/conocimiento/proveedores-ia.json` no copia precios: obliga a confirmarlos con el
-proveedor.
+Proveedores admitidos: `openai`, `compatible` y `local` para desarrollo. Validación de `baseUrl`:
+- `openai`: solo `https://api.openai.com` (sin puerto no estándar, sin credenciales, query ni fragmento).
+- `compatible`: solo `https`, nombre de dominio completo y público; prohibidas las IP literales,
+  `localhost`, `.local`, `.internal`, credenciales y query.
+- `local`: solo loopback (`localhost`, `127.0.0.1` o `::1`), con HTTP o HTTPS.
 
-Las cinco tareas (generar, clasificar, revisar, contradicciones y originalidad) devuelven JSON con
-forma fija y se validan. Si no hay proveedor, fallan con un motivo y el motor sigue por la vía
-determinista. El contenido externo se envuelve entre etiquetas y se trata como dato, nunca como
-orden.
+Antes de cada petición se comprueba el DNS resuelto cuando se usa red real. Las redirecciones se
+bloquean con `redirect: 'error'` y se comprueba que el origen de la respuesta sea el configurado;
+la clave nunca se envía a otro origen. Límites por ejecución: peticiones, tokens por respuesta,
+tokens totales, tamaño de respuesta y timeout. El estado público del panel muestra proveedor, modelo,
+host, límites y consumo, nunca la clave. El registro `normativa/conocimiento/proveedores-ia.json` no
+copia precios: obliga a confirmarlos con el proveedor.
+
+`engine/ia/motor-ia.mjs` ejecuta realmente las cinco tareas dentro de `comandoConocimiento`:
+1. Generación de preguntas desde hechos comprobados (`origenGeneracion: "ia"`, `tipoGeneracion: "ia-asistida"`).
+2. Clasificación de documentos y fragmentos en unidades del temario.
+3. Revisión semántica de las candidatas (primero las de IA; las deterministas se copian sin modificar).
+4. Detección de contradicciones frente a hechos pendientes o propuestos.
+5. Evaluación de originalidad de las preguntas asistidas por IA.
+
+Estados de IA en el panel: `desactivada`, `disponible`, `limitada` (cuota, tokens, tamaño o tiempo)
+y `fallida` (clave incorrecta, red, contrato inválido). Cualquier fallo se registra y el pipeline
+continúa por la vía determinista. Las respuestas inválidas se descartan. La IA no añade hechos
+verificados: las contradicciones y los hechos nuevos quedan como propuestas separadas de la base.
+El contenido externo se envuelve entre etiquetas `<externo>` y neutraliza etiquetas de cierre o de rol
+maliciosas antes de enviarse.
 
 ## Agente investigador
 
@@ -225,13 +294,17 @@ una probabilidad para toda España, y el panel lo dice con esas palabras.
 
 ## Generador desde hechos
 
-`engine/generador-conocimiento.mjs` construye cada pregunta a partir de un hecho comprobado. El
-cálculo se hace con código; la pregunta guarda los identificadores de los hechos, la referencia y la
-URL de la fuente. Los tipos son conceptual, cálculo y aplicación de regla. Se genera una pregunta por
-hecho y plantilla, con cifras y contexto distintos.
+`engine/generador-conocimiento.mjs` (v3.0.0) construye cada pregunta determinista a partir de un
+hecho comprobado. El cálculo se hace con código; la pregunta guarda hechos, fuente, referencia, URL,
+fecha de verificación, `origenGeneracion: "determinista"`, `tipoGeneracion: "plantilla"` y
+`modeloIA: null`. Los tipos son conceptual, cálculo y aplicación de regla. Cada hecho tiene hasta dos
+plantillas con contextos, opciones y explicaciones por opción distintas; hay 55 plantillas para 50
+hechos. Las preguntas de IA se etiquetan como `origenGeneracion: "ia"`, nunca llevan nivel A y sus
+opciones numéricas sin recálculo verificable van a cuarentena.
 
 Se descarta una pregunta si se parece demasiado al banco (≥ 0,82) o si repite la misma estructura y
-las mismas cifras que otra del lote.
+las mismas cifras que otra del lote. Los distractor se generan con cuidado para no producir opciones
+repetidas; no se generan cien variantes cambiando solo los números.
 
 ## Generador de tarjetas (legado)
 
@@ -263,17 +336,23 @@ Cualquier error bloquea la publicación. Los avisos no bloquean, pero se revisan
 
 ## Verificador
 
-`engine/verificador.mjs` no confía en el generador. Recalcula por su cuenta cada cifra, comprueba que
-la respuesta marcada coincide con el hecho citado, que la URL y la referencia existen en la base,
-que la evidencia no está manipulada, que la normativa sigue vigente y que no hay ambigüedad,
-distractores absurdos ni duplicados semánticos. Un cálculo que no se puede comprobar va a cuarentena.
+`engine/verificador.mjs` no confía en el generador. Recalcula por su cuenta los cálculos (millas,
+nudos, distancia/velocidad/tiempo, fondeo 5 × eslora, cadena, bengalas por zona, extintores por
+eslora, zonas de navegación, examen PNB y canal VHF 16) y comprueba que la respuesta marcada coincide
+con el hecho citado. Valida que la URL del hecho es oficial, que `huellaFragmento` coincide con la
+evidencia, que un hecho derivado declara dependencias comprobadas y `derivacion`, que el hecho está
+vigente y comprobado, que la explicación por opción es coherente y que no hay ambigüedad, distractores
+absurdos ni duplicados semánticos. Una revisión de IA negativa, una pregunta de IA con opciones
+numéricas no recalculables o un cálculo no comprobable van a cuarentena.
 
 ## Niveles de riesgo
 
-- **A**: cálculo o concepto con un hecho comprobado de riesgo bajo. Podría publicarse solo cuando el
-  sistema lo demuestre, pero la publicación automática está desactivada.
-- **B**: contenido correcto que necesita revisión humana.
-- **C**: cuarentena por seguridad, contradicción, ambigüedad o evidencia insuficiente.
+- **A**: cálculo o concepto determinista con un hecho comprobado de riesgo bajo. Podría publicarse
+  solo cuando el sistema lo demuestre, pero la publicación automática está desactivada. Una pregunta
+  asistida por IA nunca es nivel A.
+- **B**: contenido correcto que necesita revisión humana, incluidas todas las preguntas asistidas por IA.
+- **C**: cuarentena por seguridad, normativa de navegación, contradicción, ambigüedad, revisión de IA
+  negativa, evidencia insuficiente o hecho no vigente.
 
 `puedePublicarAutomaticamente` devuelve siempre `permitido: false` en esta tanda, con el motivo.
 
@@ -331,13 +410,17 @@ sube informes como artefacto. No publica ni modifica el repositorio.
 - La clasificación llega a unidad, no a concepto fino. Las preguntas mezcladas de la DGMM no se
   separan por titulación en las estadísticas.
 - Tres fuentes siguen inaccesibles desde la red del proyecto: Asturias, Cantabria y Melilla.
-- La base de conocimiento tiene siete hechos comprobados y una plantilla por hecho. La variedad es
-  limitada: ampliarla exige más hechos con fuente, no más plantillas sobre los mismos datos.
-- La IA no se ha probado contra un proveedor real en esta tanda: no hay clave. Las pruebas usan un
-  servidor simulado.
-- El clasificador y el detector de contradicciones con IA existen como tarea, pero no se ejecutan en
-  el pipeline diario porque no hay proveedor configurado.
-- Playwright no se pudo ejecutar en la máquina de desarrollo de esta tanda.
+- La base de conocimiento tiene 50 hechos comprobados y 55 plantillas; la cobertura sigue siendo
+  parcial: faltan maniobras, emergencias, meteorología avanzada, navegación astronómica y CY.
+- La IA no se ha probado contra un proveedor real en esta tanda: no hay clave. Las pruebas usan
+  clientes y servidores simulados. Queda pendiente medir coste real y latencia.
+- La clasificación de documentos en el pipeline depende de la cola de documentos y solo se ejecuta si
+  hay proveedor; sin proveedor el panel la muestra como omitida.
+- Fuentes con error de red en la pasada real: las que ya eran inaccesibles desde esta máquina
+  (Asturias, Cantabria, Melilla y otras). IHM sigue fallando por TLS y no se usa como fuente.
+- La ventana teórica de DNS rebinding está documentada y no se elimina del todo.
+- Playwright no se pudo ejecutar en la máquina de desarrollo: Chromium no arranca por bibliotecas
+  ausentes. CI instala Chromium en Ubuntu.
 
 ## Cómo añadir una fuente
 
@@ -349,14 +432,19 @@ sube informes como artefacto. No publica ni modifica el repositorio.
 
 ## Cómo añadir un hecho verificado
 
-1. Localiza la norma o el documento oficial y el artículo exacto.
-2. Copia el fragmento que demuestra el hecho en `evidencia`.
-3. Rellena `normativa/conocimiento/hechos.json` con todos los campos y calcula `huellaDocumento` con
-   `huellaEvidencia` (SHA-256 del fragmento).
-4. Deja `estadoVerificacion: "pendiente"` hasta que una persona contraste el fragmento.
-5. Si el hecho alimenta preguntas, añade una plantilla en `engine/generador-conocimiento.mjs` y
-   ejecuta `node scripts/motor.mjs conocimiento`.
-6. Revisa `revision/motor/conocimiento.md`: candidatas, niveles y motivos de rechazo.
+1. Localiza la norma o el documento oficial consolidado y el artículo, regla o sección exactos.
+2. Copia el fragmento literal que demuestra el hecho en `evidencia`.
+3. Calcula `huellaDocumento` con `huellaTexto(extraerDocumentoOficial(html, metodo).texto)` y
+   `huellaFragmento` con `huellaEvidencia(evidencia)`. No uses la huella del fragmento como si fuera
+   la del documento.
+4. Rellena todos los campos del esquema v2, incluida `fechaConsolidacion`, `version`, `metodoExtraccion`,
+   `fechaDescarga`, `fechaConsulta`, `fechaRevision` y `estadoVigencia`.
+5. Ejecuta `node scripts/motor.mjs verificar-conocimiento` para verificar en línea la base. Si el
+   hecho no se verifica, queda `pendiente` y no se usa.
+6. Si el hecho alimenta preguntas, añade una plantilla en `engine/generador-conocimiento.mjs` y
+   ejecuta `node scripts/motor.mjs conocimiento`; revisa `revision/motor/conocimiento.json` y el panel.
+7. Para un hecho derivado, no copies una cita: añade `dependeDe` y `derivacion`, y comprueba que las
+   dependencias estén comprobadas.
 
 ## Cómo añadir una tarjeta de conocimiento (legado)
 

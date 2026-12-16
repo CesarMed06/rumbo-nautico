@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, integracion/quinta-etapa]
   pull_request:
 
 jobs:

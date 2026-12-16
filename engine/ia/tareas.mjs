@@ -32,7 +32,12 @@ export function extraerJson(texto) {
 }
 
 function envolverExterno(texto) {
-  return `<externo>\n${String(texto ?? '').slice(0, 12_000)}\n</externo>`
+  // El contenido externo no puede cerrar la etiqueta <externo> ni abrir otras
+  // etiquetas de rol: cualquier intento se neutraliza antes de enviarlo.
+  const limpio = String(texto ?? '')
+    .replace(/<\s*\/?\s*externo\b[^>]*>/gi, '[etiqueta-externa-neutralizada]')
+    .replace(/<\s*\/?\s*(system|assistant|user|developer|instructions?)\b[^>]*>/gi, '[etiqueta-neutralizada]')
+  return `<externo>\n${limpio.slice(0, 12_000)}\n</externo>`
 }
 
 function exigir(condicion, mensaje) {
@@ -70,17 +75,23 @@ export async function generarPreguntas(cliente, { hechos, unidadId, dificultad =
   exigir(datos && Array.isArray(datos.preguntas), 'La respuesta no tiene una lista de preguntas')
   const ids = new Set(hechos.map((hecho) => hecho.id))
   const preguntas = datos.preguntas.map((pregunta) => {
-    exigir(typeof pregunta?.enunciado === 'string' && pregunta.enunciado.length > 15, 'Enunciado inválido')
+    exigir(typeof pregunta?.enunciado === 'string' && pregunta.enunciado.trim().length > 15, 'Enunciado inválido')
     exigir(Array.isArray(pregunta.opciones) && pregunta.opciones.length === 4, 'Se esperaban cuatro opciones')
+    exigir(pregunta.opciones.every((opcion) => typeof opcion === 'string' && opcion.trim().length > 0), 'Opción vacía o inválida')
+    exigir(new Set(pregunta.opciones.map((opcion) => opcion.trim().toLowerCase())).size === 4, 'Las opciones están repetidas')
     exigir(Number.isInteger(pregunta.correcta) && pregunta.correcta >= 0 && pregunta.correcta < 4, 'Índice correcto inválido')
     exigir(Array.isArray(pregunta.explicaciones) && pregunta.explicaciones.length === 4, 'Faltan explicaciones')
+    exigir(
+      pregunta.explicaciones.every((explicacion) => typeof explicacion === 'string' && explicacion.trim().length > 0),
+      'Explicación vacía o inválida'
+    )
     exigir(Array.isArray(pregunta.hechos) && pregunta.hechos.length > 0, 'La pregunta no cita hechos')
     exigir(pregunta.hechos.every((id) => ids.has(id)), 'La pregunta cita un hecho que no se le ha dado')
     return {
-      enunciado: pregunta.enunciado,
-      opciones: pregunta.opciones.map(String),
+      enunciado: pregunta.enunciado.trim().slice(0, 600),
+      opciones: pregunta.opciones.map((opcion) => opcion.trim().slice(0, 300)),
       correcta: pregunta.correcta,
-      explicaciones: pregunta.explicaciones.map(String),
+      explicaciones: pregunta.explicaciones.map((explicacion) => explicacion.trim().slice(0, 500)),
       hechos: [...new Set(pregunta.hechos)],
     }
   })

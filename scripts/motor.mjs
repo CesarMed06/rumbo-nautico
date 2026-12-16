@@ -6,6 +6,7 @@
 //   node scripts/motor.mjs archivo
 //   node scripts/motor.mjs analizar [--max 6]
 //   node scripts/motor.mjs generar
+//   node scripts/motor.mjs verificar-conocimiento
 //   node scripts/motor.mjs auditar
 //   node scripts/motor.mjs publicar [--confirmar]
 //   node scripts/motor.mjs estado
@@ -21,10 +22,14 @@ import { construirArchivo, generarInformeArchivo } from '../engine/archivo.mjs'
 import { auditarLote } from '../engine/auditor.mjs'
 import { TARJETAS, tarjetaPorId } from '../engine/conocimiento.mjs'
 import { cargarHechos, resumenHechos } from '../engine/conocimiento-verificado.mjs'
+import { descargarDocumentoAnalisis } from '../engine/descargas.mjs'
 import { generarDesdeHechos } from '../engine/generador-conocimiento.mjs'
+import { adjuntarRevisiones, ejecutarMotorIA } from '../engine/ia/motor-ia.mjs'
 import { estadoPublico, leerConfiguracion } from '../engine/ia/proveedor.mjs'
+import { cargarMapaTitulaciones, evaluarCobertura, resumenMapaCobertura } from '../engine/mapa-conocimiento.mjs'
 import { clasificarRiesgo, puedePublicarAutomaticamente } from '../engine/riesgo.mjs'
 import { verificarLote } from '../engine/verificador.mjs'
+import { verificarBaseConocimiento } from '../engine/verificacion-fuentes.mjs'
 import {
   cargarRegistro,
   resumenRegistro,
@@ -230,7 +235,12 @@ async function comandoAnalizar() {
 
   for (const documento of documentos.slice(0, maximo)) {
     try {
-      const binario = await descargar(documento.url, { tipo: 'binario' })
+      // Toda descarga externa hereda la política de dominios de su fuente.
+      const binario = await descargarDocumentoAnalisis(documento, {
+        fuentes: registro.porId,
+        descargarImpl: descargar,
+        tipo: 'binario',
+      })
       const pdf = extraerTextoPdf(binario.bytes)
       if (pdf.texto.length < 500) {
         descartados.push({ id: documento.id, motivo: `texto insuficiente (${pdf.texto.length} caracteres)` })
@@ -277,58 +287,202 @@ async function comandoAnalizar() {
   }
 }
 
-// Genera y verifica preguntas a partir de la base de conocimiento. No
-// publica: deja las candidatas, sus niveles de riesgo y los motivos de rechazo.
+async function construirFragmentosClasificacion() {
+  const cola = (await leerJson('revision/motor/documentos.json', { documentos: [] })) ?? { documentos: [] }
+  return (cola.documentos ?? [])
+    .slice(0, 10)
+    .map((documento) => ({
+      id: documento.url,
+      texto: [documento.titulo, documento.descripcion, documento.tipo, documento.url].filter(Boolean).join(' — '),
+    }))
+    .filter((fragmento) => fragmento.texto.length > 20)
+}
+
+function resumenIA(conocimientoIA, configuracion) {
+  const publico = estadoPublico(configuracion)
+  return {
+    ...publico,
+    estado: conocimientoIA?.estado ?? (publico.disponible ? 'disponible' : 'desactivada'),
+    motivo: conocimientoIA?.motivo ?? publico.motivo ?? null,
+    consumo: conocimientoIA?.consumo ?? {
+      peticiones: 0,
+      tokensEntrada: 0,
+      tokensSalida: 0,
+      tokensTotales: 0,
+      errores: 0,
+      maxPeticiones: configuracion?.maxPeticiones ?? null,
+      maxTokensTotales: configuracion?.maxTokensTotales ?? null,
+    },
+    tareas: conocimientoIA?.tareas ?? null,
+    errores: conocimientoIA?.errores ?? [],
+    advertencias: conocimientoIA?.advertencias ?? [],
+    llamadasReales: conocimientoIA?.llamadas ?? 0,
+  }
+}
+
+function contarMotivosCuarentena(rechazadas) {
+  const motivos = {}
+  for (const { informe } of rechazadas) {
+    for (const error of informe.errores) {
+      const clave = String(error).split(':')[0]
+      motivos[clave] = (motivos[clave] ?? 0) + 1
+    }
+  }
+  return motivos
+}
+
+// Verifica las fuentes oficiales en línea, genera preguntas deterministas,
+// ejecuta las tareas de IA si están activadas, pasa todo por el verificador
+// determinista y deja las candidatas sin publicar.
 async function comandoConocimiento() {
-  const hechos = await cargarHechos({ hoy: new Date().toISOString().slice(0, 10) })
+  const ahora = new Date().toISOString()
+  const hoy = ahora.slice(0, 10)
+  const base = await cargarHechos({ hoy })
+  const verificacionFuentes = await verificarBaseConocimiento(base, { hoy, ahora })
+  const hechos = verificacionFuentes.hechos
+  const resumenBase = resumenHechos(hechos)
   const existentes = await cargarEnunciados()
+
+  const mapaTitulaciones = await cargarMapaTitulaciones()
+  const cobertura = evaluarCobertura(mapaTitulaciones, hechos)
+
   const { generadas, descartadas } = generarDesdeHechos(hechos, {
-    semilla: new Date().toISOString().slice(0, 10),
+    semilla: hoy,
+    ahora,
     maximo: opciones.max ?? 12,
     existentes,
   })
-  const verificacion = verificarLote(generadas, { hechos, existentes })
+
+  // La IA solo se usa si el usuario la ha activado con variables de entorno.
+  const configuracionIA = leerConfiguracion()
+  const unidadesValidas = [...new Set(cobertura.titulaciones.flatMap((titulacion) => titulacion.unidades.map((unidad) => unidad.id)))]
+  const fragmentos = await construirFragmentosClasificacion()
+  const conocimientoIA = await ejecutarMotorIA({
+    configuracion: configuracionIA,
+    hechos,
+    preguntas: generadas,
+    existentes,
+    fragmentos,
+    unidades: unidadesValidas,
+    propuestasHechos: base.hechos.filter((hecho) => hecho.estadoVerificacion !== 'comprobado'),
+    ahora,
+    hoy,
+  })
+  const generadasRevisadas = adjuntarRevisiones(generadas, conocimientoIA)
+  const generadasIA = conocimientoIA.preguntasIA ?? []
+  const candidatas = [...generadasRevisadas, ...generadasIA]
+  const verificacion = verificarLote(candidatas, { hechos, existentes, hoy })
+
   const niveles = { A: [], B: [], C: [] }
   for (const informe of verificacion.informes) {
-    const pregunta = verificacion.aprobadas.find((item) => item.id === informe.id) ?? generadas.find((item) => item.id === informe.id)
+    const pregunta =
+      verificacion.aprobadas.find((item) => item.id === informe.id) ?? candidatas.find((item) => item.id === informe.id)
     if (!pregunta) continue
     const clasificacion = clasificarRiesgo(pregunta, { informe, hechos: hechos.hechos })
     niveles[clasificacion.nivel].push({
       id: pregunta.id,
       tipo: pregunta.tipo,
+      origenGeneracion: pregunta.origenGeneracion ?? 'determinista',
+      tipoGeneracion: pregunta.tipoGeneracion ?? 'plantilla',
+      modeloIA: pregunta.modeloIA ?? null,
       hechos: pregunta.hechos,
       motivos: clasificacion.motivos,
       publicable: puedePublicarAutomaticamente(clasificacion).permitido,
     })
   }
-  const ia = estadoPublico(leerConfiguracion())
+
+  const aprobadasIA = verificacion.aprobadas.filter((pregunta) => pregunta.origenGeneracion === 'ia')
+  const aprobadasDeterministas = verificacion.aprobadas.filter((pregunta) => pregunta.origenGeneracion !== 'ia')
+  const deterministas = candidatas.filter((pregunta) => pregunta.origenGeneracion !== 'ia')
+  const motivosCuarentena = contarMotivosCuarentena(verificacion.rechazadas)
+  const ia = resumenIA(conocimientoIA, configuracionIA)
+  const fuentesResultados = verificacionFuentes.resultados ?? []
 
   await escribirJson('revision/motor/conocimiento.json', {
-    version: 1,
-    actualizado: new Date().toISOString(),
+    version: 2,
+    actualizado: ahora,
     ia,
-    base: resumenHechos(hechos),
-    generadas,
+    base: {
+      ...resumenBase,
+      verificacionEnLinea: verificacionFuentes.resumen,
+    },
+    cobertura: resumenMapaCobertura(cobertura),
+    fuentes: {
+      resumen: verificacionFuentes.resumen,
+      resultados: fuentesResultados,
+    },
+    generadas: generadasRevisadas,
+    generadasIA,
     descartadas,
-    verificacion: verificacion.resumen,
+    verificacion: {
+      ...verificacion.resumen,
+      deterministas: deterministas.length,
+      asistidasIA: generadasIA.length,
+      aprobadasDeterministas: aprobadasDeterministas.length,
+      aprobadasIA: aprobadasIA.length,
+      cuarentena: verificacion.rechazadas.length,
+    },
+    resumenPreguntas: {
+      total: candidatas.length,
+      deterministas: deterministas.length,
+      asistidasIA: generadasIA.length,
+      aprobadas: verificacion.resumen.aprobadas,
+      aprobadasDeterministas: aprobadasDeterministas.length,
+      aprobadasIA: aprobadasIA.length,
+      rechazadas: verificacion.resumen.rechazadas,
+      descartadas: descartadas.length,
+      niveles: { A: niveles.A.length, B: niveles.B.length, C: niveles.C.length },
+      motivosCuarentena,
+      esProbabilidad: false,
+    },
     aprobadas: verificacion.aprobadas.map((pregunta) => pregunta.id),
     rechazadas: verificacion.rechazadas.map(({ pregunta, informe }) => ({
       id: pregunta.id,
+      origenGeneracion: pregunta.origenGeneracion ?? 'determinista',
+      modeloIA: pregunta.modeloIA ?? null,
       errores: informe.errores,
       avisos: informe.avisos,
     })),
     niveles,
+    muestras: {
+      bancoConsultado: existentes.length,
+      hechosBase: base.hechos.length,
+      hechosComprobados: resumenBase.comprobados,
+      preguntasDeterministas: deterministas.length,
+      preguntasIA: generadasIA.length,
+      fragmentosClasificacion: fragmentos.length,
+    },
+    propuestasIA: {
+      contradicciones: conocimientoIA.contradicciones ?? [],
+      propuestasHechos: conocimientoIA.propuestasHechos ?? [],
+      nota: 'Las propuestas de IA no entran en la base como hechos comprobados.',
+    },
     publicacionAutomatica: false,
+  })
+
+  const lineasTareas = Object.entries(ia.tareas ?? {}).map(([nombre, tarea]) => {
+    const estado = tarea.ejecutada ? `ejecutada (${tarea.exitos} ok, ${tarea.fallos} fallos)` : `omitida (${tarea.motivo ?? 'sin datos'})`
+    return `- ${nombre}: ${estado}`
   })
   await escribirTexto(
     'revision/motor/conocimiento.md',
     [
       '# Conocimiento y preguntas candidatas',
       '',
-      `Hechos: ${hechos.hechos.length}. Comprobados: ${resumenHechos(hechos).comprobados}.`,
-      `IA: ${ia.disponible ? `${ia.proveedor} · ${ia.modelo}` : `desactivada (${ia.motivo})`}.`,
+      `Hechos en la base: ${base.hechos.length}. Comprobados tras verificar en línea: ${resumenBase.comprobados}.`,
+      `Fuentes oficiales: ${verificacionFuentes.resumen.verificados}/${verificacionFuentes.resumen.total} hechos verificados; ` +
+        `${verificacionFuentes.resumen.documentos} documentos correctos y ${verificacionFuentes.resumen.documentosFallidos} fallidos.`,
+      `Cobertura: ${cobertura.resumen.unidadesConHechos}/${cobertura.resumen.unidades} unidades con al menos un hecho; ` +
+        `${cobertura.resumen.unidadesSinHechos} sin hechos. No se declara ninguna unidad completa.`,
       '',
-      `Candidatas: ${verificacion.resumen.total}. Verificadas: ${verificacion.resumen.aprobadas}. Rechazadas: ${verificacion.resumen.rechazadas}.`,
+      `IA: estado ${ia.estado}${ia.proveedor ? ` · ${ia.proveedor} · ${ia.modelo}` : ` (${ia.motivo ?? 'sin proveedor'})`}.`,
+      `Consumo IA: ${ia.consumo.peticiones} peticiones, ${ia.consumo.tokensTotales} tokens ` +
+        `(límite ${ia.consumo.maxPeticiones} peticiones / ${ia.consumo.maxTokensTotales} tokens).`,
+      ...lineasTareas,
+      '',
+      `Candidatas: ${verificacion.resumen.total} (${deterministas.length} deterministas, ${generadasIA.length} asistidas por IA).`,
+      `Verificadas: ${verificacion.resumen.aprobadas} (${aprobadasDeterministas.length} deterministas, ${aprobadasIA.length} IA). ` +
+        `Rechazadas: ${verificacion.resumen.rechazadas}. Descartadas en generación: ${descartadas.length}.`,
       `Niveles: A ${niveles.A.length}, B ${niveles.B.length}, C ${niveles.C.length}.`,
       '',
       '## Rechazos',
@@ -342,10 +496,56 @@ async function comandoConocimiento() {
     ].join('\n')
   )
   console.log(
-    `Conocimiento: ${generadas.length} candidatas, ${verificacion.resumen.aprobadas} verificadas, ` +
-      `${verificacion.resumen.rechazadas} rechazadas. Niveles A/B/C: ${niveles.A.length}/${niveles.B.length}/${niveles.C.length}.`
+    `Conocimiento: ${resumenBase.comprobados}/${base.hechos.length} hechos comprobados; ` +
+      `${verificacionFuentes.resumen.documentos} documentos oficiales verificados. ` +
+      `${generadas.length} candidatas deterministas y ${generadasIA.length} de IA; ` +
+      `${verificacion.resumen.aprobadas} verificadas, ${verificacion.resumen.rechazadas} rechazadas. ` +
+      `Niveles A/B/C: ${niveles.A.length}/${niveles.B.length}/${niveles.C.length}. IA: ${ia.estado}.`
   )
 }
+
+// Comprueba en línea la base de hechos sin generar preguntas ni modificar la
+// base. Sirve para auditar fuentes cambiadas, fragmentos ausentes o referencias
+// que ya no existen.
+async function comandoVerificarConocimiento() {
+  const ahora = new Date().toISOString()
+  const hoy = ahora.slice(0, 10)
+  const base = await cargarHechos({ hoy })
+  const verificacion = await verificarBaseConocimiento(base, { hoy, ahora })
+  await escribirJson('revision/motor/verificacion-conocimiento.json', {
+    version: 1,
+    actualizado: ahora,
+    resumen: verificacion.resumen,
+    errores: verificacion.errores,
+    avisos: verificacion.avisos,
+    resultados: verificacion.resultados,
+  })
+  await escribirTexto(
+    'revision/motor/verificacion-conocimiento.md',
+    [
+      '# Verificación de fuentes de conocimiento',
+      '',
+      `Hechos: ${verificacion.resumen.total}. Verificados: ${verificacion.resumen.verificados}. Fallidos: ${verificacion.resumen.fallidos}.`,
+      `Documentos oficiales: ${verificacion.resumen.documentos} correctos, ${verificacion.resumen.documentosFallidos} fallidos, ${verificacion.resumen.modificados} con cambios o incidencias.`,
+      '',
+      '## Fallos',
+      '',
+      ...(verificacion.resumen.fallidos === 0
+        ? ['Ninguno.']
+        : verificacion.resultados
+            .filter((resultado) => !resultado.ok)
+            .map((resultado) => `- ${resultado.id}: ${resultado.motivos.join(' ')}`)),
+      '',
+      'La base de hechos no se modifica con este comando: solo se informa de lo que ha cambiado.',
+      '',
+    ].join('\n')
+  )
+  console.log(
+    `Verificación: ${verificacion.resumen.verificados}/${verificacion.resumen.total} hechos correctos, ` +
+      `${verificacion.resumen.fallidos} fallidos, ${verificacion.resumen.documentos} documentos oficiales.`
+  )
+}
+
 
 async function comandoAgente() {
   const hechos = await cargarHechos()
@@ -536,6 +736,15 @@ async function comandoPanel() {
   const historial = (await leerJson('publicacion/historial.json', historialVacio())) ?? historialVacio()
   const conocimiento = (await leerJson('revision/motor/conocimiento.json', null)) ?? null
   const agente = (await leerJson('revision/motor/agente.json', null)) ?? null
+  const configuracionIA = leerConfiguracion()
+  const iaPublica = conocimiento?.ia ?? {
+    ...estadoPublico(configuracionIA),
+    estado: configuracionIA.disponible ? 'disponible' : 'desactivada',
+  }
+  const resultadosFuentesConocimiento = conocimiento?.fuentes?.resultados ?? []
+  const fuentesModificadas = resultadosFuentesConocimiento
+    .filter((resultado) => !resultado.ok && resultado.motivos?.some((motivo) => /ha cambiado|consolidación|derogada|modificada|sustituid/i.test(motivo)))
+    .map((resultado) => ({ id: resultado.id, motivos: resultado.motivos }))
 
   const fuentesEstado = Object.entries(estado.fuentes ?? {})
   const errores = fuentesEstado
@@ -601,23 +810,70 @@ async function comandoPanel() {
         }
       : null,
     inteligencia: {
-      ia: conocimiento?.ia ?? estadoPublico(leerConfiguracion()),
+      ia: iaPublica,
       conocimiento: conocimiento
         ? {
             base: conocimiento.base,
-            candidatas: conocimiento.generadas?.length ?? 0,
+            resumenPreguntas: conocimiento.resumenPreguntas ?? null,
+            candidatas: conocimiento.resumenPreguntas?.total ?? ((conocimiento.generadas?.length ?? 0) + (conocimiento.generadasIA?.length ?? 0)),
+            deterministas: conocimiento.resumenPreguntas?.deterministas ?? conocimiento.generadas?.length ?? 0,
+            asistidasIA: conocimiento.resumenPreguntas?.asistidasIA ?? conocimiento.generadasIA?.length ?? 0,
+            aprobadasDeterministas: conocimiento.resumenPreguntas?.aprobadasDeterministas ?? 0,
+            aprobadasIA: conocimiento.resumenPreguntas?.aprobadasIA ?? 0,
             descartadas: conocimiento.descartadas?.length ?? 0,
             verificadas: conocimiento.verificacion?.aprobadas ?? 0,
             rechazadas: (conocimiento.rechazadas ?? []).slice(0, 10).map((rechazada) => ({
               id: rechazada.id,
+              origenGeneracion: rechazada.origenGeneracion ?? 'determinista',
+              modeloIA: rechazada.modeloIA ?? null,
               motivos: (rechazada.errores ?? []).slice(0, 3),
             })),
+            cuarentena: conocimiento.resumenPreguntas?.rechazadas ?? conocimiento.rechazadas?.length ?? 0,
+            motivosCuarentena: conocimiento.resumenPreguntas?.motivosCuarentena ?? {},
             motivos: conocimiento.verificacion?.motivos ?? [],
             niveles: {
               A: conocimiento.niveles?.A?.length ?? 0,
               B: conocimiento.niveles?.B?.length ?? 0,
               C: conocimiento.niveles?.C?.length ?? 0,
             },
+            nuevos: conocimiento.base?.nuevos ?? 0,
+            sustituidos: conocimiento.base?.sustituidos ?? 0,
+            fuentes: {
+              resumen: conocimiento.fuentes?.resumen ?? null,
+              verificadas: resultadosFuentesConocimiento.filter((resultado) => resultado.ok).length,
+              fallidas: resultadosFuentesConocimiento.filter((resultado) => !resultado.ok).length,
+              modificadas: fuentesModificadas,
+              resultados: resultadosFuentesConocimiento.map((resultado) => ({
+                id: resultado.id,
+                ok: resultado.ok,
+                titulo: resultado.titulo,
+                organismo: resultado.organismo,
+                referencia: resultado.referencia,
+                url: resultado.url,
+                origen: resultado.origen,
+                riesgo: resultado.riesgo,
+                evidencia: resultado.evidencia,
+                derivacion: resultado.derivacion,
+                dependeDe: resultado.dependeDe,
+                motivos: resultado.motivos,
+                huellaDocumento: resultado.huellaDocumento,
+                huellaDocumentoActual: resultado.huellaDocumentoActual ?? null,
+                huellaFragmento: resultado.huellaFragmento,
+                fechaConsolidacion: resultado.fechaConsolidacion,
+                fechaConsolidacionActual: resultado.fechaConsolidacionActual ?? null,
+                fechaDescarga: resultado.fechaDescarga,
+                fechaConsulta: resultado.fechaConsulta,
+                fechaRevision: resultado.fechaRevision,
+                estadoVigencia: resultado.estadoVigencia,
+                metodoExtraccion: resultado.metodoExtraccion,
+                localizador: resultado.localizador ?? null,
+                verificadoEl: resultado.verificadoEl ?? null,
+              })),
+            },
+            cobertura: conocimiento.cobertura ?? null,
+            muestras: conocimiento.muestras ?? null,
+            propuestasIA: conocimiento.propuestasIA ?? null,
+            esProbabilidad: false,
             publicacionAutomatica: false,
           }
         : null,
@@ -778,6 +1034,7 @@ const comandos = {
   archivo: comandoArchivo,
   analizar: comandoAnalizar,
   conocimiento: comandoConocimiento,
+  'verificar-conocimiento': comandoVerificarConocimiento,
   agente: comandoAgente,
   generar: comandoGenerar,
   auditar: comandoAuditar,

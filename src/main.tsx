@@ -11,6 +11,10 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     try {
       const registro = await navigator.serviceWorker.register('/sw.js')
 
+      // Solo se recarga cuando la persona pide actualizar. En la primera visita el
+      // service worker toma el control con clients.claim() y no debe recargar la página.
+      let recargando = false
+
       const mostrarAviso = (trabajador: ServiceWorker) => {
         if (document.getElementById('aviso-actualizacion')) return
         const aviso = document.createElement('div')
@@ -26,6 +30,7 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
         boton.addEventListener('click', () => {
           boton.disabled = true
           boton.textContent = 'Actualizando…'
+          recargando = true
           trabajador.postMessage({ type: 'SKIP_WAITING' })
         })
         const cerrar = document.createElement('button')
@@ -74,10 +79,9 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
       }
       document.addEventListener('visibilitychange', comprobarActualizacion)
 
-      let recargando = false
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (recargando) return
-        recargando = true
+        if (!recargando) return
+        recargando = false
         window.location.reload()
       })
     } catch {

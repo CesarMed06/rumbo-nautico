@@ -14,13 +14,13 @@ test('el test del PER empieza y muestra la primera pregunta', async ({ page }) =
   await page.goto('/per/unidad/nomenclatura/test')
   await page.getByRole('button', { name: 'Empezar el test' }).click()
   await expect(page.getByText(/Pregunta 1 de/)).toBeVisible()
-  await expect(page.getByRole('button', { name: /Siguiente/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /Comprobar respuesta/ })).toBeVisible()
 })
 
 test('la práctica libre permite elegir titulación y empezar', async ({ page }) => {
   await page.goto('/practica')
   await page.getByRole('button', { name: 'PY', exact: true }).click()
-  await expect(page.getByText(/banco/)).toBeVisible()
+  await expect(page.getByText(/preguntas en este banco/)).toBeVisible()
   await page.getByRole('button', { name: 'Empezar el test' }).click()
   await expect(page.getByText(/Pregunta 1 de/)).toBeVisible()
 })
